@@ -133,6 +133,6 @@ export const demoAssets = new Map([
 ]);
 
 // Static write-ups served by GitHub Pages only (not part of the IPFS bundle).
-export const articleFiles = ['axiom-stacks-blind-discovery/index.html', 'open-kernel-challenge/index.html'];
+export const articleFiles = ['axiom-stacks-blind-discovery/index.html', 'open-kernel-challenge/index.html', 'left-to-solve/index.html'];
 
 export const pagesFiles = [...portfolioFiles, '.nojekyll', ...articleFiles, ...demoAssets.keys()];

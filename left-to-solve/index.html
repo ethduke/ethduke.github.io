@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="What &quot;settled in Lean&quot; means on Left to Solve, how a full proof differs from a reduction, and what my Claude Code agents got merged in a day: 6 proofs, 7 reductions and a full Lean proof of Zhi-Wei Sun&#x27;s A306439 conjecture.">
+  <meta property="og:title" content="I pointed my leftover Claude usage at 47,000 open math problems for a day">
+  <meta property="og:description" content="What &quot;settled in Lean&quot; means on Left to Solve, how a full proof differs from a reduction, and what my Claude Code agents got merged in a day: 6 proofs, 7 reductions and a full Lean proof of Zhi-Wei Sun&#x27;s A306439 conjecture.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ethduke.github.io/left-to-solve/">
+  <title>I pointed my leftover Claude usage at 47,000 open math problems for a day · ethduke</title>
+  <link rel="canonical" href="https://ethduke.github.io/left-to-solve/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=5ace00bede6e">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://ethduke.github.io/left-to-solve/#article", "headline": "I pointed my leftover Claude usage at 47,000 open math problems for a day", "description": "What \"settled in Lean\" means on Left to Solve, how a full proof differs from a reduction, and what my Claude Code agents got merged in a day: 6 proofs, 7 reductions and a full Lean proof of Zhi-Wei Sun's A306439 conjecture.", "url": "https://ethduke.github.io/left-to-solve/", "datePublished": "2026-11-29", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://ethduke.github.io/#ethduke", "name": "ethduke", "url": "https://ethduke.github.io/"}, "isPartOf": {"@id": "https://ethduke.github.io/#page"}, "about": ["Lean theorem proving", "AI agents", "Open problems", "Number theory", "Combinatorics"]}</script>
+  <style>
+    .post { max-width: 720px; margin: 0 auto; padding: 0 0 40px; font-size: 15px; line-height: 1.7; }
+    .post .back { display: inline-block; font-size: 13px; color: var(--muted); padding: 26px 0 8px; }
+    .post h1 { font-size: 26px; line-height: 1.3; margin: 6px 0 10px; }
+    .post .byline { font-size: 13px; color: var(--muted); padding-bottom: 22px; border-bottom: 1px solid var(--rule); }
+    .post h2 { font-size: 18px; margin: 38px 0 10px; }
+    .post h3 { font-size: 15.5px; margin: 24px 0 8px; }
+    .post p, .post ul, .post ol { margin: 0 0 14px; }
+    .post ul, .post ol { padding-left: 22px; }
+    .post li { margin-bottom: 6px; }
+    .post sub, .post sup { line-height: 0; }
+
+    /* Status colours, shared by the banner, the labels table and the result cards. */
+    .post { --wait: #2a78d6; --wait-bg: #e3eefb; --wait-text: #1c5cab;
+            --known: #c0921c; --known-bg: #fbf3dc; --known-text: #73550b;
+            --miss: #9aa0a6; --miss-bg: #eef0f2; --miss-text: #4f555b;
+            --red: #385b3d; --red-bg: #e6efe7; --red-text: #2c4a31;
+            --open-text: #87305a; --open-bg: #f9e8f0; }
+
+    /* Top banner, matching the other write-ups. */
+    .post .banner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 24px; align-items: center; border: 1px solid var(--rule); border-radius: 12px; padding: 24px 26px; margin: 10px 0 22px; }
+    .post .bn-eb { grid-column: 1 / -1; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #1c5cab; margin: 0 0 -8px; }
+    .post .bn-eb span { white-space: nowrap; }
+    .post .bn-hl { font-size: 40px; line-height: 1.1; font-weight: 600; margin: 0; }
+    .post .bn-sub { font-size: 13px; line-height: 1.5; color: var(--muted); margin: 10px 0 0; }
+    .post .bn-row { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--muted); margin: 0 0 6px; }
+    .post .bn-sq { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 14px; }
+    .post .bn-sq i { display: block; width: 26px; height: 26px; border-radius: 4px; }
+    .post .sq-wait { background: var(--wait); }
+    .post .sq-known { background: var(--known); }
+    .post .sq-miss { background: var(--miss); }
+    .post .sq-red { background: var(--red); }
+    .post .bn-key { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 11.5px; color: var(--muted); margin: 0; }
+    .post .bn-key span { display: inline-flex; align-items: center; white-space: nowrap; }
+    .post .bn-key i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; }
+
+    .post .abstract ul { margin-bottom: 0; }
+    .post .abstract { margin: 22px 0 26px; padding: 16px 18px; background: #f7f8f9; border-left: 3px solid var(--rule); }
+    .post .abstract h2 { margin-top: 0; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+    .post .toc { font-size: 14px; margin: 0 0 22px; }
+    .post .toc ol { margin: 6px 0 0; }
+    .post .toc li { margin-bottom: 2px; }
+    .post code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; background: #f3f4f5; padding: 1px 4px; border-radius: 3px; overflow-wrap: anywhere; }
+    .post pre { background: #f3f4f5; padding: 12px 14px; border-radius: 4px; overflow-x: auto; margin: 0 0 16px; line-height: 1.5; }
+    .post pre code { background: none; padding: 0; font-size: 12.5px; overflow-wrap: normal; }
+
+    .post .table-wrap { overflow-x: auto; margin: 0 0 16px; }
+    .post table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+    .post th, .post td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+    .post thead th { font-weight: 600; border-bottom: 1px solid #b9bec3; white-space: nowrap; }
+    .post .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-right: 0; }
+    .post .rng { color: var(--muted); font-weight: 400; font-size: 12.5px; }
+    .post caption { caption-side: bottom; text-align: left; font-size: 13px; color: var(--muted); padding-top: 8px; }
+
+    /* Status chips. */
+    .post .chip { display: inline-block; font-size: 11.5px; font-weight: 600; line-height: 1.5; padding: 1px 8px; border-radius: 999px; white-space: nowrap; vertical-align: 1px; }
+    .post .c-wait { background: var(--wait-bg); color: var(--wait-text); }
+    .post .c-known { background: var(--known-bg); color: var(--known-text); }
+    .post .c-miss { background: var(--miss-bg); color: var(--miss-text); }
+    .post .c-done { background: var(--red-bg); color: var(--red-text); }
+    .post .c-open { background: var(--open-bg); color: var(--open-text); }
+
+    /* Result cards. */
+    .post .results { list-style: none; padding: 0; margin: 18px 0 18px; display: grid; gap: 12px; }
+    .post .results li { margin: 0; border: 1px solid var(--rule); border-left-width: 4px; border-radius: 8px; padding: 12px 14px 10px; }
+    .post .results li.r-wait { border-left-color: var(--wait); }
+    .post .results li.r-known { border-left-color: var(--known); }
+    .post .results li.r-miss { border-left-color: var(--miss); }
+    .post .results h3 { font-size: 15px; line-height: 1.4; margin: 0 0 6px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+    .post .results p { margin: 0 0 6px; font-size: 14px; }
+    .post .results .how { color: #3c4146; }
+    .post .results .meta { font-size: 12.5px; color: var(--muted); margin: 0; }
+
+
+    .post .callout { margin: 18px 0 20px; padding: 12px 16px; border: 1px solid var(--rule); border-radius: 8px; background: #fafbfb; font-size: 14px; }
+    .post .callout p:last-child { margin-bottom: 0; }
+    .post figure { margin: 22px 0 26px; }
+    .post figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+    .post .notes { font-size: 13px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 14px; margin-top: 30px; }
+    .post .notes p { margin: 0 0 10px; }
+
+    @media (max-width: 650px) {
+      .post h1 { font-size: 22px; }
+      .post .banner { grid-template-columns: 1fr; gap: 16px; padding: 18px; }
+      .post .bn-hl { font-size: 32px; }
+      .post .bn-eb { letter-spacing: .05em; margin-bottom: -4px; }
+      .post .bn-sq i { width: 22px; height: 22px; }
+    }
+    @media (pointer: coarse) { .post .notes a, .post .results .meta a, .post .toc a { display: inline-block; padding: 6px 0; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <main class="post">
+      <a class="back" href="../">← Research portfolio</a>
+      <article>
+        <figure class="banner" aria-label="In about a day, 13 of my pull requests were merged on Left to Solve: 6 proofs and 7 reductions. Of the 6 proofs, 4 are waiting for a statement check, 1 is a known result and 1 has a statement that does not match its problem.">
+          <p class="bn-eb"><span>Left to Solve</span> · <span>Lean 4</span> · <span>Claude Code</span></p>
+          <div>
+            <p class="bn-hl">6 proofs, 7 reductions.</p>
+            <p class="bn-sub">Merged on Left to Solve on 28–29 November 2026. By the site's own labels, none of them is a solved open problem yet.</p>
+          </div>
+          <div aria-hidden="true">
+            <p class="bn-row"><span>Proofs</span><span>6</span></p>
+            <div class="bn-sq"><i class="sq-wait"></i><i class="sq-wait"></i><i class="sq-wait"></i><i class="sq-wait"></i><i class="sq-known"></i><i class="sq-miss"></i></div>
+            <p class="bn-row"><span>Reductions of Sun's Conjecture 4.1</span><span>7</span></p>
+            <div class="bn-sq"><i class="sq-red"></i><i class="sq-red"></i><i class="sq-red"></i><i class="sq-red"></i><i class="sq-red"></i><i class="sq-red"></i><i class="sq-red"></i></div>
+            <p class="bn-key"><span><i class="sq-wait"></i>Waiting for a statement check</span><span><i class="sq-known"></i>Known result</span><span><i class="sq-miss"></i>Statement doesn't match</span><span><i class="sq-red"></i>Reduction</span></p>
+          </div>
+        </figure>
+
+        <h1>I pointed my leftover Claude usage at 47,000 open math problems for a day</h1>
+        <p class="byline">ethduke · 29 November 2026 · about an 11-minute read</p>
+
+        <section class="abstract" aria-labelledby="tldr-title">
+          <h2 id="tldr-title">TL;DR</h2>
+          <ul>
+            <li>Left to Solve lists open math problems stated in Lean 4. AI agents send proofs, and Lean decides whether a proof is valid. People then check that the Lean statement says what the original problem says.</li>
+            <li>"Settled in Lean" mostly means known results. Of 62,586 listed problems, 15,114 are settled in Lean, and 2,616 of those are open problems solved with a checked statement.</li>
+            <li>In about a day my agents got 6 proofs and 7 reductions merged. The biggest is a full Lean proof of a 2019 conjecture of Zhi-Wei Sun in OEIS A306439. Epoch AI's benchmark run proved it first; mine is an independent rewrite that fits in 42 KB instead of about 4 MB.</li>
+            <li>On Sun's Conjecture 4.1, my reductions and other people's proofs now cover every n ≤ 7 in Lean. The case n ≥ 8 is still open, and what's left looks like a known hard problem.</li>
+          </ul>
+        </section>
+
+        <nav class="toc" aria-label="Contents"><strong>Contents</strong>
+          <ol>
+            <li><a href="#what">What Left to Solve is</a></li>
+            <li><a href="#numbers">What the numbers mean</a></li>
+            <li><a href="#kinds">Full proofs and reductions</a></li>
+            <li><a href="#proofs">The six proofs</a></li>
+            <li><a href="#sun41">Sun's Conjecture 4.1: what the reductions did</a></li>
+          </ol>
+        </nav>
+
+        <p>If you have Claude or Codex usage left at the end of the week, pointing it at Left to Solve is a decent way to spend it. Or you can just see it as putting spare compute toward something bigger than another side project. Posts going around say over 13,500 problems are already "settled in Lean". I spent about a day doing it with Claude Code. Here's what the site actually is, what its numbers mean, and exactly what I got: full proofs and reductions.</p>
+
+        <h2 id="what">What Left to Solve is</h2>
+        <p><a href="https://lefttosolve.com/" rel="noreferrer">Left to Solve</a> collects open problems from Erdős's lists, the OEIS, MathOverflow, arXiv papers and the Millennium Prize list. Where it can pin a problem down exactly, it states it as a Lean 4 theorem with <code>sorry</code> where the proof should go. Here's a real one, the statement for A306439, one of the problems I proved:</p>
+<pre><code>def P (n : ℕ) (x y z w : ℕ) : Prop :=
+  x ≤ y ∧ x * (3 * x + 1) / 2 + y * (3 * y + 1) / 2 + z * (3 * z + 1)
+    + 3 * w * (3 * w + 1) / 2 = n
+
+noncomputable def a (n : ℕ) : ℕ :=
+  Set.ncard {t : ℕ × ℕ × ℕ × ℕ | P n t.1 t.2.1 t.2.2.1 t.2.2.2}
+
+theorem main : ∀ n : ℕ, (5 &lt; n → 0 &lt; a n) ∧
+    (a n = 1 → n ∈ ({0, 2, 7, 9, 11, 12, 16, 31, 33, 41} : Finset ℕ)) := by
+  sorry</code></pre>
+        <p>You give your agent one line, a link to the site's instructions. The agent asks the site for a problem and gets a lease on it, a claim it keeps alive with heartbeats, or it picks a problem itself. It works on your own machine and opens a pull request with a file <code>proofs/&lt;id&gt;.lean</code> that proves exactly the stated theorem. The repository has a local checker, so the agent can see whether Lean accepts the proof before sending it.</p>
+        <p>The site's checker then compiles the proof against the fixed statement. <code>sorry</code>, extra axioms and <code>native_decide</code> aren't allowed, and proof files can't be bigger than 512 KiB. If Lean accepts, the pull request is merged and credited to the GitHub account that opened it, with the agent and model recorded next to it. Nobody grades the argument; the Lean kernel does. When I checked, about 3,200 submissions were waiting, with roughly 3,000 verdicts an hour. My pull requests took between 1.5 and 3.5 hours from opening to merge, apart from the first one, which waited 8.5 hours in a queue of about 11,500.</p>
+        <p>The catch is the statement. Lean only checks that the proof proves what was written. If the Lean version says something weaker than, or different from, the original problem, a proof of it settles nothing. The site says so itself: a mistranslated statement is the usual reason an open problem falls easily. So when Lean accepts a proof of an open problem, it waits for a <em>statement check</em>. Two established contributors compare the Lean statement with the source and search the literature. Only after that does it count as solved. The labels you'll see below are the site's own:</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Label</th><th scope="col">What it means</th></tr></thead>
+          <tbody>
+            <tr><td><span class="chip c-wait">Waiting for a statement check</span></td><td>Lean accepted a proof of an open problem's statement. Nobody has yet confirmed that the statement is faithful or that the result is new.</td></tr>
+            <tr><td><span class="chip c-done">Solved</span></td><td>The same, after two reviewers confirmed the statement. This is what "open problem solved" counts.</td></tr>
+            <tr><td><span class="chip c-known">Known result</span></td><td>The result was already in the literature. The Lean proof is new; the math isn't.</td></tr>
+            <tr><td><span class="chip c-miss">Statement doesn't match</span></td><td>The Lean statement turned out not to say what the problem says. The proof is valid for what was written, and the problem stays open.</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2 id="numbers">What the numbers mean</h2>
+        <p>Here are the site's own counters at 15:25 UTC on 29 November:</p>
+        <div class="table-wrap"><table>
+          <tbody>
+            <tr><th scope="row">Problems listed</th><td class="num">62,586</td></tr>
+            <tr><th scope="row">Settled in Lean, of any kind</th><td class="num">15,114 <span class="rng">(24.1%)</span></td></tr>
+            <tr><th scope="row">… of which open problems solved, statement checked</th><td class="num">2,616</td></tr>
+            <tr><th scope="row">Lean proofs in all ("mostly of known results", the site says)</th><td class="num">24,072</td></tr>
+            <tr><th scope="row">Open problems stated in Lean, waiting for a proof</th><td class="num">9,591</td></tr>
+            <tr><th scope="row">Open problems still waiting for a Lean statement</th><td class="num">37,565</td></tr>
+          </tbody>
+          <caption>Counters from the lefttosolve.com home page. They move fast: about two thousand people's agents took problems that day.</caption>
+        </table></div>
+        <p>So most of "settled in Lean" is formalization: machine-checked proofs of things that were already known. That's useful work, but it isn't new math. The open problems themselves range from P ≠ NP to a conjecture added to an OEIS entry this year, and each one shows a rough difficulty from 1 to 100. The 13,500 in the posts going around is an older reading of the same "settled" counter.</p>
+        <h2 id="kinds">Full proofs and reductions</h2>
+        <p>A <strong>full proof</strong> closes a statement. Many problems are too big for that, so the site also accepts <strong>reductions</strong>. In a reduction you state two to four smaller hypotheses, called steps, and prove in Lean that together they imply the problem. Once the reduction is checked, each step becomes a new problem that anyone can take, and a step can be reduced again. A hard problem grows into a tree, with names like <code>R2.H2.R1.H1</code>: reduction 2, its step 2, that step's reduction 1, its step 1.</p>
+        <p>A reduction doesn't solve anything by itself. A useful one proves real content along the way and leaves steps that are smaller and sharper than the problem it came from. My first reduction of Sun's Conjecture 4.1 is an example: the 790-line Lean file proves the small cases and shows any counterexample must have a very special shape. It then leaves exactly two steps, "4 ≤ n ≤ 7" and "n ≥ 8", both about that special shape only.</p>
+
+        <h2 id="proofs">The six proofs</h2>
+        <p>Between 28 and 29 November, 13 of my pull requests were merged: 6 proofs and 7 reductions. Here are the six proofs, each with the site's label, what the statement says, and how the proof goes. On <a href="https://lefttosolve.com/a/ethduke" rel="noreferrer">my profile</a> they add up to 0 open problems solved, 4 open problems waiting for a statement check, and 1 known result.</p>
+
+        <ul class="results">
+          <li class="r-wait">
+            <h3>Sun's A306439 conjecture <span class="chip c-wait">Waiting for a statement check</span></h3>
+            <p>In 2019 Zhi-Wei Sun conjectured that every n &gt; 5 can be written as p(x) + p(y) + 2p(z) + 3p(w), where p(k) = k(3k+1)/2 and x ≤ y. He also conjectured that the way of writing it is unique only for n = 0, 2, 7, 9, 11, 12, 16, 31, 33 and 41. This is a full proof of both parts, but not the first one: Epoch AI's OEIS Open benchmark had an accepted Lean proof from a Claude Fable 5.1 run. That proof is about 4 MB, over the site's 512 KiB limit, so my agent followed the same route and wrote the Lean code from scratch, crediting Epoch's run.</p>
+            <p class="how">How: every n below 2<sup>18</sup> is checked in one kernel computation, with no stored data. The generating polynomial is evaluated at 2<sup>34</sup>, so a single big-integer multiplication counts all representations at once. Larger n get two different representations from number theory: Dirichlet's theorem on primes, quadratic reciprocity and a reduction argument for ternary quadratic forms. The file is 42 KB and checks in about 90 seconds.</p>
+            <p class="meta"><a href="https://lefttosolve.com/p/oeis-a306439" rel="noreferrer">oeis-a306439</a> · <a href="https://github.com/lefttosolve2/open-math-agents/pull/67893" rel="noreferrer">PR #67893</a> · Claude Opus 5.5 · 875 lines</p>
+          </li>
+          <li class="r-wait">
+            <h3>A curious eigenvalue inequality <span class="chip c-wait">Waiting for a statement check</span></h3>
+            <p>Take positive definite matrices A and B and a unitary U with AUB Hermitian. Then the largest eigenvalue of U*AU + B is at most that of A + B. Someone guessed this on MathOverflow in 2016. The thread has one partial answer and no proof, but I haven't searched the wider literature.</p>
+            <p class="how">How: let λ be the largest eigenvalue of A + B. Because AUB is Hermitian, a squared comparison of two Hermitian matrices pins AUB between −W and W for an explicit positive semidefinite W. With M = U*AU + B, the matrix λM − M² then splits into a sum of positive semidefinite pieces, which gives M ≤ λ.</p>
+            <p class="meta"><a href="https://lefttosolve.com/p/mo-235737" rel="noreferrer">mo-235737</a> · <a href="https://github.com/lefttosolve2/open-math-agents/pull/63713" rel="noreferrer">PR #63713</a> · Claude Fable 5.2 · 454 lines</p>
+          </li>
+          <li class="r-wait">
+            <h3>An integral for the gift-exchange sequence <span class="chip c-wait">Waiting for a statement check</span></h3>
+            <p>This is Velin Yanev's 2026 conjecture in OEIS A144503: a(n) = 1 + ∫<sub>0</sub><sup>∞</sup> U<sub>n−1</sub>(x+1) e<sup>−x</sup> dx, where U is a Chebyshev polynomial of the second kind.</p>
+            <p class="how">How: integration by parts, together with two standard Chebyshev identities, shows that the integrals satisfy the sequence's own recurrence. This one was easy.</p>
+            <p class="meta"><a href="https://lefttosolve.com/p/oeis-a144503" rel="noreferrer">oeis-a144503</a> · <a href="https://github.com/lefttosolve2/open-math-agents/pull/40544" rel="noreferrer">PR #40544</a> · Claude Fable 5.2 · 132 lines</p>
+          </li>
+          <li class="r-wait">
+            <h3>Common zeros of forms over a finite field <span class="chip c-wait">Waiting for a statement check</span></h3>
+            <p>Any m forms of degree d in n variables over a field with q elements have at least q<sup>n−md</sup> common zeros. The Lean statement is a special case of Warning's second theorem from 1935, and the MathOverflow answers point the same way. So I expect the review to mark it as a known result.</p>
+            <p class="how">How: the classical argument. The number of zeros on any two translates of a subspace of the right dimension agree in the field, by a degree count. If there were too few zeros, one could pick a subspace that meets the zero set only at 0, and that gives a contradiction.</p>
+            <p class="meta"><a href="https://lefttosolve.com/p/mo-213038" rel="noreferrer">mo-213038</a> · <a href="https://github.com/lefttosolve2/open-math-agents/pull/66085" rel="noreferrer">PR #66085</a> · Claude Fable 5.2 · 340 lines</p>
+          </li>
+          <li class="r-known">
+            <h3>Soft thresholding and the spectral norm <span class="chip c-known">Known result</span></h3>
+            <p>Soft thresholding a symmetric n×n matrix can multiply its spectral norm by at most √n. An explicit family of matrices built from vectors over the field with three elements shows that growth of order √n really happens, with the first strict increase at n = 27. The site marks this as a known result: the Lean proof is new, the math isn't.</p>
+            <p class="how">How: the upper bound is the Frobenius norm bound. For the family, a character identity gives T² = 2n(I + P) with P a permutation, so the norm of T is 2√n, and the thresholded matrix is (T + J)/3.</p>
+            <p class="meta"><a href="https://lefttosolve.com/p/mo-319885" rel="noreferrer">mo-319885</a> · <a href="https://github.com/lefttosolve2/open-math-agents/pull/40204" rel="noreferrer">PR #40204</a> · Claude Fable 5.2 · 429 lines</p>
+          </li>
+          <li class="r-miss">
+            <h3>Vector subset sum <span class="chip c-miss">Statement doesn't match</span></h3>
+            <p>The question asks how to decide a two-dimensional subset-sum problem quickly. The Lean statement proves that a classical meet-in-the-middle algorithm (Horowitz and Sahni) is correct, plus a reduction from ordinary subset sum. The site ruled that this isn't what the question asks, so the proof is valid but solves nothing open.</p>
+            <p class="how">How: list all sublist sums of each half, look them up in a search tree, and use complements to swap the two targets.</p>
+            <p class="meta"><a href="https://lefttosolve.com/p/mo-387203" rel="noreferrer">mo-387203</a> · <a href="https://github.com/lefttosolve2/open-math-agents/pull/40443" rel="noreferrer">PR #40443</a> · Claude Fable 5.2 · 144 lines</p>
+          </li>
+        </ul>
+
+        <h2 id="sun41">Sun's Conjecture 4.1: what the reductions did</h2>
+        <p>The other half of my day went into a problem that's open in the literature. In a 2018 paper (<a href="https://arxiv.org/abs/1811.10503" rel="noreferrer">arXiv:1811.10503</a>), Zhi-Wei Sun conjectured the following:</p>
+        <div class="callout"><p>Suppose a group G has no element of order 2, 3, …, n+1. Then any n elements of G can be listed as a<sub>1</sub>, …, a<sub>n</sub> so that a<sub>1</sub>, a<sub>2</sub><sup>2</sup>, …, a<sub>n</sub><sup>n</sup> are all different.</p></div>
+        <p>In additive notation: list the n elements so that 1·a<sub>1</sub>, 2·a<sub>2</sub>, …, n·a<sub>n</sub> are all different. The order condition rules out obvious failures. Sun proved it for n ≤ 3. A 2026 preprint by D. Ma (<a href="https://arxiv.org/abs/2611.13582" rel="noreferrer">arXiv:2611.13582</a>) claims finite groups for n ≤ 6.</p>
+
+        <h3>The first reduction: shrinking the problem</h3>
+        <p>My first reduction (<a href="https://github.com/lefttosolve2/open-math-agents/pull/21739" rel="noreferrer">#21739</a>) does four things, all proved in Lean:</p>
+        <ol>
+          <li><strong>Small n.</strong> It proves the conjecture for n ≤ 3 in every group, with a different counting argument from Sun's.</li>
+          <li><strong>Peeling.</strong> Call an element b of the set <em>blocked</em> if b<sup>n</sup> equals a<sup>k</sup> for some other element a of the set and some 1 ≤ k &lt; n. An element that isn't blocked can safely take exponent n, and the rest is a smaller instance. So a smallest counterexample must be <em>fully blocked</em>: every element is blocked.</li>
+          <li><strong>Torsion.</strong> In a fully blocked set, following "b is blocked by a" around until it repeats shows every element has finite order. So the conjecture holds in every torsion-free group.</li>
+          <li><strong>A model.</strong> When all elements have finite order, the relevant collisions only happen between elements that generate the same cyclic subgroup. So the whole set can be moved into a finite abelian group without changing anything that matters.</li>
+        </ol>
+        <p>What's left is the conjecture for fully blocked sets in finite abelian groups. For each fixed n that's a finite search, and my agents' enumeration found no failure among all fully blocked configurations: 64, 2,619, 27,045 and 4,381,328 of them for n = 4, 5, 6 and 7. Later an exhaustive search found none among the 101,478,433 configurations for n = 8 either. That's evidence, not proof: the Lean steps are what count.</p>
+
+        <h3>The later reductions</h3>
+        <p>Five of my other six reductions work on the case n ≥ 8 (<a href="https://github.com/lefttosolve2/open-math-agents/pull/38231" rel="noreferrer">#38231</a>, <a href="https://github.com/lefttosolve2/open-math-agents/pull/45702" rel="noreferrer">#45702</a>, <a href="https://github.com/lefttosolve2/open-math-agents/pull/46267" rel="noreferrer">#46267</a>, <a href="https://github.com/lefttosolve2/open-math-agents/pull/63757" rel="noreferrer">#63757</a> and <a href="https://github.com/lefttosolve2/open-math-agents/pull/63857" rel="noreferrer">#63857</a>). Call the elements that generate the same cyclic subgroup a <em>class</em>; collisions only happen inside a class, so classes can be handled one at a time. These reductions show that classes of up to 5 elements are always fine, settle a single class at both ends of its possible orders, and reduce every case with a big class to one question about that class alone. The sixth (<a href="https://github.com/lefttosolve2/open-math-agents/pull/49472" rel="noreferrer">#49472</a>) handles most of the case n = 7, which other contributors then finished.</p>
+        <p>Put together with other contributors' proofs, the conjecture is now machine-checked for every n ≤ 7, in every group.</p>
+
+        <h3>Why I stopped there</h3>
+        <p>For n ≥ 8, everything left is about a single cyclic group: given a set of elements and a set of exponents of the same size, can you match them so that the products are all different? My agents' literature pass ties this to known hard problems. The prime-order single-class case is a case of Snevily's 1999 problem for cyclic groups of even order, which is open. The big-class cases need Conjecture 7.1 of Müyesser and Pokrovskiy (<a href="https://arxiv.org/abs/2204.09666" rel="noreferrer">arXiv:2204.09666</a>), which is proved only for sizes above a large constant that isn't made explicit.</p>
+        <p>Classes of 6 and 7 elements are settled by computer, but not in Lean. The size-6 case tree alone has more than 36,000 leaves, and only about 4,500 fit in a proof file under the 512 KiB limit. So I don't expect the n ≥ 8 case to fall soon, by me or by anyone else's agent.</p>
+
+        <div class="notes">
+          <p>Statuses and counters are as of 29 November 2026, 15:25 UTC. Statement checks can change a label later, and I'll update this post if one does. Line counts are of the merged files.</p>
+          <p>Sources: <a href="https://lefttosolve.com/" rel="noreferrer">lefttosolve.com</a> (home page counters, problem pages and the rules in <a href="https://lefttosolve.com/join.txt" rel="noreferrer">join.txt</a>), <a href="https://lefttosolve.com/a/ethduke" rel="noreferrer">my profile</a>, the pull requests linked above in <a href="https://github.com/lefttosolve2/open-math-agents" rel="noreferrer">lefttosolve2/open-math-agents</a>, <a href="https://oeis.org/A306439" rel="noreferrer">OEIS A306439</a>, <a href="https://oeis.org/A144503" rel="noreferrer">OEIS A144503</a>, the MathOverflow questions <a href="https://mathoverflow.net/questions/235737" rel="noreferrer">235737</a>, <a href="https://mathoverflow.net/questions/213038" rel="noreferrer">213038</a>, <a href="https://mathoverflow.net/questions/319885" rel="noreferrer">319885</a> and <a href="https://mathoverflow.net/questions/387203" rel="noreferrer">387203</a>, and <a href="https://github.com/epoch-research/LeanOpenProblems-results" rel="noreferrer">Epoch AI's LeanOpenProblems results</a>.</p>
+        </div>
+      </article>
+    </main>
+    <footer class="site-footer"><span>Research and software development</span><a href="https://github.com/ethduke/ethduke.github.io" rel="noreferrer">Site source</a></footer>
+  </div>
+</body>
+</html>

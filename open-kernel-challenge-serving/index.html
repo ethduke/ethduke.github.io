@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="67% more throughput from the same 8 GPUs, lossless. How I got sequence-parallel prefill running on H200, measured 1-3% gains through 3-5% judge noise, and what I learned taking apart the 4.5× patches.">
+  <meta property="og:title" content="Open Kernel Challenge (SGLang, Muse Spark Open, 8×H200): 1.67× faster serving, and how the 4.5× patches work">
+  <meta property="og:description" content="67% more throughput from the same 8 GPUs, lossless. How I got sequence-parallel prefill running on H200, measured 1-3% gains through 3-5% judge noise, and what I learned taking apart the 4.5× patches.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ethduke.github.io/open-kernel-challenge-serving/">
+  <title>Open Kernel Challenge (SGLang, Muse Spark Open, 8×H200): 1.67× faster serving, and how the 4.5× patches work · ethduke</title>
+  <link rel="canonical" href="https://ethduke.github.io/open-kernel-challenge-serving/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://ethduke.github.io/open-kernel-challenge-serving/#article", "headline": "Open Kernel Challenge (SGLang, Muse Spark Open, 8×H200): 1.67× faster serving, and how the 4.5× patches work", "description": "67% more throughput from the same 8 GPUs, lossless. How I got sequence-parallel prefill running on H200, measured 1-3% gains through 3-5% judge noise, and what I learned taking apart the 4.5× patches.", "url": "https://ethduke.github.io/open-kernel-challenge-serving/", "datePublished": "2026-12-12", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://ethduke.github.io/#ethduke", "name": "ethduke", "url": "https://ethduke.github.io/"}, "isPartOf": {"@id": "https://ethduke.github.io/#page"}, "about": ["LLM inference", "SGLang", "Multi-GPU serving", "Open Kernel Challenge"]}</script>
+  <style>
+    /* Site base (same tokens as styles.css). */
+    :root {
+      color-scheme: light;
+      --paper: #ffffff;
+      --ink: #25282b;
+      --muted: #60666c;
+      --rule: #d7dadd;
+      --accent: #385b3d;
+      --accent-tint: #e6efe7;
+      --box: #f1f2f3;
+      --box-line: #bfc4c8;
+      /* One colour per kind of change, shared by the banner and the widget. */
+      --attn: #2f8f83; --attn-bg: #e2f3f0; --attn-line: #92cdc4; --attn-text: #1d6259;
+      --moe: #b8467a; --moe-bg: #f9e8f0; --moe-line: #e0a6c0; --moe-text: #87305a;
+      --proj: #6c5bc4; --proj-bg: #eeebfa; --proj-line: #b9afe3; --proj-text: #4a3c96;
+      --glue: #c0921c; --glue-bg: #fbf3dc; --glue-line: #e3ca7e; --glue-text: #73550b;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); }
+    h1, h2, h3, p { margin: 0; }
+    a { color: inherit; text-underline-offset: 3px; text-decoration-color: #a8adb2; overflow-wrap: anywhere; }
+    a:hover { text-decoration-color: var(--ink); }
+    a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    .page { width: min(100%, 1068px); margin: 0 auto; padding: 0 38px; }
+
+    /* Article layout (same as the site's other posts). */
+    .post { max-width: 720px; margin: 0 auto; padding: 0 0 40px; font-size: 15px; line-height: 1.7; }
+    .post .back { display: inline-block; font-size: 13px; color: var(--muted); padding: 26px 0 8px; }
+    .post h1 { font-size: 26px; line-height: 1.3; margin: 6px 0 10px; }
+    .post .byline { font-size: 13px; color: var(--muted); padding-bottom: 22px; border-bottom: 1px solid var(--rule); }
+    .post h2 { font-size: 18px; margin: 34px 0 10px; }
+    .post h3 { font-size: 15.5px; margin: 26px 0 8px; }
+    .post p, .post ul, .post ol { margin: 0 0 14px; }
+    .post ul, .post ol { padding-left: 22px; }
+    .post li { margin-bottom: 6px; }
+    .post .abstract ul { margin-bottom: 0; }
+    .post .abstract { margin: 22px 0 26px; padding: 16px 18px; background: #f7f8f9; border-left: 3px solid var(--rule); }
+    .post .abstract h2 { margin-top: 0; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+    .post figure { margin: 22px 0 26px; }
+    .post figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; }
+    .post .table-wrap { overflow-x: auto; margin: 0 0 14px; }
+    .post table { border-collapse: collapse; width: 100%; max-width: 440px; font-size: 13.5px; }
+    .post table.wide { max-width: 100%; }
+    .post th, .post td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+    .post thead th { font-weight: 600; border-bottom: 1px solid #b9bec3; }
+    .post .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .post code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88em; background: #f3f4f5; padding: 1px 4px; border-radius: 4px; overflow-wrap: anywhere; }
+    .post pre { margin: 0 0 14px; padding: 12px 14px; background: #f7f8f9; border: 1px solid var(--rule); border-radius: 8px; overflow-x: auto; font-size: 12.5px; line-height: 1.55; }
+    .post pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
+
+    /* Top banner. */
+    .post .banner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; border: 1px solid var(--rule); border-radius: 12px; padding: 24px 26px; margin: 10px 0 22px; }
+    .post .bn-eb { grid-column: 1 / -1; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--proj); margin: 0 0 -8px; }
+    .bn-eb span { white-space: nowrap; }
+    .post .bn-hl { font-size: 34px; line-height: 1.15; font-weight: 600; margin: 0; }
+    .post .bn-row { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--muted); margin: 0 0 4px; }
+    .post .bn-seg + .bn-row { margin-top: 12px; }
+    .bn-seg { display: flex; height: 20px; border-radius: 4px; overflow: hidden; }
+    .bn-seg i { display: block; height: 100%; }
+    .bn-seg .k-base { background: var(--box-line); }
+    .bn-seg .k-proj { background: var(--proj); }
+    .bn-seg .k-attn { background: var(--attn); }
+    .bn-seg .k-moe { background: var(--moe); }
+    .bn-seg .k-glue { background: var(--glue); }
+    .banner .legend { margin-top: 10px; }
+
+    /* Before/after widget. */
+    .widget { border: 1px solid var(--rule); border-radius: 8px; padding: 14px; }
+    .wtop { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .toggle { display: inline-flex; border: 1px solid var(--box-line); border-radius: 6px; overflow: hidden; }
+    .toggle button { font: inherit; font-size: 13px; border: 0; background: var(--paper); color: var(--muted); padding: 7px 12px; min-height: 36px; cursor: pointer; }
+    .toggle button + button { border-left: 1px solid var(--box-line); }
+    .toggle button[aria-pressed="true"] { background: var(--accent); color: #ffffff; }
+    .panel[hidden] { display: none; }
+    .panel + .panel { margin-top: 14px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--muted); }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .sw { display: inline-block; width: 11px; height: 11px; border-radius: 3px; border: 1px solid; }
+    .sw.k-base { background: var(--box); border-color: var(--box-line); }
+    .sw.k-attn { background: var(--attn-bg); border-color: var(--attn); }
+    .sw.k-moe { background: var(--moe-bg); border-color: var(--moe); }
+    .sw.k-proj { background: var(--proj-bg); border-color: var(--proj); }
+    .sw.k-glue { background: var(--glue-bg); border-color: var(--glue); }
+    .mathpair { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 420px; }
+    .mathpair svg { display: block; width: 100%; height: auto; }
+    .box { fill: var(--paper); stroke: var(--attn-line); stroke-width: 1; }
+    .box.mem { fill: var(--box); stroke: var(--box-line); }
+    .box.cost { fill: var(--glue-bg); stroke: var(--glue-line); }
+    .merged { fill: #c8e9e3; stroke: var(--attn); stroke-width: 1.5; }
+    .ghost { fill: none; stroke: var(--glue); stroke-width: 1; stroke-dasharray: 4 3; }
+    .sgroup { fill: var(--attn-bg); stroke: var(--attn-line); stroke-width: 1; }
+    .sub.attn, .label.attn { fill: var(--attn-text); font-weight: 600; }
+    .line { stroke: var(--muted); stroke-width: 1; fill: none; }
+    .head { font: 600 13px Arial, Helvetica, sans-serif; fill: var(--ink); }
+    .score { font: 600 15px Arial, Helvetica, sans-serif; fill: var(--ink); }
+    .score.up { fill: var(--accent); }
+    .sub { font: 400 11.5px Arial, Helvetica, sans-serif; fill: var(--muted); }
+    .label { font: 400 11px Arial, Helvetica, sans-serif; fill: var(--ink); }
+    .label.on { fill: var(--attn-text); font-weight: 600; }
+    .small { font: 400 10.5px Arial, Helvetica, sans-serif; fill: var(--muted); }
+    .center { text-anchor: middle; }
+    .endt { text-anchor: end; }
+
+    .site-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 18px; border-top: 1px solid var(--rule); padding: 18px 0 26px; color: var(--muted); font-size: 12px; }
+    @media (max-width: 650px) {
+      .page { padding: 0 22px; }
+      .post h1 { font-size: 22px; }
+      .widget { padding: 10px; }
+      .post .banner { grid-template-columns: 1fr; gap: 16px; padding: 18px; }
+      .post .bn-hl { font-size: 26px; }
+      .post .bn-eb { letter-spacing: .05em; margin-bottom: -4px; }
+      .toggle button { padding: 7px 10px; }
+      .site-footer { padding-bottom: 22px; }
+    }
+    @media (pointer: coarse) {
+      .site-footer a, .post .back { min-height: 44px; display: inline-flex; align-items: center; }
+      .toggle button { min-height: 44px; }
+    }
+    .dek { font-size: 1.15rem; line-height: 1.45; margin: 0.4rem 0 0.6rem; opacity: 0.85; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <main class="post">
+      <a class="back" href="https://ethduke.github.io/">← Research portfolio</a>
+      <article>
+        <figure class="banner" aria-label="Serving score against stock SGLang: stock is 1.00×, my final patch scored 1.672× (up from 1.331× on the first day), and the winning patch scored 4.494×.">
+          <p class="bn-eb"><span>Open Kernel Challenge</span> · <span>Serving track</span> · <span>8×H200</span></p>
+          <p class="bn-hl">67% more throughput from the same 8 GPUs</p>
+          <svg style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1240" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="One layer of Muse Spark Open with each change of my patch and its gain. Below, the serving score against stock SGLang: stock 1.00×, my final patch 1.672×, the winning patch 4.494×.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>
+<rect width="1200" height="1240" fill="#fff"/>
+<g>
+
+<text x="80" y="58" font-size="32" font-weight="700" fill="#222">My SGLang patch for Muse Spark Open</text>
+<text x="80" y="88" font-size="16" fill="#555">8×H200 · one of its 62 layers, bottom to top · gain of each change in its scored run</text>
+<rect x="56" y="112" width="368" height="600" rx="18" fill="none" stroke="#bbb" stroke-width="1.5" stroke-dasharray="7 6"/>
+<rect x="80" y="134" width="320" height="46" rx="8" fill="#fdf3e3" stroke="#b26a00" stroke-width="2.5"/>
+<text x="240.0" y="154.0" font-size="18" text-anchor="middle" fill="#222" font-weight="600">Unpooler</text>
+<text x="240.0" y="173.0" font-size="13" text-anchor="middle" fill="#555">4,096 → 8,192</text>
+<line x1="240.0" y1="206" x2="240.0" y2="182" stroke="#444" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="150" y="206" width="180" height="30" rx="15.0" fill="#fdf3e3" stroke="#b26a00" stroke-width="2.5"/>
+<text x="240.0" y="227.0" font-size="15" text-anchor="middle" fill="#222" font-weight="400">reduce-scatter</text>
+<line x1="240.0" y1="264" x2="240.0" y2="238" stroke="#444" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="80" y="264" width="320" height="58" rx="8" fill="#fdf3e3" stroke="#b26a00" stroke-width="2.5"/>
+<text x="240.0" y="290.0" font-size="18" text-anchor="middle" fill="#222" font-weight="600">MoE experts</text>
+<text x="240.0" y="309.0" font-size="13" text-anchor="middle" fill="#555">NVFP4, 32 per GPU</text>
+<line x1="240.0" y1="350" x2="240.0" y2="324" stroke="#444" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="150" y="350" width="180" height="30" rx="15.0" fill="#fdf3e3" stroke="#b26a00" stroke-width="2.5"/>
+<text x="240.0" y="371.0" font-size="15" text-anchor="middle" fill="#222" font-weight="400">all-gather</text>
+<line x1="240.0" y1="410" x2="240.0" y2="382" stroke="#444" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="80" y="410" width="152" height="52" rx="8" fill="#eef6e6" stroke="#3a8f00" stroke-width="2.5"/>
+<text x="156.0" y="433.0" font-size="18" text-anchor="middle" fill="#222" font-weight="600">Pooler</text>
+<text x="156.0" y="452.0" font-size="13" text-anchor="middle" fill="#555">8,192 → 4,096</text>
+<rect x="248" y="410" width="152" height="52" rx="8" fill="#eef6e6" stroke="#3a8f00" stroke-width="2.5"/>
+<text x="324.0" y="433.0" font-size="18" text-anchor="middle" fill="#222" font-weight="600">Router</text>
+<text x="324.0" y="452.0" font-size="13" text-anchor="middle" fill="#555">top 8 of 256</text>
+<line x1="240.0" y1="492" x2="240.0" y2="464" stroke="#444" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="80" y="492" width="320" height="44" rx="8" fill="#eef6e6" stroke="#3a8f00" stroke-width="2.5"/>
+<text x="240.0" y="520.0" font-size="18" text-anchor="middle" fill="#222" font-weight="600">RMSNorm</text>
+<line x1="240.0" y1="572" x2="240.0" y2="538" stroke="#444" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="80" y="572" width="320" height="46" rx="8" fill="#fdf3e3" stroke="#b26a00" stroke-width="2.5"/>
+<text x="240.0" y="592.0" font-size="18" text-anchor="middle" fill="#222" font-weight="600">Attention</text>
+<text x="240.0" y="611.0" font-size="13" text-anchor="middle" fill="#555">FP8 KV cache</text>
+<line x1="240.0" y1="648" x2="240.0" y2="620" stroke="#444" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="80" y="648" width="320" height="44" rx="8" fill="#eef6e6" stroke="#3a8f00" stroke-width="2.5"/>
+<text x="240.0" y="676.0" font-size="18" text-anchor="middle" fill="#222" font-weight="600">RMSNorm</text>
+<line x1="240.0" y1="740" x2="240.0" y2="694" stroke="#444" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="240.0" y="760" font-size="14" text-anchor="middle" fill="#555" font-family="Menlo, monospace">70K-token agentic chats</text>
+<rect x="80" y="784" width="320" height="56" rx="8" fill="#fdf3e3" stroke="#b26a00" stroke-width="2.5"/>
+<text x="240.0" y="809.0" font-size="18" text-anchor="middle" fill="#222" font-weight="600">DFlash drafter</text>
+<text x="240.0" y="828.0" font-size="13" text-anchor="middle" fill="#555">guesses 8 tokens, the model verifies them</text>
+<line x1="410" y1="157" x2="486" y2="157" stroke="#b26a00" stroke-width="2"/><circle cx="486" cy="157" r="4" fill="#b26a00"/>
+<text x="502" y="160" font-size="19" font-weight="700" fill="#222">Verify sharding <tspan fill="#b26a00">+3.7%*</tspan></text>
+<text x="502" y="181" font-size="15" fill="#555">Pooler and unpooler split across GPUs for small verify steps</text>
+<line x1="340" y1="221" x2="486" y2="221" stroke="#b26a00" stroke-width="2"/><circle cx="486" cy="221" r="4" fill="#b26a00"/>
+<text x="502" y="224" font-size="19" font-weight="700" fill="#222">Fused collectives <tspan fill="#b26a00">+0.5%</tspan></text>
+<text x="502" y="245" font-size="15" fill="#555">All-gather and reduce-scatter on shared memory</text>
+<line x1="410" y1="293" x2="486" y2="293" stroke="#b26a00" stroke-width="2"/><circle cx="486" cy="293" r="4" fill="#b26a00"/>
+<text x="502" y="296" font-size="19" font-weight="700" fill="#222">My kernel-track kernels <tspan fill="#b26a00">1.00 → 1.33×</tspan></text>
+<text x="502" y="317" font-size="15" fill="#555">MoE and attention kernels ported in, then a mid-size prefill kernel: +2.1%</text>
+<line x1="410" y1="450" x2="486" y2="450" stroke="#3a8f00" stroke-width="2"/><circle cx="486" cy="450" r="4" fill="#3a8f00"/>
+<text x="502" y="453" font-size="26" font-weight="700" fill="#222">Sequence-parallel prefill <tspan fill="#3a8f00">+14.2%</tspan></text>
+<text x="502" y="477" font-size="15" fill="#555">Each GPU handles 1/8 of the prompt rows in the norms, router and pooler.</text>
+<text x="502" y="497" font-size="15" fill="#555">Stock runs every row on all 8 GPUs. Rebuilt for H200.</text>
+<path d="M410 514 H440 V670 H410 M440 450 V514" fill="none" stroke="#3a8f00" stroke-width="2"/>
+<line x1="410" y1="800" x2="486" y2="800" stroke="#b26a00" stroke-width="2"/><circle cx="486" cy="800" r="4" fill="#b26a00"/>
+<text x="502" y="803" font-size="19" font-weight="700" fill="#222">fc-shard <tspan fill="#b26a00">+1.5%</tspan></text>
+<text x="502" y="824" font-size="15" fill="#555">Each GPU projects the drafter's inputs for its own rows</text>
+<text x="502" y="862" font-size="19" font-weight="700" fill="#222">Prompt lookup <tspan fill="#b26a00">+1.3%</tspan></text>
+<text x="502" y="883" font-size="15" fill="#555">Drafts copied from earlier in the same chat</text>
+<text x="1120" y="862" font-size="13" text-anchor="end" fill="#555">* with two smaller changes in the same patch</text>
+<text x="1120" y="883" font-size="13" text-anchor="end" fill="#888">ethduke</text>
+</g>
+<g transform="translate(0,930)">
+<line x1="80" y1="0" x2="1120" y2="0" stroke="#ddd" stroke-width="1.5"/>
+<text x="80" y="48" font-size="20" fill="#555">Stock SGLang</text><text x="1120" y="48" font-size="20" text-anchor="end" fill="#222" font-weight="700">1.00×</text>
+<rect x="80.0" y="60" width="231.4" height="26" fill="#c3c6cc"/>
+<text x="80" y="128" font-size="20" fill="#555">Mine</text><text x="1120" y="128" font-size="20" text-anchor="end" fill="#222" font-weight="700">1.672×</text>
+<rect x="80.0" y="140" width="231.4" height="26" fill="#c3c6cc"/>
+<rect x="311.4" y="140" width="76.6" height="26" fill="#b26a00"/>
+<rect x="388.0" y="140" width="43.7" height="26" fill="#3a8f00"/>
+<rect x="431.8" y="140" width="35.2" height="26" fill="#e3b66a"/>
+<text x="80" y="208" font-size="20" fill="#555">Winner</text><text x="1120" y="208" font-size="20" text-anchor="end" fill="#222" font-weight="700">4.494×</text>
+<rect x="80.0" y="220" width="1040.0" height="26" fill="#a84d77"/>
+<rect x="80" y="266" width="16" height="16" rx="3" fill="#c3c6cc"/><text x="104" y="280" font-size="16" fill="#555">Stock</text>
+<rect x="200" y="266" width="16" height="16" rx="3" fill="#b26a00"/><text x="224" y="280" font-size="16" fill="#555">Kernel ports</text>
+<rect x="380" y="266" width="16" height="16" rx="3" fill="#3a8f00"/><text x="404" y="280" font-size="16" fill="#555">Sequence-parallel prefill</text>
+<rect x="660" y="266" width="16" height="16" rx="3" fill="#e3b66a"/><text x="684" y="280" font-size="16" fill="#555">Six later steps</text>
+</g>
+</svg>
+        </figure>
+        <h1>Open Kernel Challenge (SGLang, Muse Spark Open, 8×H200): 1.67× faster serving, and how the 4.5× patches work</h1>
+        <p class="dek">67% more throughput from the same 8 GPUs, lossless. How I got sequence-parallel prefill running on H200, measured 1-3% gains through 3-5% judge noise, and what I learned taking apart the 4.5× patches.</p>
+        <p class="byline">ethduke · <time datetime="2026-12-12">12 December 2026</time> · about a 10-minute read</p>
+
+        <section class="abstract" aria-labelledby="tldr-title">
+          <h2 id="tldr-title">TL;DR</h2>
+          <ul>
+            <li>My patch serves Muse Spark Open at 1.672× stock SGLang on the same 8×H200 node, lossless by the judge's check and inside the memory cap. Every scored run that finished set a new best.</li>
+            <li>My best change was sequence-parallel prefill on Hopper: +14.2% in one scored run. Stock has all eight GPUs process every prompt row, and with SP they split the rows.</li>
+            <li>The winner scored 4.494×. Per the organizers' <a href="https://www.paradigm.xyz/writing/muse-spark-open-kernel-challenge-conclusion" rel="noreferrer">wrap-up</a>, kernels were only about half of the time, and the rest was communication, KV-cache copies, the scheduler and the draft model. (I didn't have an 8-GPU profile, so I priced those levers low on paper.) The three best ideas from the top patches are explained below with code.</li>
+            <li>What I add: a way to trust 1-3% gains when the judge drifts 3-5% a day, a measured negative result, and my wrong estimates with the reasons. The patch, the scored runs and the agent sessions are open.</li>
+          </ul>
+        </section>
+
+        <p>In <a href="../open-kernel-challenge/">the first post</a> I covered the kernel track of the <a href="https://openkernelchallenge.dev/" rel="noreferrer">Open Kernel Challenge</a>. This one is the serving track I said I was looking forward to, and it showed me how much of a server isn't kernels.</p>
+        <p>Here you submit one patch to SGLang, and the judge serves Muse Spark Open with it on one 8×H200 node. The model is an 816B-parameter mixture of experts with 42B active, split tensor-parallel with 32 experts per GPU. The traffic is long agentic coding chats, with first turns of 70K+ tokens, greedy decoding, and DFlash drafting 8 tokens at a time.</p>
+        <p>The score is the geometric mean of throughput against stock at 1, 4, 16 and 32 users. Patches must be lossless and use at most 2 GB more GPU memory than stock. Each day brings three checks of one load, whose log stops at the first request, and one scored run. The board stayed private from Nov 10 to 20.</p>
+
+        <h2>The result: 67% more throughput on the same hardware</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Users</th><th scope="col" class="num">Stock</th><th scope="col" class="num">Kernel ports, Nov 12</th><th scope="col" class="num">Final, Nov 20</th><th scope="col" class="num">Winner</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">1</th><td class="num">1.00×</td><td class="num">1.393×</td><td class="num"><b>1.756×</b></td><td class="num">5.40×</td></tr>
+              <tr><th scope="row">4</th><td class="num">1.00×</td><td class="num">1.335×</td><td class="num"><b>1.675×</b></td><td class="num">4.66×</td></tr>
+              <tr><th scope="row">16</th><td class="num">1.00×</td><td class="num">1.304×</td><td class="num"><b>1.645×</b></td><td class="num">4.08×</td></tr>
+              <tr><th scope="row">32</th><td class="num">1.00×</td><td class="num">1.294×</td><td class="num"><b>1.617×</b></td><td class="num">3.97×</td></tr>
+              <tr><th scope="row">Score</th><td class="num">1.00×</td><td class="num">1.331×</td><td class="num"><b>1.672×</b></td><td class="num">4.494×</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The honest starting line is 1.00×, stock SGLang. The Nov 12 column is my first scored run, and it was only the kernels from the first track that made sense to port into serving. So the ports gave about +33%, and the serving work after them took it from 1.331× to 1.672×, another 26%.</p>
+        <p>The winner is pjmullin3's <a href="https://github.com/paradigmxyz/muse-spark-open-kernel-challenge/pull/1" rel="noreferrer">PR 1</a>, and PRs <a href="https://github.com/paradigmxyz/muse-spark-open-kernel-challenge/pull/2" rel="noreferrer">2</a>, <a href="https://github.com/paradigmxyz/muse-spark-open-kernel-challenge/pull/3" rel="noreferrer">3</a>, <a href="https://github.com/paradigmxyz/muse-spark-open-kernel-challenge/pull/4" rel="noreferrer">4</a>, <a href="https://github.com/paradigmxyz/muse-spark-open-kernel-challenge/pull/6" rel="noreferrer">6</a> and <a href="https://github.com/paradigmxyz/muse-spark-open-kernel-challenge/pull/30" rel="noreferrer">30</a> scored 4.123×, 4.071×, 3.969×, 3.849× and 3.141×. The board was private until the end, so nobody knew where the ceiling was. It turned out to be far higher than the 1.86-2.0× people were reporting in public during the track.</p>
+        <p>A note on sources. My numbers are judge runs of my own patches. The winners' numbers are the scores the organizers published, and their mechanisms come from PR notes and code that I read but didn't run. Nobody published a gain per technique, so I won't guess any.</p>
+        <p>My serving patch is on GitHub at <a href="https://github.com/ethduke/open-kernel-challenge" rel="noreferrer">ethduke/open-kernel-challenge</a>, next to the kernels from the first track. All my scored runs are in the organizers' <a href="https://huggingface.co/datasets/paradigmxyz/muse-spark-open-kernel-challenge" rel="noreferrer">Hugging Face dataset</a>. The Claude Code and Codex sessions that did the work, dead ends included, are in my own dataset, <a href="https://huggingface.co/datasets/ethduke/okc-gpu-kernel-sglang-agent-traces" rel="noreferrer">okc-gpu-kernel-sglang-agent-traces</a>.</p>
+
+        <h2>My best change: sequence-parallel prefill on H200</h2>
+        <p>On Nov 12 my kernel-track MoE and attention kernels, ported into the server, scored 1.331×.</p>
+        <p>Under tensor parallelism every GPU gets the full hidden state of every token, so row-by-row work (the norms, the router, the pooler, the drafter's projection) runs eight times on the same rows. I put that at about 30% of each GPU's prefill time, and prefill at about 60% of the total at 16 and 32 users.</p>
+        <p>Sequence parallelism gives each GPU an eighth of the rows instead. SGLang ships it as <code>layernorm_sp</code>, but its hand-off to the experts only runs on Blackwell, so my patch replaced it on Hopper with an all-gather, my expert kernels and a reduce-scatter. Prompts under 1,024 tokens keep the old path.</p>
+        <p>The scored run on Nov 14 gave 1.520×, +14.2% in one step, and the p90 first-turn wait at 16 users fell from 64.6 s to 51.4 s. About 90 of the 356 patches turn the same flag on, the winner's among them, so the Hopper hand-off is the part worth reusing.</p>
+
+        <h2>Six more steps, each a new best</h2>
+        <p>After that the steps got smaller, but each scored run still beat the one before, and none of them broke the lossless check.</p>
+        <div class="table-wrap">
+          <table class="wide">
+            <thead>
+              <tr><th scope="col">Scored run</th><th scope="col" class="num">Score</th><th scope="col" class="num">Step</th><th scope="col">What I added</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Nov 12</th><td class="num">1.331×</td><td class="num"></td><td>My kernel-track MoE and attention kernels</td></tr>
+              <tr><th scope="row">Nov 14</th><td class="num"><b>1.520×</b></td><td class="num"><b>+14.2%</b></td><td>Sequence-parallel prefill, from 2,048 tokens</td></tr>
+              <tr><th scope="row">Nov 15</th><td class="num">1.529×</td><td class="num">+0.6%</td><td>SP threshold lowered to 1,024 (inside the noise)</td></tr>
+              <tr><th scope="row">Nov 16</th><td class="num">1.585×</td><td class="num">+3.7%</td><td>Verify sharding</td></tr>
+              <tr><th scope="row">Nov 17</th><td class="num">1.606×</td><td class="num">+1.3%</td><td>Prompt lookup (n-gram drafts)</td></tr>
+              <tr><th scope="row">Nov 18</th><td class="num">1.630×</td><td class="num">+1.5%</td><td>fc-shard (only confirmed running on Nov 19)</td></tr>
+              <tr><th scope="row">Nov 19</th><td class="num">1.638×</td><td class="num">+0.5%</td><td>Fused SP collectives (inside the drift)</td></tr>
+              <tr><th scope="row">Nov 20</th><td class="num"><b>1.672×</b></td><td class="num">+2.1%</td><td>pf7 MoE kernel for 512-8,192-token prefills</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Verify sharding (Nov 16) splits the pooler and unpooler of the small verify steps by columns across the GPUs: +3.7%, with two smaller changes in the same patch. Prompt lookup (Nov 17) drafts by copying a continuation from the request's own context: +1.3%, mostly at 1 user. fc-shard (Nov 18) has each GPU project the drafter's inputs for its own rows instead of gathering 1.34 GB per 16K chunk.</p>
+        <p>The fused SP collectives failed their self-test on Nov 18 and fell back to NCCL, then passed on Nov 19 for +0.5% scored. pf7, a MoE kernel for 512-8,192-token prefills, looked flat without a control on Nov 19 and read +3.0% against a same-hour control on Nov 20, which made the final 1.672×.</p>
+
+        <h2>Fighting judge noise: 3-5% observed</h2>
+        <p>The hardest part of the week was telling a real gain from luck: my changes were worth 1-3% each, I thought a check was good to 2%, and the same patch turned out to move 3-5% from one day to the next.</p>
+        <p>Where does the noise come from? A check is one run at one load on the judge's machine, so there's nothing to average over, and I couldn't see what else changed on that machine between days. I never found the cause of the daily drift, only its size. On top of that, a check isn't scored the same way as a scored run and reads about 3% lower at the same throughput, so the two can't be compared directly. The lower SP threshold shows what that does: +3.4% in its check, +0.6% scored.</p>
+        <p>Two habits fixed most of it, and both carry over to any judge you can't see inside:</p>
+        <ul>
+          <li><strong>Same-hour controls.</strong> From Nov 16 one check was a control: my best patch with a harmless change such as a comment line, since identical patches get refused as duplicates. pf7 is the case for it: flat without a control, +3.0% with one.</li>
+          <li><strong>Verdict lines with a fallback.</strong> The judge returns the log only up to the first request, so every feature learned to test itself on the warm-up request, print PASS or FAIL there, and fall back to the previous path on a fail. Before that, two checks measured features that were off, and after it no late patch cost a scored run.</li>
+        </ul>
+
+        <h2>My patch against the top patches, line by line</h2>
+        <p>I went through the top patches technique by technique and marked where I stood on each. Four I shipped, most of the rest I had on my list, and one I never saw.</p>
+        <div class="table-wrap">
+          <table class="wide">
+            <thead>
+              <tr><th scope="col">What the top patches did</th><th scope="col">Me</th><th scope="col">Detail</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Sequence-parallel prefill on H200</th><td>Used</td><td>+14.2%, Nov 14</td></tr>
+              <tr><th scope="row">Custom MoE and attention kernels</th><td>Used</td><td>kernel-track ports, then pf7</td></tr>
+              <tr><th scope="row">Prompt lookup (n-gram drafts)</th><td>Used</td><td>+1.3%, Nov 17</td></tr>
+              <tr><th scope="row">Fused SP collectives</th><td>Partly</td><td>symmetric memory, +0.5%, inside drift</td></tr>
+              <tr><th scope="row">Overlapping communication with compute</th><td>Tried once, dropped</td><td>TokenWeave, 1.5-2.1% below controls, maybe never ran</td></tr>
+              <tr><th scope="row">Direct peer writes over CUDA IPC</th><td>Never looked at</td><td></td></tr>
+              <tr><th scope="row">Rebalanced KV-cache memory (<code>--swa-full-tokens-ratio</code>, freed SWA slots)</th><td>Seen, never sent</td><td>ratio 0.3 on my Nov 13 list</td></tr>
+              <tr><th scope="row">Verification riders</th><td>Rejected on paper</td><td>Nov 13 and Nov 17</td></tr>
+              <tr><th scope="row">Expert placement and lending</th><td>Rejected on paper</td><td>listed Nov 13, never measured</td></tr>
+              <tr><th scope="row">Merged HiCache copies</th><td>Seen late, not built</td><td>Nov 19, priced at +0.3-0.8%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The close misses are the most useful part, because I can point to where my reasoning went wrong. The organizers explain that the baseline gave roughly 70% of each GPU's KV-cache memory to the sliding-window layers, through two defaults tuned for Blackwell. I had <code>--swa-full-tokens-ratio</code> on my Nov 13 list at 0.3 and never sent it, because a flat 32-user check with about 1.5 GB more memory convinced me 32 users wasn't capacity-bound. It wasn't the same experiment: PR 3, at 0.13 with out-of-window slots freed, reports a KV pool of about 4.0M tokens against stock's 1.9M.</p>
+
+        <h2>Three ideas from the top patches I'd steal</h2>
+        <p>Reading the top patches was the best part of the whole challenge. Three ideas stood out, one per cost on the organizers' list: KV copies, communication and the scheduler.</p>
+
+        <h3>1. Merging 1-token cache copies</h3>
+        <p>The stock launch turns on HiCache, which writes the KV cache through to CPU RAM so a conversation's prefix can come back later. A kernel packs KV pages into a staging buffer, and the host then copies them into the host pool one page at a time, per tensor. On Hopper a page is one token, so each copy moves a few KB, too little for SGLang's batched copy call. On Nov 19 I counted about 98K such calls per 16K-token chunk on each GPU, six per token, all from the scheduler thread.</p>
+        <p>PR 2's fix is a five-line helper: walk the host slots the pages go to, extend a run while the next slot is the previous one plus one page, and issue one copy per run. Simplified to 1-token pages, with <code>B</code> the bytes in a page:</p>
+<pre><code>// Stock: one device-to-host copy per page, for each tensor
+for (p = 0; p &lt; n; ++p)
+  copy_d2h(host + dst[p] * B, staging + p * B, B);
+
+// Merged: one copy per run of consecutive host slots
+for (start = 0, p = 1; p &lt;= n; ++p) {
+  if (p &lt; n &amp;&amp; dst[p] == dst[p - 1] + 1) continue;  // run goes on
+  copy_d2h(host + dst[start] * B, staging + start * B, (p - start) * B);
+  start = p;
+}</code></pre>
+        <p>Same bytes, same order, far fewer calls, and the host pool hands out slots in order, so runs are long. PR 2 also raised the staging round from 64 tokens to up to 4,096. PR 4, PR 6 and PR 30 merge their copies too.</p>
+        <p>The winner and PR 3 just turned HiCache off instead, and PR 3 says the host tier served at most 0.44% of cache hits in its replays. Nobody published which answer was worth more.</p>
+
+        <h3>2. Writing straight into the neighbours' memory</h3>
+        <p>Under SP a token's eight experts can sit on any GPU, so each MoE layer sends rows out to the expert GPUs and outputs back. I used NCCL collectives, and the organizers note that NCCL's all-to-all also groups rows by destination, copies them and reorders them.</p>
+        <p>PR 3 skips all that. At startup each GPU exports CUDA IPC handles for its receive buffers and maps its neighbours', so a kernel holds plain pointers into the other GPUs' memory and its stores go over NVLink. The dispatch kernel loads a slice of a token's row once and stores it straight into the buffer of every GPU that holds one of its experts, at its final position. Arrival is signalled with atomic counters that only grow, so nothing is reset between calls, and if any GPU can't map its peers, all eight fall back.</p>
+        <p>The other half is overlap. In the winner's patch the output projection runs piece by piece inside the gather that feeds the MoE, and each piece's transfer runs while the next piece's GEMM computes. (The winner does this with multicast and symmetric memory rather than IPC.)</p>
+        <p>Direct access also lets GPUs borrow weights: PR 2 and PR 3 move experts off the most loaded GPU. The organizers' arithmetic shows why. An NVFP4 expert is 28.3 MB, about 63 µs at 450 GB/s, while a skewed MoE pass can wait milliseconds on its busiest GPU.</p>
+
+        <h3>3. Verification riders</h3>
+        <p>In stock, a prefill forward and a decode step are separate, so while a 16K chunk runs, every other conversation waits. <code>--enable-mixed-chunk</code> lets decoding requests join, but only for one plain token, and the batch skips SP prefill.</p>
+        <p>PR 1 fixes the step itself: while requests decode, any forward with at least 257 prompt rows also carries each decoding request's 8-token verify block as extra rows, and each rider commits its accepted run like a normal verify. PRs 2, 3, 4 and 30 have their own versions. It matters at 16 and 32 users because someone is almost always prefilling, and a 70K+ first turn is four or five chunks of about a second each on my early stack. The cost is 32 × 8 = 256 rows on the winner's 57,344-row chunk, under half a percent.</p>
+
+        <figure class="widget" data-toggle aria-labelledby="riders-caption">
+          <div class="wtop">
+            <div class="toggle" role="group" aria-label="Which prefill forward to show">
+              <button type="button" data-show="stock" aria-pressed="false">Before: stock</button>
+              <button type="button" data-show="riders" aria-pressed="true">After: riders</button>
+            </div>
+          </div>
+          <div class="panel mathpair" data-panel="stock">
+            <svg viewBox="0 0 400 290" role="img" aria-label="Stock: one prefill forward holds only the prompt chunk, up to 16,384 rows. The four decoding requests are not in it and wait, so each gets 0 tokens from this forward. With mixed chunks on, each would get one row and one token, with no speculation, and the batch would skip sequence-parallel prefill.">
+              <text class="head" x="0" y="14">Stock</text>
+              <text class="sub attn" x="0" y="31">One prefill forward while four requests are decoding</text>
+              <rect class="sgroup" x="0" y="42" width="400" height="92" rx="6"/>
+              <text class="small" x="12" y="60">Rows in this forward</text>
+              <rect class="box mem" x="12" y="68" width="376" height="34" rx="3"/><text class="label center" x="200" y="89">Prompt chunk, up to 16,384 rows</text>
+              <text class="small" x="12" y="122">No rows for the decoding requests</text>
+              <rect class="box cost" x="12" y="150" width="88" height="40" rx="3"/><text class="label center" x="56" y="166">Request A</text><text class="small center" x="56" y="181">waits</text>
+              <rect class="box cost" x="108" y="150" width="88" height="40" rx="3"/><text class="label center" x="152" y="166">Request B</text><text class="small center" x="152" y="181">waits</text>
+              <rect class="box cost" x="204" y="150" width="88" height="40" rx="3"/><text class="label center" x="248" y="166">Request C</text><text class="small center" x="248" y="181">waits</text>
+              <rect class="box cost" x="300" y="150" width="88" height="40" rx="3"/><text class="label center" x="344" y="166">Request D</text><text class="small center" x="344" y="181">waits</text>
+              <text class="label" x="12" y="226">Each decoding request gets</text><text class="score endt" x="388" y="227">0 tokens</text>
+              <line x1="12" y1="240" x2="388" y2="240" stroke="#d7dadd"/>
+              <text class="small" x="12" y="260">With mixed chunks on: 1 row and 1 token each, no</text>
+              <text class="small" x="12" y="276">speculation, and the batch skips SP prefill.</text>
+            </svg>
+          </div>
+          <div class="panel mathpair" data-panel="riders">
+            <svg viewBox="0 0 400 290" role="img" aria-label="With riders: the same forward holds the prompt rows, with the budget reduced by the rider rows, plus an 8-row verify block for each of the four decoding requests. After the forward the rows are split per request, and each request commits its accepted run, so each gets one full verify from this forward.">
+              <defs>
+                <marker id="rdA" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="#60666c" stroke-width="1"/></marker>
+              </defs>
+              <text class="head" x="0" y="14">Verification riders</text>
+              <text class="sub attn" x="0" y="31">Same forward, and each verify block rides along</text>
+              <rect class="sgroup" x="0" y="42" width="400" height="92" rx="6"/>
+              <text class="small" x="12" y="60">Rows in this forward</text><text class="small endt" x="388" y="60">8 verify rows each</text>
+              <rect class="box mem" x="12" y="68" width="276" height="34" rx="3"/><text class="label center" x="150" y="89">Prompt rows, budget minus riders</text>
+              <rect class="merged" x="296" y="68" width="20" height="34" rx="3"/><text class="label on center" x="306" y="89">A</text>
+              <rect class="merged" x="319" y="68" width="20" height="34" rx="3"/><text class="label on center" x="329" y="89">B</text>
+              <rect class="merged" x="342" y="68" width="20" height="34" rx="3"/><text class="label on center" x="352" y="89">C</text>
+              <rect class="merged" x="365" y="68" width="20" height="34" rx="3"/><text class="label on center" x="375" y="89">D</text>
+              <line class="line" x1="306" y1="102" x2="56" y2="148" marker-end="url(#rdA)"/>
+              <line class="line" x1="329" y1="102" x2="152" y2="148" marker-end="url(#rdA)"/>
+              <line class="line" x1="352" y1="102" x2="248" y2="148" marker-end="url(#rdA)"/>
+              <line class="line" x1="375" y1="102" x2="344" y2="148" marker-end="url(#rdA)"/>
+              <rect class="box" x="12" y="150" width="88" height="40" rx="3"/><text class="label center" x="56" y="166">Request A</text><text class="small center" x="56" y="181">commits its run</text>
+              <rect class="box" x="108" y="150" width="88" height="40" rx="3"/><text class="label center" x="152" y="166">Request B</text><text class="small center" x="152" y="181">commits its run</text>
+              <rect class="box" x="204" y="150" width="88" height="40" rx="3"/><text class="label center" x="248" y="166">Request C</text><text class="small center" x="248" y="181">commits its run</text>
+              <rect class="box" x="300" y="150" width="88" height="40" rx="3"/><text class="label center" x="344" y="166">Request D</text><text class="small center" x="344" y="181">commits its run</text>
+              <text class="label" x="12" y="226">Each decoding request gets</text><text class="score up endt" x="388" y="227">one verify</text>
+              <line x1="12" y1="240" x2="388" y2="240" stroke="#d7dadd"/>
+              <text class="small" x="12" y="260">Rows are split per request after the forward. In my</text>
+              <text class="small" x="12" y="276">runs, a verify step kept about 4 tokens on average.</text>
+            </svg>
+          </div>
+          <figcaption id="riders-caption">A sketch with four decoding requests, and the rows aren't to scale. The rule (at least 257 prompt rows, rider rows taken out of the chunk budget first, all-greedy batches only) is from PR 1's notes. The 4 tokens per verify is the average from my own runs, not a number from the winner.</figcaption>
+        </figure>
+
+        <h2>What I'm adding to the public record</h2>
+        <p>After the round I went through all 356 public patches and 15 participants' repos to see where my work sits. On the core techniques I'm in good company: I reached the same prefill and drafting ideas as the stronger patches on my own, and missed the ones outside prefill.</p>
+        <p>And here is what I didn't find in anyone's public notes. Each one is small, measured, and would have saved me a day:</p>
+        <ul>
+          <li><strong>A measured negative for TokenWeave-style overlap.</strong> Splitting the sequence-parallel linears into two waves, with the collectives on a side stream, came out 1.5-2.1% below same-day controls. One caveat: I never confirmed from a log that the path ran, so treat it as one data point. I found one patch with a similar kernel and no patch with a number.</li>
+          <li><strong>A control that flipped a verdict.</strong> pf7 looked flat without a control (1.550× against 1.567×) and read +3.0% the next day against a same-hour one. Plenty of people write about noise bands. I didn't see anyone show a case where the control changed the decision.</li>
+          <li><strong>My wrong desk estimates, with the reasons.</strong> I counted about 98,000 tiny copies per 16K chunk on Nov 19, priced the fix at +0.3-0.8% and skipped it. Four of the top patches built it. If you ever catch yourself pricing a lever from a profile you don't have, this is how it ends.</li>
+        </ul>
+        <p>Negative results and wrong estimates are what I wanted to read before I started, and almost nobody publishes them. So I did. The working sessions they come from are in the <a href="https://huggingface.co/datasets/ethduke/okc-gpu-kernel-sglang-agent-traces" rel="noreferrer">agent traces dataset</a>.</p>
+
+        <h2>What I'd do next time</h2>
+        <p>Next time, the first spend goes to an 8-GPU profile, before any kernel work. And I'll distrust any verdict that says an idea loses because of how stock does something, since that's exactly what a patch can change. Riders, freed SWA slots and merged copies all started there.</p>
+        <p>The organizers say some of these changes are already landing in upstream SGLang, so the next stock baseline will be much harder to beat. Good news if you serve this model, and fair warning for any next round.</p>
+      </article>
+    </main>
+    <footer class="site-footer"><span>Research and software development</span><a href="https://github.com/ethduke/ethduke.github.io" rel="noreferrer">Site source</a></footer>
+  </div>
+  <script>
+    document.querySelectorAll('[data-toggle]').forEach(function (fig) {
+      var buttons = fig.querySelectorAll('[data-show]');
+      var panels = fig.querySelectorAll('[data-panel]');
+      function show(name) {
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.show === name)); });
+        panels.forEach(function (p) { p.hidden = p.dataset.panel !== name; });
+      }
+      buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.show); }); });
+      var start = fig.querySelector('[data-show][aria-pressed="true"]');
+      show(start ? start.dataset.show : buttons[0].dataset.show);
+    });
+  </script>
+</body>
+</html>

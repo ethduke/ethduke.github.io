@@ -59,7 +59,7 @@ Incremental backfills, normalized SQL tables and reconciliation checks, with rec
 
 ## Writing
 
-- 12 Dec 2026: [Open Kernel Challenge: how I made SGLang serve 1.67× faster](https://ethduke.github.io/open-kernel-challenge-serving/) · [code](https://github.com/ethduke/open-kernel-challenge)
+- 12 Dec 2026: [Open Kernel Challenge: 67% more throughput from the same 8 GPUs](https://ethduke.github.io/open-kernel-challenge-serving/) · [code](https://github.com/ethduke/open-kernel-challenge)
 - 29 Nov 2026: [I pointed my leftover Claude usage at 47,000 open math problems for a day](https://ethduke.github.io/left-to-solve/)
 - 6 Nov 2026: [Open Kernel Challenge: what actually sped up my kernels](https://ethduke.github.io/open-kernel-challenge/) · [code](https://github.com/ethduke/open-kernel-challenge)
 - 5 Nov 2026: [Does Axiom's Stacks library help an AI agent find proofs faster? A quick test](https://ethduke.github.io/axiom-stacks-blind-discovery/)

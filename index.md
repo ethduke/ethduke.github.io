@@ -60,6 +60,7 @@ Incremental backfills, normalized SQL tables and reconciliation checks, with rec
 ## Writing
 
 - 13 Dec 2026 · [The inverse Mostar index problem — from existence to enumeration](https://ethduke.github.io/mostar/)
+- 13 Dec 2026 · [Bipartite graphs of diameter four under a linear Mostar index budget](https://ethduke.github.io/mostar-budgets/) · [PDF](https://github.com/ethduke/ethduke.github.io/releases/download/mostar-budgets-v1/mostar-budgets.pdf)
 - 13 Dec 2026 · [Counting bipartite graphs of fixed Mostar index at diameters three and four](https://ethduke.github.io/mostar-fixed-index/) · [PDF](https://github.com/ethduke/ethduke.github.io/releases/download/mostar-fixed-index-v1/fixed-mostar.pdf)
 - 13 Dec 2026 · [Counting bipartite graphs with a prescribed Mostar index](https://ethduke.github.io/mostar-enumeration/) · [PDF](https://github.com/ethduke/ethduke.github.io/releases/download/mostar-enumeration-v1/mostar-enumeration.pdf)
 - 12 Dec 2026: [Open Kernel Challenge: 67% more throughput from the same 8 GPUs](https://ethduke.github.io/open-kernel-challenge-serving/) · [code](https://github.com/ethduke/open-kernel-challenge)

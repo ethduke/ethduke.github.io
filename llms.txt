@@ -34,6 +34,7 @@ Some projects have public code or model links below. Others link to portfolio su
 
 ## Writing
 
+- [Why Trotignon’s conjecture first fails at 16 vertices](https://ethduke.github.io/trotignon/) · Lean verifies both the counterexample and the exclusion of 4, 8 and 12 vertices. [Lean proof](https://github.com/ethduke/settled-conjectures/blob/v1.4.0/trotignon-1308.6139/TrotignonMinimality.lean#L2460-L2476) · [GitHub v1.4.0](https://github.com/ethduke/settled-conjectures/releases/tag/v1.4.0) · [Zenodo](https://doi.org/10.5281/zenodo.25208850)
 - [The inverse Mostar index problem — from existence to enumeration](https://ethduke.github.io/mostar/) · Lean 4 proofs of two realizability results and three research manuscripts on counting bipartite graphs. The enumeration results have no formal verification.
 - [Bipartite graphs of diameter four under a linear Mostar index budget](https://ethduke.github.io/mostar-budgets/) · For bipartite graphs of diameter four, the count under a linear Mostar index budget has four regimes. The first transition depends on the order modulo four.
 - [Counting bipartite graphs of fixed Mostar index at diameters three and four](https://ethduke.github.io/mostar-fixed-index/) · For fixed even Mostar index at least 16 and growing even order, the diameter-four count has base-two logarithm asymptotic to one eighth of the squared order.

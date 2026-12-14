@@ -6,6 +6,7 @@ Website: https://ethduke.github.io/
 
 ## Writing
 
+- 14 Dec 2026 · [Why Trotignon’s conjecture first fails at 16 vertices](https://ethduke.github.io/trotignon/) · [Lean proof](https://github.com/ethduke/settled-conjectures/blob/v1.4.0/trotignon-1308.6139/TrotignonMinimality.lean#L2460-L2476) · [GitHub v1.4.0](https://github.com/ethduke/settled-conjectures/releases/tag/v1.4.0) · [Zenodo](https://doi.org/10.5281/zenodo.25208850)
 - 13 Dec 2026 · [The inverse Mostar index problem — from existence to enumeration](https://ethduke.github.io/mostar/)
   - [Bipartite graphs of diameter four under a linear Mostar index budget](https://ethduke.github.io/mostar-budgets/) · [PDF](https://github.com/ethduke/ethduke.github.io/releases/download/mostar-budgets-v1/mostar-budgets.pdf)
   - [Counting bipartite graphs of fixed Mostar index at diameters three and four](https://ethduke.github.io/mostar-fixed-index/) · [PDF](https://github.com/ethduke/ethduke.github.io/releases/download/mostar-fixed-index-v1/fixed-mostar.pdf)

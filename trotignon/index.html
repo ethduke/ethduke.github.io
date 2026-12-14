@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <title>Why Trotignon’s conjecture first fails at 16 vertices · ethduke</title>
+  <meta name="description" content="Lean 4 verifies a 16-vertex counterexample to Trotignon’s Conjecture 3.2 and rules out every eligible smaller graph. Rotate the graph 45° to see its complement.">
+  <meta property="og:title" content="Why Trotignon’s conjecture first fails at 16 vertices">
+  <meta property="og:description" content="Lean 4 verifies a 16-vertex counterexample to Trotignon’s Conjecture 3.2 and rules out every eligible smaller graph. Rotate the graph 45° to see its complement.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ethduke.github.io/trotignon/">
+  <link rel="canonical" href="https://ethduke.github.io/trotignon/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=58481f874c1a">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://ethduke.github.io/trotignon/#article", "headline": "Why Trotignon’s conjecture first fails at 16 vertices", "url": "https://ethduke.github.io/trotignon/", "datePublished": "2026-12-14", "description": "Lean 4 verifies a 16-vertex counterexample to Trotignon’s Conjecture 3.2 and rules out every eligible smaller graph. Rotate the graph 45° to see its complement.", "author": {"@type": "Person", "@id": "https://ethduke.github.io/#ethduke", "name": "ethduke", "url": "https://ethduke.github.io/"}, "citation": ["https://arxiv.org/abs/1308.6139", "https://doi.org/10.5281/zenodo.25208850"], "isPartOf": {"@id": "https://ethduke.github.io/#page"}, "inLanguage": "en"}</script>
+  <style>
+    .page { max-width: 900px; }
+    nav, footer, .links { display:flex; align-items:baseline; gap:8px 22px; flex-wrap:wrap; font-size:14px; }
+    nav, footer { justify-content:space-between; color:var(--muted); padding:22px 0; }
+    nav { border-bottom:1px solid var(--ink); }
+    main { display:block; padding:0; }
+    header { padding:32px 0 25px; }
+    h1 { font:clamp(2.1rem,5.2vw,3.35rem)/1.1 "Playfair Display",Georgia,serif; letter-spacing:-.035em; text-wrap:balance; }
+    h2 { font-size:clamp(1.65rem,4vw,2rem); margin:0 0 14px; }
+    p, article li { font:1.125rem/1.62 Georgia,serif; max-width:72ch; }
+    p + p, article li + li { margin-top:12px; }
+    header p { margin:18px 0; font-size:1.22rem; }
+    .links { font-weight:550; }
+    figure { margin:0; border-block:1px solid var(--rule); padding:22px 0; }
+    .pair { display:grid; grid-template-columns:1fr 1fr; gap:6%; max-width:690px; margin:auto; text-align:center; color:#1457aa; }
+    svg { display:block; width:100%; height:auto; }
+    .label { display:block; font:600 14px/1.35 system-ui,sans-serif; margin-top:7px; }
+    .moving .drawing { transform-origin:160px 160px; }
+    #turn { position:absolute; width:1px; height:1px; opacity:0; }
+    #turn:checked ~ .pair .moving { color:#ac431e; }
+    #turn:checked ~ .pair .drawing-right .drawing { transform:rotate(45deg); }
+    #turn:checked ~ .pair .start, #turn:not(:checked) ~ .pair .end { display:none; }
+    #turn:focus-visible ~ figcaption label { outline:2px solid var(--ink); outline-offset:4px; }
+    @media (prefers-reduced-motion:no-preference) {
+      .moving .drawing { transition:transform 1.15s cubic-bezier(.4,0,.2,1); }
+      .moving { transition:color .9s; }
+    }
+    figcaption { display:flex; align-items:center; justify-content:center; gap:18px; margin:22px auto 0; max-width:680px; color:var(--muted); font-size:14px; }
+    label { flex:none; display:flex; align-items:center; gap:9px; cursor:pointer; color:var(--accent); padding:9px 15px; font-weight:600; border:1px solid currentColor; border-radius:6px; min-height:44px; }
+    label:hover { background:#eef6f3; }
+    label::before { content:"↻"; font:22px/1 system-ui,sans-serif; }
+    #turn:checked ~ figcaption label::before { content:"↺"; }
+    section { padding:26px 0; }
+    section + section, footer { border-top:1px solid var(--rule); }
+    ul { padding-left:22px; }
+    .note { color:var(--muted); font:14px/1.65 system-ui,sans-serif; max-width:84ch; }
+    @media (max-width:600px) {
+      .page { padding:0 18px; }
+      header, section { padding:22px 0; }
+      p, article li, header p { font-size:1.06rem; }
+      nav, footer { font-size:13px; padding:15px 0; }
+      .links { gap:10px 16px; }
+      .pair { gap:3%; }
+      .label { font-size:13px; }
+      figcaption { flex-direction:column; gap:12px; margin-top:16px; }
+    }
+    @media print { figcaption label { display:none; } }
+  </style>
+</head>
+<body>
+<div class="page">
+  <nav aria-label="Article"><a href="../#writing-title">← Research portfolio</a><span>Graph theory · <time datetime="2026-12-14">14 Dec 2026</time></span></nav>
+  <main>
+    <article>
+      <header>
+        <h1>Why Trotignon’s conjecture first fails at 16 vertices</h1>
+        <p>We found a graph with 16 vertices that disproves a conjecture from 2005. Could a smaller graph do it? Lean 4 now verifies the example and rules out all three smaller sizes the conjecture allows.</p>
+        <div class="links"><a href="https://github.com/ethduke/settled-conjectures/blob/v1.4.0/trotignon-1308.6139/TrotignonMinimality.lean#L2460-L2476">Lean proof</a><a href="https://github.com/ethduke/settled-conjectures/releases/tag/v1.4.0">GitHub v1.4.0</a><a href="https://doi.org/10.5281/zenodo.25208850">Zenodo archive</a></div>
+      </header>
+      <figure aria-label="A graph on 16 vertices and its 45-degree rotation">
+        <input id="turn" type="checkbox" checked aria-label="Rotate the right graph 45 degrees" aria-describedby="guide">
+        <div class="pair">
+          <div><svg viewBox="0 0 320 320" aria-hidden="true" focusable="false">
+            <g class="drawing">
+              <path d="M132.102 19.748L239.447 41.1 M132.102 19.748L300.252 132.102 M132.102 19.748L278.9 239.447 M132.102 19.748L187.898 300.252 M132.102 19.748L19.748 187.898 M132.102 19.748L187.898 19.748 M132.102 19.748L278.9 80.553 M132.102 19.748L300.252 187.898 M132.102 19.748L239.447 278.9 M239.447 41.1L19.748 187.898 M239.447 41.1L187.898 19.748 M239.447 41.1L41.1 239.447 M239.447 41.1L19.748 132.102 M239.447 41.1L80.553 41.1 M300.252 132.102L278.9 239.447 M300.252 132.102L187.898 300.252 M300.252 132.102L80.553 278.9 M300.252 132.102L19.748 187.898 M300.252 132.102L300.252 187.898 M300.252 132.102L239.447 278.9 M300.252 132.102L132.102 300.252 M300.252 132.102L41.1 239.447 M278.9 239.447L187.898 19.748 M278.9 239.447L278.9 80.553 M278.9 239.447L300.252 187.898 M278.9 239.447L80.553 41.1 M187.898 300.252L80.553 278.9 M187.898 300.252L19.748 187.898 M187.898 300.252L41.1 80.553 M187.898 300.252L132.102 300.252 M187.898 300.252L41.1 239.447 M187.898 300.252L19.748 132.102 M187.898 300.252L80.553 41.1 M80.553 278.9L278.9 80.553 M80.553 278.9L300.252 187.898 M80.553 278.9L239.447 278.9 M80.553 278.9L132.102 300.252 M19.748 187.898L41.1 80.553 M19.748 187.898L187.898 19.748 M19.748 187.898L278.9 80.553 M19.748 187.898L19.748 132.102 M19.748 187.898L80.553 41.1 M41.1 80.553L239.447 278.9 M41.1 80.553L132.102 300.252 M41.1 80.553L41.1 239.447 M41.1 80.553L19.748 132.102 M187.898 19.748L41.1 239.447 M187.898 19.748L80.553 41.1 M278.9 80.553L300.252 187.898 M278.9 80.553L239.447 278.9 M278.9 80.553L132.102 300.252 M278.9 80.553L41.1 239.447 M278.9 80.553L80.553 41.1 M300.252 187.898L80.553 41.1 M239.447 278.9L132.102 300.252 M239.447 278.9L41.1 239.447 M239.447 278.9L19.748 132.102 M239.447 278.9L80.553 41.1 M41.1 239.447L19.748 132.102 M41.1 239.447L80.553 41.1" fill="none" stroke="currentColor" stroke-width="1.65"/>
+              <g fill="#172923" stroke="white" stroke-width="1.6">
+              <circle cx="132.102" cy="19.748" r="6"/>
+              <circle cx="187.898" cy="19.748" r="6"/>
+              <circle cx="239.447" cy="41.1" r="6"/>
+              <circle cx="278.9" cy="80.553" r="6"/>
+              <circle cx="300.252" cy="132.102" r="6"/>
+              <circle cx="300.252" cy="187.898" r="6"/>
+              <circle cx="278.9" cy="239.447" r="6"/>
+              <circle cx="239.447" cy="278.9" r="6"/>
+              <circle cx="187.898" cy="300.252" r="6"/>
+              <circle cx="132.102" cy="300.252" r="6"/>
+              <circle cx="80.553" cy="278.9" r="6"/>
+              <circle cx="41.1" cy="239.447" r="6"/>
+              <circle cx="19.748" cy="187.898" r="6"/>
+              <circle cx="19.748" cy="132.102" r="6"/>
+              <circle cx="41.1" cy="80.553" r="6"/>
+              <circle cx="80.553" cy="41.1" r="6"/>
+              </g>
+            </g>
+            <g fill="white" stroke="currentColor" stroke-width="4"><circle cx="132.102" cy="19.748" r="7.5"/><circle cx="187.898" cy="19.748" r="7.5"/></g>
+          </svg>
+            <span class="label">Original · 60 edges</span>
+          </div>
+          <div class="moving drawing-right"><svg viewBox="0 0 320 320" aria-hidden="true" focusable="false">
+            <g class="drawing">
+              <path d="M132.102 19.748L239.447 41.1 M132.102 19.748L300.252 132.102 M132.102 19.748L278.9 239.447 M132.102 19.748L187.898 300.252 M132.102 19.748L19.748 187.898 M132.102 19.748L187.898 19.748 M132.102 19.748L278.9 80.553 M132.102 19.748L300.252 187.898 M132.102 19.748L239.447 278.9 M239.447 41.1L19.748 187.898 M239.447 41.1L187.898 19.748 M239.447 41.1L41.1 239.447 M239.447 41.1L19.748 132.102 M239.447 41.1L80.553 41.1 M300.252 132.102L278.9 239.447 M300.252 132.102L187.898 300.252 M300.252 132.102L80.553 278.9 M300.252 132.102L19.748 187.898 M300.252 132.102L300.252 187.898 M300.252 132.102L239.447 278.9 M300.252 132.102L132.102 300.252 M300.252 132.102L41.1 239.447 M278.9 239.447L187.898 19.748 M278.9 239.447L278.9 80.553 M278.9 239.447L300.252 187.898 M278.9 239.447L80.553 41.1 M187.898 300.252L80.553 278.9 M187.898 300.252L19.748 187.898 M187.898 300.252L41.1 80.553 M187.898 300.252L132.102 300.252 M187.898 300.252L41.1 239.447 M187.898 300.252L19.748 132.102 M187.898 300.252L80.553 41.1 M80.553 278.9L278.9 80.553 M80.553 278.9L300.252 187.898 M80.553 278.9L239.447 278.9 M80.553 278.9L132.102 300.252 M19.748 187.898L41.1 80.553 M19.748 187.898L187.898 19.748 M19.748 187.898L278.9 80.553 M19.748 187.898L19.748 132.102 M19.748 187.898L80.553 41.1 M41.1 80.553L239.447 278.9 M41.1 80.553L132.102 300.252 M41.1 80.553L41.1 239.447 M41.1 80.553L19.748 132.102 M187.898 19.748L41.1 239.447 M187.898 19.748L80.553 41.1 M278.9 80.553L300.252 187.898 M278.9 80.553L239.447 278.9 M278.9 80.553L132.102 300.252 M278.9 80.553L41.1 239.447 M278.9 80.553L80.553 41.1 M300.252 187.898L80.553 41.1 M239.447 278.9L132.102 300.252 M239.447 278.9L41.1 239.447 M239.447 278.9L19.748 132.102 M239.447 278.9L80.553 41.1 M41.1 239.447L19.748 132.102 M41.1 239.447L80.553 41.1" fill="none" stroke="currentColor" stroke-width="1.65"/>
+              <g fill="#172923" stroke="white" stroke-width="1.6">
+              <circle cx="132.102" cy="19.748" r="6"/>
+              <circle cx="187.898" cy="19.748" r="6"/>
+              <circle cx="239.447" cy="41.1" r="6"/>
+              <circle cx="278.9" cy="80.553" r="6"/>
+              <circle cx="300.252" cy="132.102" r="6"/>
+              <circle cx="300.252" cy="187.898" r="6"/>
+              <circle cx="278.9" cy="239.447" r="6"/>
+              <circle cx="239.447" cy="278.9" r="6"/>
+              <circle cx="187.898" cy="300.252" r="6"/>
+              <circle cx="132.102" cy="300.252" r="6"/>
+              <circle cx="80.553" cy="278.9" r="6"/>
+              <circle cx="41.1" cy="239.447" r="6"/>
+              <circle cx="19.748" cy="187.898" r="6"/>
+              <circle cx="19.748" cy="132.102" r="6"/>
+              <circle cx="41.1" cy="80.553" r="6"/>
+              <circle cx="80.553" cy="41.1" r="6"/>
+              </g>
+            </g>
+            <g fill="white" stroke="currentColor" stroke-width="4"><circle cx="132.102" cy="19.748" r="7.5"/><circle cx="187.898" cy="19.748" r="7.5"/></g>
+          </svg>
+            <span class="label start">Same graph · 0°</span>
+            <span class="label end">Complement · 45°</span>
+          </div>
+        </div>
+        <figcaption>
+          <label for="turn">Rotate 45°</label>
+          <span id="guide">Watch the two rings at the top. They’re connected in the original drawing. Turn the graph 45° and the line between those positions disappears.</span>
+        </figcaption>
+      </figure>
+      <section>
+        <h2>What the rotation shows</h2>
+        <p>There are 120 ways to choose two of the 16 vertices. Exactly 60 pairs are connected. After a 45° turn, the drawing connects precisely the other 60 pairs. Swapping every edge with a missing edge gives us the same graph up to relabeling. Mathematicians call such a graph <em>self-complementary</em>.</p>
+        <p>In <a href="https://arxiv.org/pdf/1308.6139#page=10">Conjecture 3.2</a>, Nicolas Trotignon proposed that every self-complementary graph on a positive multiple of four vertices must contain at least one of three structures.</p>
+        <ul>
+          <li>An <strong>induced five-cycle</strong> consists of five vertices joined in a ring with no extra edges among them.</li>
+          <li>A <strong>skew partition</strong> divides the vertices into four nonempty groups A, B, C and D. No edges join A to B, and every possible edge joins C to D.</li>
+          <li>A <strong>symmetric partition</strong> also uses four nonempty groups. All possible edges join A to B and C to D. None join A to D or B to C.</li>
+        </ul>
+        <p>The rotation establishes self-complementarity. The <a href="https://github.com/ethduke/settled-conjectures/blob/v1.4.0/trotignon-1308.6139/TrotignonSelfComplementary.lean#L814">first Lean proof</a> also verifies that this graph has none of the three structures. That makes it a counterexample.</p>
+      </section>
+      <section>
+        <h2>Why 4, 8 and 12 cannot work</h2>
+        <p>The first search found no smaller example. To prove the minimum, we had to show that the search covered every possibility.</p>
+        <p>Start with a permutation that exchanges edges and missing edges. Applying it an odd number of times still flips every pair. So an odd number of steps can never return an unordered pair to itself.</p>
+        <p>That observation rules out any nontrivial cycle of odd length in the permutation. It also rules out a cycle of length twice an odd number, because halfway around it two opposite vertices would trade places. Two fixed vertices are impossible for the same reason.</p>
+        <p>Every nontrivial cycle therefore has length divisible by four. Since the total number of vertices is divisible by four, there can’t be a single fixed vertex left over. Just six cycle patterns remain.</p>
+        <ul>
+          <li><strong>4 vertices</strong> allow one cycle of length 4.</li>
+          <li><strong>8 vertices</strong> allow 8 or 4 + 4.</li>
+          <li><strong>12 vertices</strong> allow 12, 8 + 4 or 4 + 4 + 4.</li>
+        </ul>
+        <p>The last pattern splits into two cases. Across the resulting seven decision trees, each branch asks whether a particular pair is connected. Each of the 6,246 leaves exhibits one of the three structures. A leaf can cover many graphs at once.</p>
+        <p>Lean checks that both answers are covered at every branch and that every witness works. Together with the 16-vertex graph, this proves <a href="https://github.com/ethduke/settled-conjectures/blob/v1.4.0/trotignon-1308.6139/TrotignonMinimality.lean#L2460-L2476">the exact minimum</a>.</p>
+      </section>
+      <section>
+        <h2>Proof files and review</h2>
+        <p>My Claude Code agents wrote the original counterexample proof. Codex wrote the lower-bound proof and the <a href="https://github.com/ethduke/settled-conjectures/blob/v1.4.0/trotignon-1308.6139/check_trees.py">Python generator</a>. The Lean 4 kernel checks the embedded trees without running Python.</p>
+        <p class="note">I welcome independent review of the definitions against the original paper. <a href="https://arxiv.org/pdf/2312.10413#page=13">Cao, Chen and Wang</a> proved a special case for split graphs and cite a 2023 manuscript on the conjecture that I couldn’t verify. I’m making no priority claim.</p>
+        <p class="note"><a href="https://github.com/ethduke/settled-conjectures/tree/v1.4.0/trotignon-1308.6139">Build instructions and prior work</a> · <a href="https://doi.org/10.5281/zenodo.25208850">DOI 10.5281/zenodo.25208850</a></p>
+      </section>
+    </article>
+  </main>
+  <footer><a href="../#writing-title">← More writing</a><a href="https://github.com/ethduke/settled-conjectures">Settled conjectures on GitHub</a></footer>
+</div>
+</body>
+</html>

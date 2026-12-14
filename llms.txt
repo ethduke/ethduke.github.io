@@ -62,4 +62,4 @@ Some projects have public code or model links below. Others link to portfolio su
 
 University GPU programming included an iterative CUDA algorithm for global optical flow. Later work moved into mobile app and game development, then private investing and tools for on-chain research, monitoring, trading and arbitrage experiments. The current focus returns to an earlier interest in AI through model fine-tuning, evaluation and ML tools.
 
-The homepage presents five selected projects, each with a closed-by-default disclosure containing five tools, followed by a compact Tools section with recovery utilities, a Writing section, experiment links and an About section. Its white background and plain sans-serif text are fixed presentation choices.
+The homepage opens with Writing and Experiments, followed by Selected work, Tools and About. The three related Mostar papers are grouped under the research overview. Each selected project has an expandable list of tools.

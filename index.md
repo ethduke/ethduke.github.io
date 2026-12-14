@@ -4,6 +4,25 @@ Website: https://ethduke.github.io/
 
 [GitHub](https://github.com/ethduke) · [Hugging Face](https://huggingface.co/ethduke)
 
+## Writing
+
+- 13 Dec 2026 · [The inverse Mostar index problem — from existence to enumeration](https://ethduke.github.io/mostar/)
+  - [Bipartite graphs of diameter four under a linear Mostar index budget](https://ethduke.github.io/mostar-budgets/) · [PDF](https://github.com/ethduke/ethduke.github.io/releases/download/mostar-budgets-v1/mostar-budgets.pdf)
+  - [Counting bipartite graphs of fixed Mostar index at diameters three and four](https://ethduke.github.io/mostar-fixed-index/) · [PDF](https://github.com/ethduke/ethduke.github.io/releases/download/mostar-fixed-index-v1/fixed-mostar.pdf)
+  - [Counting bipartite graphs with a prescribed Mostar index](https://ethduke.github.io/mostar-enumeration/) · [PDF](https://github.com/ethduke/ethduke.github.io/releases/download/mostar-enumeration-v1/mostar-enumeration.pdf)
+- 12 Dec 2026: [Open Kernel Challenge: 67% more throughput from the same 8 GPUs](https://ethduke.github.io/open-kernel-challenge-serving/) · [code](https://github.com/ethduke/open-kernel-challenge)
+- 29 Nov 2026: [I pointed my leftover Claude usage at 47,000 open math problems for a day](https://ethduke.github.io/left-to-solve/)
+- 6 Nov 2026: [Open Kernel Challenge: what actually sped up my kernels](https://ethduke.github.io/open-kernel-challenge/) · [code](https://github.com/ethduke/open-kernel-challenge)
+- 5 Nov 2026: [Does Axiom's Stacks library help an AI agent find proofs faster? A quick test](https://ethduke.github.io/axiom-stacks-blind-discovery/)
+
+## Experiments
+
+- [Open Kernel Challenge kernels for Muse Spark Open](https://github.com/ethduke/open-kernel-challenge)
+- [Gensyn RL Swarm peer analytics](https://github.com/ethduke/gensyn_rlswarm_leaderboard)
+- [EIP-7702 batch transaction experiments](https://github.com/ethduke/eip_7702_batch_txs)
+- [LLM workflow example with OpenRouter](https://github.com/ethduke/tg_summary_openrouter)
+- [Starknet legacy account upgrades and STRK consolidation](https://github.com/ethduke/starknet-funds-manager)
+
 ## Selected work
 
 ### Solana Bytecode Classifier
@@ -57,32 +76,13 @@ Incremental backfills, normalized SQL tables and reconciliation checks, with rec
 - **Voltz Recovery** — Unsettled Voltz position recovery. [View source](https://github.com/ethduke/voltz-recover).
 - **PartyDAO Recovery** — Party Protocol claims and refunds. [View source](https://github.com/ethduke/partydao-withdraw).
 
-## Writing
-
-- 13 Dec 2026 · [The inverse Mostar index problem — from existence to enumeration](https://ethduke.github.io/mostar/)
-- 13 Dec 2026 · [Bipartite graphs of diameter four under a linear Mostar index budget](https://ethduke.github.io/mostar-budgets/) · [PDF](https://github.com/ethduke/ethduke.github.io/releases/download/mostar-budgets-v1/mostar-budgets.pdf)
-- 13 Dec 2026 · [Counting bipartite graphs of fixed Mostar index at diameters three and four](https://ethduke.github.io/mostar-fixed-index/) · [PDF](https://github.com/ethduke/ethduke.github.io/releases/download/mostar-fixed-index-v1/fixed-mostar.pdf)
-- 13 Dec 2026 · [Counting bipartite graphs with a prescribed Mostar index](https://ethduke.github.io/mostar-enumeration/) · [PDF](https://github.com/ethduke/ethduke.github.io/releases/download/mostar-enumeration-v1/mostar-enumeration.pdf)
-- 12 Dec 2026: [Open Kernel Challenge: 67% more throughput from the same 8 GPUs](https://ethduke.github.io/open-kernel-challenge-serving/) · [code](https://github.com/ethduke/open-kernel-challenge)
-- 29 Nov 2026: [I pointed my leftover Claude usage at 47,000 open math problems for a day](https://ethduke.github.io/left-to-solve/)
-- 6 Nov 2026: [Open Kernel Challenge: what actually sped up my kernels](https://ethduke.github.io/open-kernel-challenge/) · [code](https://github.com/ethduke/open-kernel-challenge)
-- 5 Nov 2026: [Does Axiom's Stacks library help an AI agent find proofs faster? A quick test](https://ethduke.github.io/axiom-stacks-blind-discovery/)
-
-## Experiments
-
-- [Open Kernel Challenge kernels for Muse Spark Open](https://github.com/ethduke/open-kernel-challenge)
-- [Gensyn RL Swarm peer analytics](https://github.com/ethduke/gensyn_rlswarm_leaderboard)
-- [EIP-7702 batch transaction experiments](https://github.com/ethduke/eip_7702_batch_txs)
-- [LLM workflow example with OpenRouter](https://github.com/ethduke/tg_summary_openrouter)
-- [Starknet legacy account upgrades and STRK consolidation](https://github.com/ethduke/starknet-funds-manager)
-
 ## About
 
-I started with GPU programming at university, implementing an iterative algorithm for global optical flow in CUDA. I then moved into mobile app and game development for iOS and Android.
+At university, I wrote CUDA code to estimate how pixels move between video frames. These days I’m back on GPUs, trying to make language models run faster.
 
-Later, my focus shifted to on-chain research: investing my own capital and building tools for portfolio monitoring, trading and arbitrage experiments.
+In between, I built apps and puzzle games for iOS and Android. When I started investing my own money in crypto, I built tools to track my portfolio and test trading and arbitrage ideas.
 
-More recently, I’ve returned to my earlier interest in AI, working on model fine-tuning, evaluation and ML tools.
+Can you spot a token launchpad from its Solana bytecode alone? I fine-tuned Qwen to find out, then built Program Lens to study the cases where it disagreed with a tree-based classifier.
 
 ## Additional project notes
 

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>The inverse Mostar index problem — from existence to enumeration · ethduke</title>
+<meta name="description" content="Lean proofs for two inverse Mostar index problems and two research papers on counting bipartite graphs by index, order and diameter.">
+<link rel="canonical" href="https://ethduke.github.io/mostar/">
+<meta property="og:title" content="The inverse Mostar index problem — from existence to enumeration">
+<meta property="og:url" content="https://ethduke.github.io/mostar/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://ethduke.github.io/mostar/#collection","name":"The inverse Mostar index problem — from existence to enumeration","url":"https://ethduke.github.io/mostar/","hasPart":[{"@id":"https://ethduke.github.io/mostar-enumeration/#paper"},{"@id":"https://ethduke.github.io/mostar-fixed-index/#paper"}]}</script>
+<style>
+.page{max-width:902px}
+nav,footer,.links{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;font-size:13px}
+nav,footer{justify-content:space-between;color:var(--muted);padding:24px 0}
+nav,section,footer{border-top:1px solid var(--rule)}nav{border-top:0;border-bottom:1px solid var(--rule)}
+header{padding:38px 0 30px}h1,h2{letter-spacing:-.035em;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px);margin-bottom:19px}h1 span{display:block;color:#116660}
+p{font:18px/1.55 Georgia,serif;max-width:70ch;margin:0 0 12px}p:last-child{margin-bottom:0}
+main{padding:0}section{padding:27px 0}h2{font-size:26px;margin-bottom:15px}h3{font-size:18px;line-height:1.32;margin-bottom:10px;text-wrap:balance}
+a{color:#105c57;text-decoration-color:#85b3ac}nav a,footer a{color:inherit}
+.label{display:block;font-size:12px;letter-spacing:.085em;font-weight:bold;color:#116660;text-transform:uppercase;margin-bottom:8px}
+.proofs{display:grid;grid-template-columns:1fr 1fr;gap:16px 32px;margin:18px 0}
+.proofs p,article p{font-size:17px}
+.note{color:#525d63;font:14px/1.6 Arial,sans-serif}
+article{display:grid;grid-template-columns:105px 1fr;gap:12px;padding-top:23px;margin-top:23px;border-top:1px solid var(--rule)}
+.links{margin-top:15px;font-weight:600}
+.example{background:#eef6f5;padding:18px 22px;margin:21px 0 0;border-left:3px solid #116660}
+@media(max-width:640px){.proofs,article{grid-template-columns:1fr}article{gap:0}p,.proofs p,article p{font-size:16.5px}header{padding:27px 0}.note{font-size:14px}.example{padding:14px}}
+</style>
+</head>
+<body><div class="page">
+<nav><a href="../#writing-title">← Research portfolio</a><span>Graph theory · 13 Dec 2026</span></nav>
+<header>
+<h1>The inverse Mostar index problem <span>From existence to enumeration</span></h1>
+<p>For each edge, count how many vertices are closer to each endpoint. Add the absolute differences over all edges to get the Mostar index. Which values occur, and how many graphs share each value?</p>
+</header>
+<main>
+<section id="existence">
+<span class="label">Lean 4 proofs</span>
+<h2>Which indices occur?</h2>
+<p>Two questions from <a href="https://arxiv.org/abs/2312.13083v1">Alizadeh et al.</a> illustrate how much the answer depends on the graph class. All graphs here are finite, simple and connected.</p>
+<div class="proofs">
+<div><h3>Problem 1 · General graphs</h3>
+<p>Every odd integer greater than one occurs at infinitely many orders. In particular, infinitely many nonisomorphic graphs have index 13.</p>
+<a href="https://github.com/ethduke/settled-conjectures/blob/main/mostar-2312.13083/MostarOddRealizable.lean#L1454">Infinite realizability in Lean</a></div>
+<div><h3>Problem 6 · Bipartite graphs</h3>
+<p>Every nonnegative integer occurs except 1, 3, 5 and 13. For index 13, Lean checks the reduction to ten cases and rules out every candidate.</p>
+<a href="https://github.com/ethduke/settled-conjectures/blob/main/mostar-bipartite-2312.13083/MostarBipartite.lean#L2558">Classification in Lean</a></div>
+</div>
+<p class="note">An <a href="https://github.com/vmoney12/math-conjecture-hunts/blob/951b339f8ed1de7762f0ec15cd6d4ce139039f8d/chemical-indices/mostar-inverse/README.md">earlier computational solution</a> gives the bipartite classification. The <a href="https://github.com/ethduke/settled-conjectures/blob/main/DETAILS.md#mostar-indices-of-connected-bipartite-graphs">proof notes</a> explain the formal verification and credit prior work.</p>
+</section>
+<section id="enumeration">
+<span class="label">Research manuscripts</span>
+<h2>How many bipartite graphs share an index?</h2>
+<p>For odd index <i>p</i>, every edge contributes at least one. A connected bipartite graph then has at most <i>p</i> + 1 vertices. This makes it possible to count across all orders. For even indices, fixing the order gives a different counting question.</p>
+<article id="paper-one"><span class="label">Paper I</span><div>
+<h3><a href="../mostar-enumeration/">Counting bipartite graphs with a prescribed Mostar index</a></h3>
+<p>As the odd index <i>p</i> grows, the logarithm of the count has leading term (⅓)<i>p</i> log <i>p</i> at diameter three. At diameter four it has leading term <i>p</i> log <i>p</i>, the same as for unrestricted diameter.</p>
+<div class="links"><a href="../mostar-enumeration/">Read Paper I</a><a href="https://github.com/ethduke/ethduke.github.io/releases/download/mostar-enumeration-v1/mostar-enumeration.pdf">PDF · 10 pages</a><a href="https://github.com/ethduke/ethduke.github.io/releases/download/mostar-enumeration-v1/mostar-enumeration-source.zip">Source and checks</a></div>
+</div></article>
+<article id="paper-two"><span class="label">Paper II</span><div>
+<h3><a href="../mostar-fixed-index/">Counting bipartite graphs of fixed Mostar index at diameters three and four</a></h3>
+<p>Fix an even index <i>p</i> ≥ 16 and let the even order <i>n</i> grow. At diameter three the count is eventually polynomial on each residue class of a suitable modulus. At diameter four its base-two logarithm is asymptotic to <i>n</i>²/8.</p>
+<div class="links"><a href="../mostar-fixed-index/">Read Paper II</a><a href="https://github.com/ethduke/ethduke.github.io/releases/download/mostar-fixed-index-v1/fixed-mostar.pdf">PDF · 15 pages</a><a href="https://github.com/ethduke/ethduke.github.io/releases/download/mostar-fixed-index-v1/fixed-mostar-source.zip">Source and checks</a></div>
+</div></article>
+<div class="example"><span class="label">Example · Index 16</span><p>At diameter three, the number of isomorphism classes grows on the scale of <i>n</i><sup>27</sup>. At diameter four, even the logarithm of the count grows quadratically. Almost all vertices of a typical graph then have degree close to <i>n</i>/8.</p></div>
+</section>
+<section><p class="note">Both papers count graphs up to isomorphism, with the two parts unmarked. The manuscripts include proofs, AI assistance disclosures and reproducible Python checks. The enumeration results have had independent AI review and await external peer review and formal verification.</p></section>
+</main>
+<footer><a href="../#writing-title">More writing</a><a href="https://github.com/ethduke/settled-conjectures#mostar-index">Settled conjectures on GitHub</a></footer>
+</div></body></html>

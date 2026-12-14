@@ -117,6 +117,10 @@ export function carGatewayOrigins(preferred) {
   // Orbitor's global route can fail while a direct regional route still works.
   const regional = 'https://eu.orbitor.dev';
   if (!origins.includes(regional)) origins.splice(preferred ? 1 : 0, 0, regional);
+  // Both Orbitor routes can time out together while ipfs.io rejects requests.
+  // Keep this independent fallback on the anonymous, verified CAR path only.
+  const filebase = 'https://ipfs.filebase.io';
+  if (!origins.includes(filebase)) origins.push(filebase);
   return origins;
 }
 export async function gatewayFailure(response) {

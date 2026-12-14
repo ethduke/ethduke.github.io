@@ -306,13 +306,15 @@ test('custom-domain requirement fails without retrying the provider or updating 
   assert.equal(requests.filter(url => url.startsWith(origin)).length, 2);
   assert.equal(h.calls.filter(call => call.method === 'PUT').length, 0);
 });
+const filebase = 'https://ipfs.filebase.io';
 test('public gateway fallbacks do not duplicate the same backend and rate limit', () => {
   assert.deepEqual(gatewayOrigins(), ['https://ipfs.io']);
   assert.deepEqual(gatewayOrigins('https://dweb.link'), ['https://dweb.link']);
   assert.deepEqual(gatewayOrigins('https://portfolio.mypinata.cloud'), ['https://portfolio.mypinata.cloud', 'https://ipfs.io']);
-  assert.deepEqual(carGatewayOrigins('https://ipfs.orbitor.dev'), ['https://ipfs.orbitor.dev', 'https://eu.orbitor.dev', 'https://ipfs.io']);
-  assert.deepEqual(carGatewayOrigins('https://eu.orbitor.dev'), ['https://eu.orbitor.dev', 'https://ipfs.io']);
-  assert.deepEqual(carGatewayOrigins('https://dweb.link'), ['https://dweb.link', 'https://eu.orbitor.dev']);
+  assert.deepEqual(carGatewayOrigins('https://ipfs.orbitor.dev'), ['https://ipfs.orbitor.dev', 'https://eu.orbitor.dev', 'https://ipfs.io', filebase]);
+  assert.deepEqual(carGatewayOrigins('https://eu.orbitor.dev'), ['https://eu.orbitor.dev', 'https://ipfs.io', filebase]);
+  assert.deepEqual(carGatewayOrigins('https://dweb.link'), ['https://dweb.link', 'https://eu.orbitor.dev', filebase]);
+  assert.deepEqual(carGatewayOrigins(filebase + '/'), [filebase, 'https://eu.orbitor.dev', 'https://ipfs.io']);
 });
 
 test('remote CAR verification uses fresh offline storage and rejects corrupt, missing and mismatched content', async t => {
@@ -366,13 +368,14 @@ test('remote CAR verification uses fresh offline storage and rejects corrupt, mi
           options.signal.addEventListener('abort', () => { cancelled = true; reject(Error('DO_NOT_LOG_THIS_SENTINEL')); }, { once: true });
         });
         if (url.startsWith('https://ipfs.io')) return Promise.resolve(new Response('Cloudflare DO_NOT_LOG_THIS_SENTINEL', { status: 525 }));
+        if (url.startsWith(filebase)) return Promise.resolve(new Response(null, { status: 429 }));
         assert.ok(url.startsWith('https://eu.orbitor.dev'));
         return Promise.resolve(new Response(car, { headers: { 'Content-Type': 'application/vnd.ipld.car' } }));
       };
       await release({ ...h.args, gatewayFormat: 'car', preferredGateway: origin, fetcher, delay: async ms => pauses.push(ms) });
       assert.equal(cancelled, true);
       assert.deepEqual(pauses, []);
-      assert.deepEqual(gatewayReads, [origin, 'https://eu.orbitor.dev', 'https://ipfs.io']);
+      assert.deepEqual(gatewayReads, [origin, 'https://eu.orbitor.dev', 'https://ipfs.io', filebase]);
       assert.equal(h.stages.find(stage => stage.state === 'verified').gateway, 'https://eu.orbitor.dev');
       assert.equal(h.calls.filter(call => call.method === 'POST').length, 0);
       assert.equal(h.calls.filter(call => call.method === 'PUT').length, 1);
@@ -382,11 +385,36 @@ test('remote CAR verification uses fresh offline storage and rejects corrupt, mi
       assert.ok(!JSON.stringify(diagnostics).includes('SENTINEL'));
     });
 
+    await t.test('Filebase verifies the existing pin when both Orbitor routes fail and ipfs.io rejects the request', async () => {
+      const h = await harness({ pinned: true, cid: root });
+      const reads = [];
+      const fetcher = async (url, options) => {
+        if (!url.includes('/ipfs/')) return h.args.fetcher(url, options);
+        const host = new URL(url).origin;
+        reads.push({ host, headers: options.headers });
+        if (host === filebase) {
+          assert.equal(url, filebase + '/ipfs/' + root + '?format=car&dag-scope=all');
+          return new Response(car, { headers: { 'Content-Type': 'application/vnd.ipld.car; version=1' } });
+        }
+        if (host === 'https://ipfs.io') return new Response('Cloudflare', { status: 526 });
+        throw Error('DO_NOT_LOG_THIS_SENTINEL');
+      };
+      await release({ ...h.args, gatewayFormat: 'car', preferredGateway: origin, fetcher });
+      assert.deepEqual(reads.map(r => r.host), [origin, 'https://eu.orbitor.dev', 'https://ipfs.io', filebase]);
+      for (const read of reads) assert.deepEqual(read.headers, { Accept: 'application/vnd.ipld.car' });
+      const checks = h.stages.find(stage => stage.state === 'verifying').gatewayChecks;
+      assert.deepEqual(checks.map(row => row.code), ['NETWORK_REQUEST_FAILED', 'NETWORK_REQUEST_FAILED', 'GATEWAY_EDGE_REJECTION', 'VERIFIED']);
+      assert.equal(h.stages.find(stage => stage.state === 'verified').gateway, filebase);
+      assert.equal(h.calls.filter(call => call.method === 'POST').length, 0);
+      assert.equal(h.calls.filter(call => call.method === 'PUT').length, 1);
+      assert.equal(unmarshalIPNSRecord(h.current()).value, '/ipfs/' + root);
+    });
+
     await t.test('a fast corrupt CAR cannot beat a slower fully verified response', async () => {
       const reports = [];
       const fetcher = async url => {
         if (url.startsWith(origin)) return new Response(corrupt, { headers: { 'Content-Type': 'application/vnd.ipld.car' } });
-        if (url.startsWith('https://ipfs.io')) return new Response(null, { status: 522 });
+        if (url.startsWith('https://ipfs.io') || url.startsWith(filebase)) return new Response(null, { status: 522 });
         await new Promise(resolve => setImmediate(resolve));
         return new Response(car, { headers: { 'Content-Type': 'application/vnd.ipld.car' } });
       };
@@ -405,7 +433,7 @@ test('remote CAR verification uses fresh offline storage and rejects corrupt, mi
       assert.equal(await verifyCarGateway(root, manifest, fetcher, async ms => pauses.push(ms), origin, async rows => reports.push(rows)), 'https://eu.orbitor.dev');
       assert.deepEqual(pauses, [15000, 30000]);
       assert.equal(reports.length, 3);
-      assert.equal(reports.at(-1).length, 9);
+      assert.equal(reports.at(-1).length, 12);
       assert.ok(reports[0].some(row => row.code === 'NETWORK_REQUEST_FAILED'));
       assert.ok(!JSON.stringify(reports).includes('SENTINEL'));
     });

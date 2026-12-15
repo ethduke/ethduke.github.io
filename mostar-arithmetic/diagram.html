@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exact Mostar indices after saturation</title>
+<link rel="canonical" href="https://ethduke.github.io/mostar-arithmetic/diagram.html">
+<link rel="icon" href="../favicon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6ef;color:#192d3b;font:16px/1.48 system-ui,sans-serif}main{max-width:950px;margin:auto;padding:35px 22px}
+header{font-size:.78em;font-weight:700;color:#05685c;letter-spacing:.15em;text-transform:uppercase}
+h1{font: bold clamp(1.8em,4.8vw,2.7em)/1.08 Georgia,serif;letter-spacing:-.025em;margin:.45em 0}
+p{max-width:76ch}article{background:white;border:1px solid #d7e0d9;border-radius:14px;padding:20px;margin:22px 0}
+svg{display:block;width:100%;font:14px system-ui;touch-action:pan-y}svg text{fill:#394e5b}path{fill:none;stroke-width:3}nav{display:flex;flex-wrap:wrap;gap:10px 26px;margin-bottom:14px;font-size:.88em}
+nav b:before{content:"";display:inline-block;width:24px;border-top:3px solid currentColor;margin:0 8px 4px 0}
+.h{color:#215796}.o{color:#087360}.g{color:#796b52}nav .g:before{border-top-style:dashed}input{width:100%;accent-color:#087360}
+section{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid #dce4df;margin:18px 0;padding:13px 0;gap:6px}
+output{display:block;font: bold clamp(1.12em,3.2vw,1.8em) Georgia,serif;font-variant-numeric:tabular-nums}
+small{color:#516677}button{border:1px solid #c7d6ce;border-radius:6px;background:#f5faf7;color:#0d584c;padding:6px 10px;font:600 .85em system-ui;cursor:pointer}
+footer{font-size:.85em;color:#516677}#explain{min-height:3em;margin:8px 0}#examples{display:flex;gap:7px;flex-wrap:wrap}label{font-weight:550}a{color:#175e58}
+@media(max-width:540px){article{padding:10px}main{padding:20px 10px}small{font-size:.74em}svg{font-size:20px}nav{gap:6px 13px}nav b:before{display:none}}
+</style>
+<main>
+<header>Mostar index · Paper V</header>
+<h1>Exact counts after budget saturation</h1>
+<p>For orders divisible by four, the budget rate stays at one. The exact rate falls to a minimum near 0.561038, then rises along the binary entropy curve. For orders two modulo four, the exact rate follows the blue curve throughout.</p>
+<article>
+<nav><b class="o">One exceptional vertex</b><b class="h">Binary entropy H(c/2)</b><b class="g">Budget for 4 ∣ n</b></nav>
+<svg viewBox="0 0 800 326" role="img" aria-label="Rates for c from 0.50 to 1.00, with the green branch meeting the blue curve at c about 0.561038.">
+<g id="grid"></g>
+<path d="M66,34H771" stroke="#796b52" stroke-dasharray="6 5" style="stroke-width:2"/>
+<path id="binary" stroke="#215796"/><path id="one" stroke="#087360" style="stroke-width:4"/>
+<circle id="tie" r="5" fill="#192d3b"/>
+<g id="marker"><line y1="34" y2="274" stroke="#637a84" stroke-dasharray="3 3"/>
+<circle id="low" r="6" fill="#215796"/><circle id="high" r="6" fill="#087360"/></g></svg>
+<label for="c">Index ratio c = p/n</label><input type="range" min="0.5" max="1" step=".000001" value=".55" id="c">
+<div id="examples"><button data-c=".55">0.55</button><button data-c=".56103793545">Transition</button><button data-c=".75">0.75</button><button data-c="1">1.00</button></div>
+<section aria-live="polite"><div><small>Ratio c</small><output id="ratio"></output></div>
+<div><small>n ≡ 0 mod 4</small><output id="even"></output></div><div><small>n ≡ 2 mod 4</small><output class="h" id="odd"></output></div></section>
+<p id="explain"></p>
+</article>
+<footer>Normalized rate 4 log₂(1 + count) / n² in the limit. The count uses connected bipartite graphs up to isomorphism. The chart uses numerical approximations. The proof uses rational enclosures. <a href="./">Proof</a> · <a href="structure.html#sec12">Optimizer and structure</a></footer></main>
+<script>
+const get=id=>document.getElementById(id),log=Math.log2
+const H=x=>x<=0||x>=1?0:-x*log(x)-(1-x)*log(1-x)
+const slope=x=>log((1-x)/x)
+const star=.56103793545
+function special(c){
+ if(c===.5)return [1,0]
+ const b=1-c
+ function at(v){
+  const t=b*(1-v),L=b+t,m=c-t,z=t/L,w=z*(1-m/b)
+  const der=c*log(z)+b*H(v)+m*slope(v)+b*log(1-w)-(t+b-m)*slope(w)
+  return [der,c*L*H(z)+m*b*H(v)+b*L*H(w),m]
+ }
+ let left=0,right=.01
+ for(let i=0;i<85;i++){const v=(left+right)/2;if(at(v)[0]>0)left=v;else right=v}
+ return at((left+right)/2).slice(1)
+}
+const x=c=>66+1410*(c-.5),y=r=>34+1200*(1-r)
+function path(a,b,fn){
+ return Array.from({length:251},(_,i)=>{const c=a+(b-a)*i/250;return (i?'L':'M')+x(c)+','+y(fn(c))}).join('')
+}
+const attr=(id,k,v)=>get(id).setAttribute(k,v)
+for(let j=0;j<=4;j++){
+ const r=1-j*.05
+ get('grid').innerHTML+='<line x1="66" x2="771" y1="'+y(r)+'" y2="'+y(r)+'" stroke="#d9e3df"/><text text-anchor="end" x="55" y="'+(y(r)+6)+'">'+r.toFixed(2)+'</text>'
+}
+for(const c of [.5,.6,.7,.8,.9,1])get('grid').innerHTML+='<text x="'+x(c)+'" y="306" text-anchor="middle">'+c.toFixed(2)+'</text>'
+attr('binary','d',path(.5,1,c=>H(c/2)));attr('one','d',path(.5,star,c=>special(c)[0]))
+attr('tie','cx',x(star));attr('tie','cy',y(H(star/2)))
+function update(c){
+ const b=H(c/2), [rate,m]=c<star?special(c):[b,0]
+ attr('marker','transform','translate('+x(c)+' 0)')
+ attr('low','cy',y(b));attr('high','cy',y(rate));get('high').style.display=c<star?'':'none'
+ get('ratio').textContent=c.toFixed(6);get('even').textContent=rate.toFixed(6);get('odd').textContent=b.toFixed(6)
+ get('even').className=c<star?'o':'h'
+ get('explain').textContent=c===star?'The two formulas tie for orders divisible by four. The leading exponent alone cannot determine their relative frequencies.':c===.5?'The exact rate reaches one for orders divisible by four. Orders two modulo four have rate H(1/4).':c<star?'For orders divisible by four, the rate exceeds the binary curve by '+(rate-b).toFixed(6)+'. About '+(100*m).toFixed(2)+'% of the rows have no common neighbor with the exceptional row.':c===1?'Both order residues reach rate one, including sequences approaching from above.':'Both order residues have rate H(c/2). The loss relative to the saturated budget for orders divisible by four is '+(1-b).toFixed(6)+'.'
+}
+get('c').oninput=e=>update(+e.target.value)
+for(const el of document.querySelectorAll('button'))el.onclick=()=>{get('c').value=el.dataset.c;update(+el.dataset.c)}
+update(.55)
+</script></html>

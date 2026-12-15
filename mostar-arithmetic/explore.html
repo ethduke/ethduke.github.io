@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mostar indices · Arithmetic phases</title>
+<link rel="canonical" href="https://ethduke.github.io/mostar-arithmetic/explore.html">
+<link rel="icon" href="../favicon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,sans-serif;color:#1b3041;background:#f7f7f1}
+main{max-width:930px;margin:auto;padding:38px 22px}header{font-size:.75rem;color:#076150;letter-spacing:.16em;font-weight:750;text-transform:uppercase}
+h1{font:bold clamp(2em,4.8vw,2.9em)/1.1 Georgia,serif;margin:.45em 0}p{max-width:76ch}
+article{background:white;border:1px solid #d4dfd7;border-radius:15px;padding:22px;margin:20px 0}
+input,button{font:inherit;border:1px solid #bbcfc8;border-radius:6px;padding:7px 11px;color:#123e37}
+input{width:100%;display:block;font-variant-numeric:tabular-nums}button{cursor:pointer;background:#eef6f2;font-size:.88rem;font-weight:600}
+button:hover{background:#dbece6}label,small,footer{font-size:.86rem;color:#54636b}
+nav{display:flex;gap:10px;flex-wrap:wrap}section{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:20px 0;align-items:end}
+output{display:block;font:bold 1.65rem Georgia,serif;color:#046b58}#winner{font-weight:650;margin:8px 0;color:#046b58}
+svg{display:block;width:100%;font:13px system-ui;overflow:visible}svg text{fill:#42535f}svg circle{cursor:pointer}
+table{border-collapse:collapse;width:100%;font-size:.94em}td{padding:.45em .15em;border-top:1px solid #d9e4e2}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums}tr:first-child{color:#076150;font-weight:bold}
+h2{font-size:1rem;margin:22px 0 7px}a{color:#076150}#error{color:#922400}#desc{margin-top:0}
+@media(max-width:570px){main{padding:22px 10px}article{padding:13px}section{grid-template-columns:1fr 1fr;gap:7px}section>div{grid-column:1/-1}svg{font-size:20px}label{min-width:0}input{padding:6px}}
+</style>
+<main><header>Mostar index · Paper V</header>
+<h1>When the residue changes the rate</h1>
+<p>Both examples below approach <i>p/n</i> = 9/8, with both integers congruent to 2 modulo 8. A divisibility test separates the two sequences. Their predicted limiting rates are 1175/1296 and 7/8.</p>
+<article>
+<nav><button id="first">First sequence</button><button id="second">Second sequence</button><button id="leaf">Leaf example</button><button id="pair">Paired columns</button></nav>
+<section><label>Even order n<input id="n" type="number" min="400" max="2000000" step="2" value="200002"></label>
+<label>Even index p<input id="p" type="number" step="2" value="225010"></label>
+<div><small>Predicted rate</small><output id="result" aria-live="polite"></output></div></section>
+<div id="error" role="alert"></div>
+<div id="panel"><div id="winner"></div><small id="stats"></small>
+<h2>Nearby indices in the same residue class modulo 8</h2>
+<svg viewBox="0 0 760 231" id="plot" role="img" aria-label="Predicted leading rates at nearby indices with the same residue"></svg>
+<small>Choose a dot to change the index. Green dots use the additional integer test. Blue dots use the continuous formulas. The outlined dot is your selection.</small>
+<h2>Applicable rates</h2><table aria-label="Rates by family"><tbody id="values"></tbody></table>
+</div></article>
+<footer>The display evaluates the leading term of 4 log₂(1 + count) / n². The count includes connected bipartite graphs up to isomorphism. A finite order illustrates the formula. It gives no bound on the finite-size error. The theorem assumes a fixed limiting ratio strictly between 1 and 1.5. <a href="./">Proof and test</a> · <a href="diagram.html">Ratios from 0.5 to 1</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+function entropy(x){return -x*Math.log2(x)-(1-x)*Math.log2(1-x)}
+function calc(n,p){
+ const N=n/2,P=p/2,c=P/N
+ if(P%2===0&&(N%2===0||P%4===0))return [['Full entropy',1]]
+ let rows=P%2?[['Paired columns',2-c]]:[]
+ if(N%2===0)rows.push(['Three exceptional rows',entropy(c/3)])
+ else{
+  rows.push(['Four exceptional rows',entropy(c/4)],['Leaf',entropy(c-1)])
+  if(P%2===0)rows.push(['Balanced parts',entropy(c/2)])
+  if(P%6===0)rows.push(['Degree three',entropy(c/3)])
+  const cap=Math.ceil(3*N/(3*N-2*P))
+  for(let K=1;K<=cap;K++)for(let i=0;i<8;i++){
+   const row=i<4,z=i%2,sign=(i&2)?1:-1,e=row?sign:0,f=sign-e
+   const extra=-8-2*e+2*f+(row?e+z:f+(f-1)*z)
+   const b=(2*(P-extra)-5*(N+K))/(4*K+(row?5:3))
+   if(!Number.isInteger(b)||b>=0||b<=-N||(N+b+K)%2)continue
+   const d=(N+b+K)/2,T=d-b,M=d-2+b*K-e+f,A=N-b,U=T-1+f*z,V=T-1
+   if(M<0||M>=A||A-1-M<Math.max(U,V)||A-1-M>U+V)continue
+   if(row&&(z?M:A-1-M)===0)continue
+   rows.push(['Degree two · K = '+K+', b = '+b+' · '+(row?'row ':'column ')+(sign>0?'+1':'−1')+', z = '+z,1-(b/N)**2,true])
+  }
+ }
+ return rows.sort((a,b)=>b[1]-a[1])
+}
+function set(n,p){$('n').value=n;$('p').value=p;show()}
+function show(){
+ const n=Number($('n').value),p=Number($('p').value)
+ let bad=n%2||p%2||n<400||n>2000000||p<=n||2*p>=3*n
+ $('error').textContent=bad?'Use even integers, 400 ≤ n ≤ 2,000,000 and n < p < 1.5n.':''
+ $('panel').hidden=!!bad
+ if(bad){$('result').textContent='—';return}
+ const rows=calc(n,p)
+ $('result').textContent=rows[0][1].toFixed(8)
+ $('winner').textContent=rows[0][0]
+ $('stats').textContent='p/n = '+(p/n).toFixed(7)+'   ·   n mod 8 = '+n%8+'   ·   p mod 8 = '+p%8
+ $('values').innerHTML=rows.map(([label,value])=>'<tr><td>'+label+'</td><td>'+value.toFixed(8)+'</td></tr>').join('')
+ const pts=[]
+ for(let j=p-8*16;j<=p+8*16;j+=8)if(j>n&&2*j<3*n)pts.push([j,...calc(n,j)[0].slice(1)])
+ const scores=pts.map(pt=>pt[1]),max=Math.max(...scores),min=Math.min(...scores)
+ const hi=Math.min(1,max+.005),lo=Math.min(min-.005,hi-.025)
+ const y=r=>14+172*(hi-r)/(hi-lo),x=i=>83+600*i/(pts.length-1)
+ let g=''
+ for(let i=0;i<=4;i++){
+  const r=lo+(hi-lo)*i/4
+  g+='<path stroke="#d8e4e1" d="M71,'+y(r)+'h636"/><text x="62" y="'+(y(r)+5)+'" text-anchor="end">'+r.toFixed(3)+'</text>'
+ }
+ pts.forEach(([j,v,test],i)=>{
+  if(i===0||i===pts.length-1||i===Math.floor(pts.length/2))g+='<text x="'+x(i)+'" y="219" text-anchor="middle">'+j+'</text>'
+  g+='<circle data-p="'+j+'" cx="'+x(i)+'" cy="'+y(v)+'" r="'+(j===p?7:5)+'" fill="'+(test?'#08765c':'#295fa7')+'" stroke="'+(j===p?'#152533':'none')+'" stroke-width="3"><title>'+j+' · '+v.toFixed(8)+'</title></circle>'
+ })
+ $('plot').innerHTML=g
+}
+$('plot').onclick=e=>{if(e.target.dataset.p)set(+$('n').value,+e.target.dataset.p)}
+$('first').onclick=()=>set(200002,225010)
+$('second').onclick=()=>set(200002,225034)
+$('leaf').onclick=()=>set(200002,280006)
+$('pair').onclick=()=>set(200000,206002)
+$('n').onchange=$('p').onchange=show
+show()
+</script></html>

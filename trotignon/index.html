@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="referrer" content="no-referrer">
-  <title>Why Trotignon’s conjecture first fails at 16 vertices · ethduke</title>
-  <meta name="description" content="Lean 4 verifies a 16-vertex counterexample to Trotignon’s Conjecture 3.2 and rules out every eligible smaller graph. Rotate the graph 45° to see its complement.">
-  <meta property="og:title" content="Why Trotignon’s conjecture first fails at 16 vertices">
-  <meta property="og:description" content="Lean 4 verifies a 16-vertex counterexample to Trotignon’s Conjecture 3.2 and rules out every eligible smaller graph. Rotate the graph 45° to see its complement.">
+  <title>Why two graph conjectures first fail at 16 vertices · ethduke</title>
+  <meta name="description" content="One graph is a smallest counterexample to Trotignon’s Conjecture 3.2 and Wang’s Conjecture 6.24. Rotate it 45° to see its complement and explore both Lean proofs.">
+  <meta property="og:title" content="Why two graph conjectures first fail at 16 vertices">
+  <meta property="og:description" content="One graph is a smallest counterexample to Trotignon’s Conjecture 3.2 and Wang’s Conjecture 6.24. Rotate it 45° to see its complement and explore both Lean proofs.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://ethduke.github.io/trotignon/">
   <link rel="canonical" href="https://ethduke.github.io/trotignon/">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=58481f874c1a">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://ethduke.github.io/trotignon/#article", "headline": "Why Trotignon’s conjecture first fails at 16 vertices", "url": "https://ethduke.github.io/trotignon/", "datePublished": "2026-12-14", "description": "Lean 4 verifies a 16-vertex counterexample to Trotignon’s Conjecture 3.2 and rules out every eligible smaller graph. Rotate the graph 45° to see its complement.", "author": {"@type": "Person", "@id": "https://ethduke.github.io/#ethduke", "name": "ethduke", "url": "https://ethduke.github.io/"}, "citation": ["https://arxiv.org/abs/1308.6139", "https://doi.org/10.5281/zenodo.25208850"], "isPartOf": {"@id": "https://ethduke.github.io/#page"}, "inLanguage": "en"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://ethduke.github.io/trotignon/#article", "headline": "Why two graph conjectures first fail at 16 vertices", "url": "https://ethduke.github.io/trotignon/", "datePublished": "2026-12-14", "dateModified": "2026-12-15", "description": "One graph is a smallest counterexample to Trotignon’s Conjecture 3.2 and Wang’s Conjecture 6.24. Rotate it 45° to see its complement and explore both Lean proofs.", "author": {"@type": "Person", "@id": "https://ethduke.github.io/#ethduke", "name": "ethduke", "url": "https://ethduke.github.io/"}, "citation": ["https://theses.lib.polyu.edu.hk/bitstream/200/12986/3/7437.pdf#page=136", "https://arxiv.org/abs/1308.6139", "https://doi.org/10.5281/zenodo.25225092"], "isPartOf": {"@id": "https://ethduke.github.io/#page"}, "inLanguage": "en"}</script>
   <style>
     .page { max-width: 900px; }
     nav, footer, .links { display:flex; align-items:baseline; gap:8px 22px; flex-wrap:wrap; font-size:14px; }
@@ -66,13 +66,13 @@
 </head>
 <body>
 <div class="page">
-  <nav aria-label="Article"><a href="../#writing-title">← Research portfolio</a><span>Graph theory · <time datetime="2026-12-14">14 Dec 2026</time></span></nav>
+  <nav aria-label="Article"><a href="../#writing-title">← Research portfolio</a><span>Graph theory · Updated <time datetime="2026-12-15">15 Dec 2026</time></span></nav>
   <main>
     <article>
       <header>
-        <h1>Why Trotignon’s conjecture first fails at 16 vertices</h1>
-        <p>We found a graph with 16 vertices that disproves a conjecture from 2005. Could a smaller graph do it? Lean 4 now verifies the example and rules out all three smaller sizes the conjecture allows.</p>
-        <div class="links"><a href="https://github.com/ethduke/settled-conjectures/blob/v1.4.0/trotignon-1308.6139/TrotignonMinimality.lean#L2460-L2476">Lean proof</a><a href="https://github.com/ethduke/settled-conjectures/releases/tag/v1.4.0">GitHub v1.4.0</a><a href="https://doi.org/10.5281/zenodo.25208850">Zenodo archive</a></div>
+        <h1>Why two graph conjectures first fail at 16 vertices</h1>
+        <p>One graph disproves a conjecture Nicolas Trotignon proposed in 2005 and a stronger one Shenghua Wang proposed in 2024. Lean 4 verified that 16 is the smallest possible size for each. Start by turning the drawing on the right.</p>
+        <div class="links"><a href="https://github.com/ethduke/settled-conjectures/blob/v1.5.0/trotignon-1308.6139/TrotignonMinimality.lean#L2460-L2476">Trotignon proof</a><a href="https://github.com/ethduke/settled-conjectures/blob/v1.5.0/trotignon-1308.6139/WangMinimum.lean#L516-L533">Wang proof</a><a href="https://github.com/ethduke/settled-conjectures/releases/tag/v1.5.0">GitHub v1.5.0</a><a href="https://doi.org/10.5281/zenodo.25225092">Zenodo archive</a></div>
       </header>
       <figure aria-label="A graph on 16 vertices and its 45-degree rotation">
         <input id="turn" type="checkbox" checked aria-label="Rotate the right graph 45 degrees" aria-describedby="guide">
@@ -145,27 +145,39 @@
           <li>A <strong>skew partition</strong> divides the vertices into four nonempty groups A, B, C and D. No edges join A to B, and every possible edge joins C to D.</li>
           <li>A <strong>symmetric partition</strong> also uses four nonempty groups. All possible edges join A to B and C to D. None join A to D or B to C.</li>
         </ul>
-        <p>The rotation establishes self-complementarity. The <a href="https://github.com/ethduke/settled-conjectures/blob/v1.4.0/trotignon-1308.6139/TrotignonSelfComplementary.lean#L814">first Lean proof</a> also verifies that this graph has none of the three structures. That makes it a counterexample.</p>
+        <p>The rotation establishes self-complementarity. The <a href="https://github.com/ethduke/settled-conjectures/blob/v1.5.0/trotignon-1308.6139/TrotignonSelfComplementary.lean#L814">first Lean proof</a> also verifies that this graph has none of the three structures. That makes it a counterexample to Trotignon’s conjecture.</p>
       </section>
       <section>
-        <h2>Why 4, 8 and 12 cannot work</h2>
+        <h2>What Wang added</h2>
+        <p>In <a href="https://theses.lib.polyu.edu.hk/bitstream/200/12986/3/7437.pdf#page=136">Conjecture 6.24</a>, Shenghua Wang asked for more symmetry. Take a self-complementary graph of positive even order with no induced five-cycle. Can you divide its vertices into four groups of one of the two types above, and find a way to exchange edges and missing edges that moves each group as a whole?</p>
+        <p>Wang calls the two partitions a diamond and a rectangle. <a href="https://github.com/ethduke/settled-conjectures/blob/v1.5.0/trotignon-1308.6139/Wang624.lean#L57-L85">Relabel the four groups</a> and they are exactly Trotignon’s skew and symmetric partitions, respectively. Our graph has neither, so <a href="https://github.com/ethduke/settled-conjectures/blob/v1.5.0/trotignon-1308.6139/Wang624.lean#L91-L111">it also refutes Wang’s claim</a>.</p>
+        <p>Could Wang’s claim fail earlier? A smaller graph might split into four groups correctly, yet every way of exchanging edges and missing edges might break those groups apart. That possibility calls for a separate proof.</p>
+      </section>
+      <section>
+        <h2>Why only 4, 8 and 12 need checking</h2>
         <p>The first search found no smaller example. To prove the minimum, we had to show that the search covered every possibility.</p>
         <p>Start with a permutation that exchanges edges and missing edges. Applying it an odd number of times still flips every pair. So an odd number of steps can never return an unordered pair to itself.</p>
         <p>That observation rules out any nontrivial cycle of odd length in the permutation. It also rules out a cycle of length twice an odd number, because halfway around it two opposite vertices would trade places. Two fixed vertices are impossible for the same reason.</p>
-        <p>Every nontrivial cycle therefore has length divisible by four. Since the total number of vertices is divisible by four, there can’t be a single fixed vertex left over. Just six cycle patterns remain.</p>
+        <p>Every nontrivial cycle therefore has length divisible by four. An even number of vertices rules out a single fixed vertex left over. So the order must be a multiple of four. Below 16, that leaves three positive orders and six cycle patterns.</p>
         <ul>
           <li><strong>4 vertices</strong> allow one cycle of length 4.</li>
           <li><strong>8 vertices</strong> allow 8 or 4 + 4.</li>
           <li><strong>12 vertices</strong> allow 12, 8 + 4 or 4 + 4 + 4.</li>
         </ul>
-        <p>The last pattern splits into two cases. Across the resulting seven decision trees, each branch asks whether a particular pair is connected. Each of the 6,246 leaves exhibits one of the three structures. A leaf can cover many graphs at once.</p>
-        <p>Lean checks that both answers are covered at every branch and that every witness works. Together with the 16-vertex graph, this proves <a href="https://github.com/ethduke/settled-conjectures/blob/v1.4.0/trotignon-1308.6139/TrotignonMinimality.lean#L2460-L2476">the exact minimum</a>.</p>
+        <p>The last pattern splits into two cases. In the seven decision trees for Trotignon’s conjecture, each branch asks whether a particular pair is connected. Each of the 6,246 leaves exhibits one of the three structures. A leaf can cover many graphs at once.</p>
+        <p>Lean checks that both answers are covered at every branch and that every witness works. Together with the 16-vertex graph, this proves <a href="https://github.com/ethduke/settled-conjectures/blob/v1.5.0/trotignon-1308.6139/TrotignonMinimality.lean#L2460-L2476">Trotignon’s exact minimum</a>.</p>
+      </section>
+      <section>
+        <h2>How Lean checked the extra symmetry</h2>
+        <p>Imagine giving the four groups four different colors. When a permutation exchanges edges and missing edges, all vertices of one color must move to a single color. The colors can trade places. Lean checks that all four appear, that the required edges and missing edges are correct, and that the permutation moves whole color classes.</p>
+        <p>A 12-cycle illustrates why we can choose the permutation carefully. Take three steps around it instead of one. Three flips still exchange edges and missing edges, but now the vertices travel in three cycles of four. That lets us reuse the three-cycle case.</p>
+        <p>The six new decision trees have 655 leaves. Of those, 363 exhibit an induced five-cycle, 188 give a diamond partition and 104 give a rectangle partition. Every partition comes with a permutation of its colors. That proves <a href="https://github.com/ethduke/settled-conjectures/blob/v1.5.0/trotignon-1308.6139/WangMinimum.lean#L516-L533">Wang’s exact minimum is also 16</a>.</p>
       </section>
       <section>
         <h2>Proof files and review</h2>
-        <p>My Claude Code agents wrote the original counterexample proof. Codex wrote the lower-bound proof and the <a href="https://github.com/ethduke/settled-conjectures/blob/v1.4.0/trotignon-1308.6139/check_trees.py">Python generator</a>. The Lean 4 kernel checks the embedded trees without running Python.</p>
-        <p class="note">I welcome independent review of the definitions against the original paper. <a href="https://arxiv.org/pdf/2312.10413#page=13">Cao, Chen and Wang</a> proved a special case for split graphs and cite a 2023 manuscript on the conjecture that I couldn’t verify. I’m making no priority claim.</p>
-        <p class="note"><a href="https://github.com/ethduke/settled-conjectures/tree/v1.4.0/trotignon-1308.6139">Build instructions and prior work</a> · <a href="https://doi.org/10.5281/zenodo.25208850">DOI 10.5281/zenodo.25208850</a></p>
+        <p>My Claude Code agents wrote the original counterexample proof. Codex wrote both lower bounds, the Wang formalization and the certificate generators for <a href="https://github.com/ethduke/settled-conjectures/blob/v1.5.0/trotignon-1308.6139/check_trees.py">Trotignon</a> and <a href="https://github.com/ethduke/settled-conjectures/blob/v1.5.0/trotignon-1308.6139/check_wang.py">Wang</a>. The Lean 4 kernel checks the embedded trees without running Python.</p>
+        <p class="note">I welcome independent review of the definitions against the paper and thesis. <a href="https://arxiv.org/pdf/2312.10413#page=13">Cao, Chen and Wang</a> proved a special case for split graphs and cite a 2023 manuscript on the conjecture that I couldn’t verify. I’m making no priority claim.</p>
+        <p class="note"><a href="https://github.com/ethduke/settled-conjectures/tree/v1.5.0/trotignon-1308.6139">Build instructions and prior work</a> · <a href="https://doi.org/10.5281/zenodo.25225092">DOI 10.5281/zenodo.25225092</a></p>
       </section>
     </article>
   </main>

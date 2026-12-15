@@ -6,7 +6,7 @@ Website: https://ethduke.github.io/
 
 ## Writing
 
-- 14 Dec 2026 · [Why Trotignon’s conjecture first fails at 16 vertices](https://ethduke.github.io/trotignon/) · [Lean proof](https://github.com/ethduke/settled-conjectures/blob/v1.4.0/trotignon-1308.6139/TrotignonMinimality.lean#L2460-L2476) · [GitHub v1.4.0](https://github.com/ethduke/settled-conjectures/releases/tag/v1.4.0) · [Zenodo](https://doi.org/10.5281/zenodo.25208850)
+- 15 Dec 2026 · [Why two graph conjectures first fail at 16 vertices](https://ethduke.github.io/trotignon/) · [Trotignon proof](https://github.com/ethduke/settled-conjectures/blob/v1.5.0/trotignon-1308.6139/TrotignonMinimality.lean#L2460-L2476) · [Wang proof](https://github.com/ethduke/settled-conjectures/blob/v1.5.0/trotignon-1308.6139/WangMinimum.lean#L516-L533) · [GitHub v1.5.0](https://github.com/ethduke/settled-conjectures/releases/tag/v1.5.0) · [Zenodo](https://doi.org/10.5281/zenodo.25225092)
 - 14 Dec 2026 · [The inverse Mostar index problem — from existence to enumeration](https://ethduke.github.io/mostar/)
   - [Arithmetic phases in the enumeration of bipartite graphs by Mostar index](https://ethduke.github.io/mostar-arithmetic/) · [PDF](https://github.com/ethduke/ethduke.github.io/releases/download/mostar-arithmetic-v1/mostar-arithmetic.pdf)
   - [Counting bipartite graphs of linear Mostar index without a diameter bound](https://ethduke.github.io/mostar-unrestricted/) · [PDF](https://github.com/ethduke/ethduke.github.io/releases/download/mostar-unrestricted-v1/mostar-unrestricted.pdf)

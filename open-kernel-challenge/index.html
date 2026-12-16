@@ -13,7 +13,7 @@
   <title>Open Kernel Challenge: what actually sped up my kernels · ethduke</title>
   <link rel="canonical" href="https://ethduke.github.io/open-kernel-challenge/">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css?v=5ace00bede6e">
+  <link rel="stylesheet" href="../styles.css?v=44d546b7db7e">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://ethduke.github.io/open-kernel-challenge/#article", "headline": "Open Kernel Challenge: what actually sped up my kernels", "description": "What made my Open Kernel Challenge decoder layer 2.3× faster than SGLang: a fused MoE launch, one-kernel attention, 12-bit projection weights and a small approximate-math change.", "url": "https://ethduke.github.io/open-kernel-challenge/", "datePublished": "2026-11-06", "inLanguage": "en", "author": {"@type": "Person", "@id": "https://ethduke.github.io/#ethduke", "name": "ethduke", "url": "https://ethduke.github.io/"}, "isPartOf": {"@id": "https://ethduke.github.io/#page"}, "about": ["GPU kernels", "CUDA", "Mixture of experts", "Open Kernel Challenge"]}</script>
   <style>
     /* Site base (same tokens as styles.css). */
@@ -70,7 +70,7 @@
     .post .banner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 24px; align-items: center; border: 1px solid var(--rule); border-radius: 12px; padding: 24px 26px; margin: 10px 0 22px; }
     .post .bn-eb { grid-column: 1 / -1; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--proj); margin: 0 0 -8px; }
     .bn-eb span { white-space: nowrap; }
-    .post .bn-hl { font-size: 40px; line-height: 1.1; font-weight: 600; margin: 0; white-space: nowrap; }
+    .post .bn-hl { font-size: 40px; line-height: 1.1; font-weight: 600; margin: 0; text-wrap: balance; }
     .post .bn-row { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--muted); margin: 0 0 4px; }
     .post .bn-seg + .bn-row { margin-top: 12px; }
     .bn-seg { display: flex; height: 20px; border-radius: 4px; overflow: hidden; }
@@ -198,7 +198,7 @@
     .endt { text-anchor: end; }
 
     .site-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 18px; border-top: 1px solid var(--rule); padding: 18px 0 26px; color: var(--muted); font-size: 12px; }
-    @media (max-width: 650px) {
+    @media (max-width: 780px) {
       .page { padding: 0 22px; }
       .post h1 { font-size: 22px; }
       .arch { grid-template-columns: 1fr; }

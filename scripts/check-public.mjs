@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-import { articleFiles, demoAssets } from './site-files.mjs';
+import { articleFiles, articleImages, demoAssets } from './site-files.mjs';
 
 const allowed = [
   '.githooks/commit-msg', '.githooks/pre-commit', '.gitignore', '.nojekyll',
@@ -16,6 +16,7 @@ const allowed = [
   'scripts/install-kubo.mjs', 'scripts/publish-ipfs.mjs', 'scripts/publish.test.mjs',
   'scripts/setup-ipns.mjs', 'scripts/keep-schedule.mjs',
   ...articleFiles,
+  ...articleImages.keys(),
   ...demoAssets.keys(),
 ];
 const git = (...args) => execFileSync('git', args, { cwd: root });
@@ -60,11 +61,13 @@ for (const name of names) {
     if (!lstatSync(resolve(root, name)).isFile()) { findings.push(`${name}: expected a regular file`); continue; }
     content = readFileSync(resolve(root, name));
   }
+  const imageHash = articleImages.get(name);
+  if (imageHash && createHash('sha256').update(content).digest('hex') !== imageHash) findings.push(`${name}: article image hash mismatch`);
   const demoHash = demoAssets.get(name);
-  const limit = demoHash ? 1024 * 1024 : 100 * 1024;
+  const limit = demoHash || imageHash ? 1024 * 1024 : 100 * 1024;
   if (content.length > limit) findings.push(`${name}: exceeds approved file-size limit`);
   if (demoHash && createHash('sha256').update(content).digest('hex') !== demoHash) findings.push(`${name}: synthetic export hash mismatch`);
-  if (content.includes(0)) findings.push(`${name}: binary content is not allowed`);
+  if (!imageHash && content.includes(0)) findings.push(`${name}: binary content is not allowed`);
   const text = content.toString('utf8');
   for (const [label, pattern] of patterns) if (pattern.test(text)) findings.push(`${name}: possible ${label}`);
 }

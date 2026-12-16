@@ -142,6 +142,20 @@
           <span id="guide">Watch the two rings at the top. They’re connected in the original drawing. Turn the graph 45° and the line between those positions disappears.</span>
         </figcaption>
       </figure>
+      <section id="students">
+        <h2>Imagine a class of 16 students</h2>
+        <p>Each dot above is a student. A line means two students are friends. Erase all the lines and connect just the pairs who weren’t friends. You get the same picture back, rotated by 45°.</p>
+        <p>There’s one more detail. You can’t pick five students whose friendships form a pentagon with no extra lines between them.</p>
+        <p>Can you put every student in exactly one of four groups, A, B, C and D, so that either pattern below works? <strong>No group can be empty.</strong> A group of one is fine, and the groups can differ in size.</p>
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="still.png">
+          <img src="students.gif" width="1080" height="675" style="display:block;width:100%;height:auto;margin:20px auto" alt="In the first pattern, nobody in A is friends with anyone in B, and everyone in C is friends with everyone in D. In the second, all pairs across A and B and across C and D are friends. No pairs across A and D or B and C are friends. Other friendships are unrestricted.">
+        </picture>
+        <p>Trotignon predicted that at least one pattern would always work for a class like this. Wang also wanted a way to swap friends and nonfriends while keeping each group together. If Alice and Ben start in A, they can both move to B, but one can’t go to B while the other goes to C.</p>
+        <h2 style="margin-top:26px">What we disproved</h2>
+        <p><strong>Neither pattern works for these 16 students.</strong> Lean verified that every possible grouping fails. That one class disproves Trotignon’s claim. And if there’s no valid grouping to begin with, there’s no way to keep one together. That disproves Wang’s claim too.</p>
+        <p>At 16 students, just <strong>one</strong> friendship pattern defeats both conjectures. Another <strong>442</strong> allow a split, but every flip breaks up at least one group in every valid split. That gives <strong>443</strong> counterexamples to Wang’s conjecture, counting each pattern once even if we rename the students.</p>
+      </section>
       <section>
         <h2>What the rotation shows</h2>
         <p>There are 120 ways to choose two of the 16 vertices. Exactly 60 pairs are connected. After a 45° turn, the drawing connects precisely the other 60 pairs. Swapping every edge with a missing edge gives us the same graph up to relabeling. Mathematicians call such a graph <em>self-complementary</em>.</p>
@@ -203,7 +217,7 @@
       </section>
       <section>
         <h2>Proof files and review</h2>
-        <p>My Claude Code agents wrote the original counterexample proof. Codex wrote the all-orders proof, the classification at 16, both lower bounds, the Wang formalization and the certificate generators for <a href="https://github.com/ethduke/settled-conjectures/blob/v1.7.0/trotignon-1308.6139/check_trees.py">Trotignon</a> and <a href="https://github.com/ethduke/settled-conjectures/blob/v1.7.0/trotignon-1308.6139/check_wang.py">Wang</a>. The Lean 4 kernel checks the embedded trees without running Python.</p>
+        <p>Claude wrote the original counterexample proof. GPT-6.3 Astra wrote the all-orders proof, the classification at 16, both lower bounds, the Wang formalization and the certificate generators for <a href="https://github.com/ethduke/settled-conjectures/blob/v1.7.0/trotignon-1308.6139/check_trees.py">Trotignon</a> and <a href="https://github.com/ethduke/settled-conjectures/blob/v1.7.0/trotignon-1308.6139/check_wang.py">Wang</a>. The Lean 4 kernel checks the embedded trees without running Python.</p>
         <p class="note">I welcome independent review of the definitions against the paper and thesis. <a href="https://arxiv.org/pdf/2312.10413#page=13">Cao, Chen and Wang</a> proved a special case for split graphs and cite a 2023 manuscript on the conjecture that I couldn’t verify. I’m making no priority claim.</p>
         <p class="note"><a href="https://github.com/ethduke/settled-conjectures/tree/v1.7.0/trotignon-1308.6139">Build instructions and prior work</a> · <a href="https://doi.org/10.5281/zenodo.25256272">DOI 10.5281/zenodo.25256272</a></p>
       </section>

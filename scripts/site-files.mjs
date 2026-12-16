@@ -135,4 +135,10 @@ export const demoAssets = new Map([
 // Static write-ups served by GitHub Pages only (not part of the IPFS bundle).
 export const articleFiles = ['axiom-stacks-blind-discovery/index.html', 'open-kernel-challenge/index.html', 'left-to-solve/index.html', 'trotignon/index.html', 'mostar/index.html', 'mostar-unrestricted/index.html', 'mostar-unrestricted/records.html', 'mostar-unrestricted/layers.html', 'mostar-unrestricted/entropy.html', 'mostar-unrestricted/paths.html', 'mostar-unrestricted/cut.html', 'mostar-unrestricted/blocks.html', 'mostar-unrestricted/constructions.html', 'mostar-arithmetic/index.html', 'mostar-arithmetic/arithmetic.html', 'mostar-arithmetic/conclusion.html', 'mostar-arithmetic/constructions.html', 'mostar-arithmetic/diagram.html', 'mostar-arithmetic/exception.html', 'mostar-arithmetic/explore.html', 'mostar-arithmetic/matrices.html', 'mostar-arithmetic/structure.html', 'mostar-arithmetic/transition.html', 'mostar-arithmetic/transmissions.html', 'mostar-budgets/index.html', 'mostar-budgets/bounds.html', 'mostar-budgets/constructions.html', 'mostar-fixed-index/index.html', 'mostar-enumeration/index.html', 'open-kernel-challenge-serving/index.html'];
 
-export const pagesFiles = [...portfolioFiles, '.nojekyll', ...articleFiles, ...demoAssets.keys()];
+// Reviewed article images, pinned to the published bytes.
+export const articleImages = new Map([
+  ['trotignon/students.gif', '7d8b33fa65e7b3b6aeaf2e7ea4de7040e3bc7036edf61b52ce463a807b547fa3'],
+  ['trotignon/still.png', '5dd512ea99fb283458bad622ff4d96bdd0d7c986834b1832a91b47f719a6ba6f'],
+]);
+
+export const pagesFiles = [...portfolioFiles, '.nojekyll', ...articleFiles, ...articleImages.keys(), ...demoAssets.keys()];

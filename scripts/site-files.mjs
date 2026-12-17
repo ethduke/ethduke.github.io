@@ -137,8 +137,8 @@ export const articleFiles = ['axiom-stacks-blind-discovery/index.html', 'open-ke
 
 // Reviewed article images, pinned to the published bytes.
 export const articleImages = new Map([
-  ['trotignon/students.gif', '7d8b33fa65e7b3b6aeaf2e7ea4de7040e3bc7036edf61b52ce463a807b547fa3'],
-  ['trotignon/still.png', '5dd512ea99fb283458bad622ff4d96bdd0d7c986834b1832a91b47f719a6ba6f'],
+  ['trotignon/students.gif', '8d14a7e5c138e98e89b4d27ba031ee358f92ee3062efb8f1574b52ba88e6ef57'],
+  ['trotignon/still.png', 'f6da9c6fe265975ba386d5e38fa81ac9b484ccc33fe89adc573b9d252746549b'],
 ]);
 
 export const pagesFiles = [...portfolioFiles, '.nojekyll', ...articleFiles, ...articleImages.keys(), ...demoAssets.keys()];

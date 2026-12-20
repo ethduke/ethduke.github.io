@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arithmetic Tensor Geometry, explained with pigeons 🕊️ · ethduke</title>
+<meta name="description" content="An interactive introduction to arithmetic tensor geometry through carrier pigeons, a stack of matrices and a draggable triangle, with examples from the proposed Tate and BSD proofs.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://ethduke.github.io/arithmetic-tensor-geometry/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Arithmetic Tensor Geometry, explained with pigeons 🕊️">
+<meta property="og:description" content="An interactive introduction to arithmetic tensor geometry through carrier pigeons, a stack of matrices and a draggable triangle, with examples from the proposed Tate and BSD proofs.">
+<meta property="og:url" content="https://ethduke.github.io/arithmetic-tensor-geometry/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://ethduke.github.io/arithmetic-tensor-geometry/#article", "headline": "Arithmetic Tensor Geometry, explained with pigeons 🕊️", "url": "https://ethduke.github.io/arithmetic-tensor-geometry/", "datePublished": "2026-12-20", "description": "An interactive introduction to arithmetic tensor geometry through carrier pigeons, a stack of matrices and a draggable triangle, with examples from the proposed Tate and BSD proofs.", "author": {"@id": "https://ethduke.github.io/#ethduke", "@type": "Person", "name": "ethduke"}}</script>
+<style>
+:root{--ink:#172923;--muted:#56625d;--rule:#d4dbd5;--accent:#096858;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+*{box-sizing:border-box}body,h1,h2,p,figure{margin:0}.page{max-width:900px;padding:0 clamp(18px,5vw,38px);margin:auto}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-color:#8aaca4}a:hover{text-decoration-color:currentColor}
+nav,footer,.links{display:flex;align-items:baseline;gap:8px 22px;flex-wrap:wrap;font-size:14px}
+nav,footer{justify-content:space-between;color:var(--muted);padding:22px 0}nav{border-bottom:1px solid var(--ink)}footer{border-top:1px solid var(--ink)}
+header,section{padding:30px 0}h1,h2{font:clamp(2.1rem,5.2vw,3.35rem)/1.1 Georgia,serif;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(1.65rem,4vw,2rem);margin-bottom:14px}
+p,blockquote{font:1.125rem/1.62 Georgia,serif;max-width:72ch}p+p{margin-top:12px}header p{margin:18px 0;font-size:1.22rem}
+blockquote{margin:0 0 18px}mark{background:#87f5f6;color:inherit}cite{display:block;font:14px/1.5 system-ui;margin-top:7px}
+figure{border-block:1px solid var(--rule);padding:20px 0;text-align:center}figcaption{color:var(--muted);font-size:14px;margin-top:12px}
+label{display:inline-flex;align-items:center;min-height:44px;gap:8px;cursor:pointer;font-size:15px}input{accent-color:var(--accent);width:18px;height:18px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:610px;margin:12px auto}
+.slot{background:#f3f6f4;padding:10px 0;min-height:88px;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px}
+.slot em{font-style:normal}.slot b{width:100%;font:500 15px monospace}.slot span{display:grid;font-size:13px}.slot span:before{content:"🕊️";font-size:25px;line-height:1.25}
+.slot:first-child{background:#cbf6f5}.extra,.after,.third{display:none}
+figure:has(input:checked) :is(.before,.two){display:none}
+figure:has(input:checked) .extra{display:flex}figure:has(input:checked) :is(.after,.third){display:block}
+figure:has(input:checked) .slot:first-child{background:#f3f6f4}
+svg{display:block;margin:auto;width:min(100%,360px);height:auto}svg text{text-anchor:middle;fill:var(--ink);font:16px system-ui}svg circle{fill:#c5f6f4;stroke:var(--accent)}svg path{stroke:var(--accent);stroke-width:2;fill:none}
+strong{font-weight:600}.result{font-size:15px;min-height:24px}
+@media(max-width:480px){.grid{gap:4px}.slot span:before{font-size:20px}nav{padding:15px 0}header,section{padding:22px 0}}
+#layers{padding:18px 0}
+.bits,.views{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px}
+.bits button{font:600 15px system-ui;color:var(--ink);border:1px solid #a2b8af;border-radius:7px;background:white;padding:7px 10px;cursor:pointer;min-height:46px}
+.bits button b{display:inline-block;padding:2px 8px;margin-left:4px;background:#daf7f4;border-radius:4px;font:600 16px monospace}
+.bits button[aria-pressed=true] b{background:var(--accent);color:white}
+.bits button:disabled{opacity:.45;cursor:default}
+.bits button:hover:not(:disabled){border-color:var(--accent)}
+.views{margin:14px auto 6px;align-items:center}
+.views>div{flex:1 1 285px;max-width:380px}
+.views h3{font:600 15px system-ui;margin:0 0 5px}
+.views svg{max-width:345px}
+#layers text{font:15px system-ui}
+#layers .digit{font:600 22px ui-monospace,monospace}
+#layers .cell{fill:#eef4f1;stroke:#91aaa1;stroke-width:1.2}
+#layers .one .cell{fill:#abefea}
+#layers .chosen .cell{fill:#ffda80;stroke:#8a4d00;stroke-width:3}
+#layers .side{fill:#c2d7cf;stroke:#819c91;stroke-width:1}
+#layers .guide{stroke:#9ab2a8;stroke-width:1.3;stroke-dasharray:4 4}
+#layers .tag{font:600 14px system-ui;fill:var(--accent)}
+#layers .muted{fill:var(--muted);font-size:14px}
+#layers .picked circle{fill:#ffda80;stroke:#8a4d00}
+#layers .inactive{display:none}
+#layers .readout{font:600 16px/1.5 system-ui;background:#f2f6f4;padding:10px;margin:8px auto;max-width:680px}
+#layers .detail{font-size:14px;color:var(--muted)}
+@media(max-width:620px){.views{display:block}.views>div{margin:auto}.views>div+div{padding-top:18px;margin-top:16px;border-top:1px solid var(--rule)}.bits{gap:5px}.bits button{font-size:14px;padding:5px}.bits button b{margin-left:1px;padding:2px 5px}.views svg{max-width:315px}}
+.smallQuote{display:none}
+@media(max-width:620px){.smallQuote{display:block;font:17px/1.45 Georgia,serif;color:var(--ink)}}
+.excerpt{border:0;padding:0;margin:22px 0;text-align:left}.excerpt img{display:block;width:100%}.excerpt figcaption{margin:6px}
+#map{user-select:none;overflow:visible}#map .picked{touch-action:none;cursor:grab;outline:none}#map .picked:active{cursor:grabbing}#map .picked:focus-visible circle{stroke-width:4;stroke:var(--accent)}
+#map .picked text{pointer-events:none}
+#cost,#lengths,#shadow{font-variant-numeric:tabular-nums}#cost{font-size:16px;color:var(--ink);font-weight:600}
+#resetMap{background:none;border:none;text-decoration:underline;text-underline-offset:3px;color:var(--accent);font:14px system-ui;cursor:pointer;min-height:40px}
+#layers .edge{stroke:#096858;fill:#ddf7f244}#layers .drop{stroke:#9ab2a8;stroke-width:1.2;stroke-dasharray:3 4}
+#layers .ruler{stroke:#1457aa;stroke-width:4;stroke-linecap:round}#layers .shadow{fill:#1457aa;font-size:14px}
+#layers .name{font:600 13px system-ui}
+details{margin:20px 0}summary{cursor:pointer;color:var(--accent);font-weight:600}details p{margin-top:12px}
+.terms{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;margin:22px 0}.terms dt{color:var(--accent);font-weight:600}.terms dd{margin:0}
+table{border-collapse:collapse;width:100%;margin:22px 0;font-size:15px;font-variant-numeric:tabular-nums}th,td{padding:8px;border-bottom:1px solid var(--rule);text-align:right}th:first-child,td:first-child{text-align:left}caption{text-align:left;font-weight:600;margin-bottom:8px}ol{padding-left:24px}li{margin:12px 0;font:1.125rem/1.6 Georgia,serif}li::marker{color:var(--accent)}#half{font:1.6rem Georgia,serif;margin:0 0 14px}
+.binary{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:10px 24px;margin:22px auto;text-align:right;font-variant-numeric:tabular-nums}.binary code{font:18px ui-monospace,monospace;letter-spacing:.12em}.binary mark{padding:3px 0}
+</style>
+</head>
+<body><div class="page">
+<nav><a href="https://ethduke.github.io/#writing-title">← Research portfolio</a><span>Number theory · <time datetime="2026-12-20">20 Dec 2026</time></span></nav>
+<main><article>
+<header>
+<h1>Arithmetic Tensor Geometry, explained with pigeons 🕊️</h1>
+<p>Imagine you’re a mathematician trying to prove a conjecture that’s been open for decades. You’ve tried every approach you can think of when someone comes along with a strange idea.</p>
+<p><strong>What if you could prove it by showing that, if it were false, two people could exchange messages using fewer bits than mathematics allows?</strong></p>
+<p>A <a href="https://x.com/skominers/status/2134479832952037459">post about “carrier pigeons with a bandwidth limit”</a> caught my attention on X and led me to this passage in OpenAI’s proposed proof of the Tate conjecture for divisors in positive characteristic.</p>
+<figure class="excerpt"><a href="pigeonhole.png"><img src="pigeonhole.png" alt="Philosophically, computational complexity can be viewed as a refinement of the pigeonhole principle."></a>
+<figcaption><span class="smallQuote">“Philosophically, computational complexity can be viewed as a refinement of the pigeonhole principle.”</span><cite><a href="https://raw.githubusercontent.com/openai/math/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf#page=3">The Tate conjecture for divisors in positive characteristic, p. 3</a></cite></figcaption></figure>
+<div class="links"><a href="#holes">Five pigeons</a><a href="#arithmetic">Arithmetic</a><a href="#tensor">Inside a tensor</a><a href="#triangle">Drag the triangle</a><a href="#seed">Putting it together</a><a href="#tate">Tate</a><a href="#bsd">BSD</a></div>
+</header>
+<aside style="font-size:14px;color:var(--muted);margin-bottom:22px">A note on the papers. The ATG, Tate and BSD preprints all list OpenAI as the author. <a href="https://github.com/openai/math#readme">OpenAI says</a> an unnamed internal model produced the manuscripts and supporting proof materials.</aside>
+<section id="holes">
+<h2>1. Start with the pigeons</h2>
+<p>If five pigeons settle into four pigeonholes, at least two have to share. You don’t have to try every arrangement to know that. Even if the first four birds each get a hole to themselves, the fifth has to join one of them.</p>
+<p>That’s the <strong>pigeonhole principle</strong>. Just by counting, you’ve ruled out every possible arrangement where each bird gets its own hole.</p>
+<h2 style="margin-top:28px">2. Give the pigeons a bandwidth limit</h2>
+<p>Imagine you and I have agreed on five places where we might meet. Each morning I get to send you one carrier pigeon with a note exactly two bits long. Each bit can be a 0 or a 1. We can spend all winter designing a code, but the only information you get is what’s written on the note.</p>
+<p>Suppose we give the café, the park, the library and the bridge the codes 00, 01, 10 and 11. What do I put on the slip for the train station? If I reuse 00, you might be waiting for me at the café while I’m standing on the platform.</p>
+</section>
+<figure aria-label="Possible notes and the five meeting spots A through E">
+<label><input type="checkbox">Give the pigeon a third bit</label>
+<div class="grid" aria-hidden="true">
+<div class="slot"><b><em class="before">00</em><em class="after">000</em></b><span>A</span><span class="before">E</span></div>
+<div class="slot"><b><em class="before">01</em><em class="after">001</em></b><span>B</span></div>
+<div class="slot"><b><em class="before">10</em><em class="after">010</em></b><span>C</span></div>
+<div class="slot"><b><em class="before">11</em><em class="after">011</em></b><span>D</span></div>
+<div class="slot extra"><b>100</b><span>E</span></div><div class="slot extra"><b>101</b></div><div class="slot extra"><b>110</b></div><div class="slot extra"><b>111</b></div>
+</div>
+<div class="result" aria-live="polite"><strong class="before">00 could mean the café (A) or the station (E).</strong><strong class="after">A gets 000 and E gets 100. Three codes are still free.</strong></div>
+<figcaption>Each pigeon represents a possible destination. The boxes are the notes I can send.</figcaption>
+</figure>
+<section id="code">
+<p>We could give the station its own code, but then two other places would have to share. The five destinations are our pigeons and the four possible notes are the holes.</p>
+<p>With two bits you can distinguish 2² = 4 possibilities. With three you get 2³ = 8, enough for all five places with three codes to spare. We’ve just proved a <strong>lower bound</strong>. Any fixed-length note that always gets you to the right place needs at least three bits.</p>
+<p>A conjecture is a claim we think is true. A single example where it fails, called a <em>counterexample</em>, would prove it false. Now suppose someone shows how to turn any such example into a two-bit code that always works. By ruling out every such code, we’ve also ruled out every counterexample. Keep that trick in mind.</p>
+</section>
+<section id="arithmetic" style="border-top:1px solid var(--rule)">
+<h2>3. Arithmetic begins with the note</h2>
+<p>Let’s give the pigeons a little more room on the slip. One morning a bird arrives with the number 1,024. You were expecting 0. How far off was the message?</p>
+<p>If the number tells you how many steps to walk from the station, you’re going to end up a long way from me. But suppose we agreed that only the last ten binary digits count. In that case the pigeon got every one of them right.</p>
+<div class="binary" aria-label="In eleven binary digits, zero and 1,024 differ only in the first digit"><span>0</span><code>0<mark>0000000000</mark></code><span>1,024</span><code>1<mark>0000000000</mark></code></div>
+<p>To see how close two numbers are, start at the right and count how many binary digits match before you hit the first difference. Each match cuts the distance in half, starting from 1. In the <strong>2-adic</strong> system, two integers whose last ten binary digits agree are at most 1/1,024 apart. If the next digit differs, the distance is exactly <strong>1/1,024</strong>. That’s what happens with 0 and 1,024. Move just one step farther along the ordinary number line to 1,025 and even the last digit differs from zero’s, so the 2-adic distance jumps to 1.</p>
+</section>
+<section id="tensor" style="padding-top:0">
+<h2>4. A tensor keeps track of who agrees</h2>
+<p>Now suppose three pigeons deliver notes to Alice, Bob and Charlie. This time only the last binary digit matters. A 0 means meet at the café and a 1 means meet at the station. Will everyone end up in the same place?</p>
+<p>Each person sees only their own note, but we can draw up a table of every possible outcome. Start with Alice and Bob. Let Alice’s bit pick the row and Bob’s pick the column. Put a 1 wherever they agree and a 0 wherever they differ. You’ve just made a two-by-two matrix with ones down the diagonal.</p>
+<p>Charlie’s note tells us which layer to use. If he’s going to the café, Alice and Bob both need a 0 to meet him there, so only the cell at row 0, column 0 gets a 1. In the station layer, the 1 goes at row 1, column 1. Stack those two matrices and you have a <strong>2 × 2 × 2 tensor</strong>.</p>
+<p>Try flipping Charlie’s bit below. You’ll move to the other layer without changing the row or column. The gold cell tells you whether everyone meets. That’s why three notes each ending in 0 give you a 1 in the table. Everyone’s at the café.</p>
+<h2 id="triangle" style="margin-top:28px">5. Geometry puts the pigeon lofts on a map</h2>
+<p>Imagine Alice, Bob and Charlie each have a pigeon loft. They could live next door to each other or in three different cities and our agreement table would look exactly the same. What changes when we put their lofts on a map?</p>
+<p>Picture two lofts keeping matching copies of the same note. In <a href="https://raw.githubusercontent.com/openai/math/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=2"><em>Arithmetic tensor geometry</em></a> (ATG), OpenAI calls this kind of pairwise connection a <em>wire</em>. If there are eight possible notes, the two lofts share a label worth three bits. To get the weight of a wire, multiply the distance by the number of bits. With the lofts two units apart, that gives us 2 × 3 = 6.</p>
+<p>Now we want to build three-way agreement out of those pairwise connections. Each loft can do its own linear calculations, like multiplying entries by fixed numbers and adding the results. If we add up the weights of all the wires, how low can that total go while still reproducing <strong>all eight entries</strong> of the table?</p>
+<p>The <a href="https://raw.githubusercontent.com/openai/math/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=1">opening example in the ATG paper</a> puts the three lofts one unit apart. The lines show how far apart the lofts are. The pigeons don’t have to fly along them. Drag Charlie’s loft halfway between Alice’s and Bob’s. The bound drops from 1.5 to 1, even though all eight entries stay the same.</p>
+</section>
+<figure id="layers">
+<div class="bits" role="group" aria-label="Flip each person’s bit">
+<button type="button" aria-pressed="false">Alice <b>0</b></button>
+<button type="button" aria-pressed="false">Bob <b>0</b></button>
+<button type="button" aria-pressed="false">Charlie <b>0</b></button>
+</div>
+<label><input type="checkbox" id="pairOnly">Show just Alice and Bob</label>
+<div class="views">
+<div><h3 id="shape">The 2 × 2 × 2 tensor</h3>
+<svg id="stack" viewBox="0 0 340 334" aria-hidden="true"></svg>
+<div class="detail" id="address"></div></div>
+<div><h3>Drag any point on the map</h3>
+<svg id="map" viewBox="0 0 340 334" role="group" aria-label="Draggable locations. Focus a point and use the arrow keys to move it."></svg>
+<div class="detail" id="lengths"></div><div class="detail">Lower bound on weighted wire length</div><div id="cost" aria-live="polite"></div>
+<button id="resetMap" type="button">Reset positions</button></div>
+</div>
+<div class="readout" aria-live="polite" id="answer"></div>
+<figcaption>Gold marks the selected cell. A 1 means everyone agrees. The blue line shows the horizontal shadow of the points. You can also move each point with the arrow keys.</figcaption>
+</figure>
+<script>
+(()=>{
+ const root=document.getElementById('layers'),get=id=>root.querySelector('#'+id)
+ const buttons=[...root.querySelectorAll('.bits button')],bits=[0,0,0]
+ function text(x,y,value,cls=''){return `<text x="${x}" y="${y}" class="${cls}">${value}</text>`}
+ function layer(y,k,pair){
+  let html=`<g transform="translate(154 ${y})"><path class="side" d="M-112 54 L0 108 L112 54 v9 L0 117 L-112 63 Z"/>`
+  for(let a=0;a<2;a++)for(let b=0;b<2;b++){
+   const v=Number(a===b&&(pair||b===k)),selected=bits[0]===a&&bits[1]===b&&(pair||bits[2]===k)
+   html+=`<g class="${v?'one':''} ${selected?'chosen':''}" transform="translate(${56*(b-a)} ${27*(a+b)})"><path class="cell" d="M0 0L56 27L0 54L-56 27Z"/>${text(0,34,v,'digit')}</g>`
+  }
+  html+=text(-96,-1,'Alice','tag')+text(96,-1,'Bob','tag')
+  for(let i=0;i<2;i++) html+=text(-39-56*i,10+27*i,i)+text(39+56*i,10+27*i,i)
+  if(!pair)html+=text(153,58,'C = '+k,bits[2]===k?'tag':'muted')
+  return html+'</g>'
+ }
+ const map=get('map'),names=['Alice','Bob','Charlie'],unit=196
+ const home=()=>[[72,235],[268,235],[170,235-unit*Math.sqrt(3)/2]]
+ let pts=home(),drag=null
+ map.innerHTML='<g id="lines"></g>'+names.map((n,i)=>`<g class="picked" data-i="${i}" tabindex="0" role="group" aria-label="Move ${n} with arrow keys"><circle r="26"/>${text(0,-3,n,'name')}${text(0,18,0,'digit')}</g>`).join('')
+ const nodes=[...map.querySelectorAll('.picked')]
+ function draw(){
+  const pair=get('pairOnly').checked,P=pts.slice(0,pair?2:3)
+  const len=(i,j)=>Math.hypot(P[i][0]-P[j][0],P[i][1]-P[j][1])/unit
+  const ab=len(0,1),d=pair?[ab]:[ab,len(1,2),len(2,0)]
+  const xs=P.map(p=>p[0]),lo=Math.min(...xs),hi=Math.max(...xs)
+  get('lines').innerHTML=`<path class="edge" d="M${P.join(' L')}${pair?'':'Z'}"/>`+P.map(([x,y])=>`<path class="drop" d="M${x} ${y}V300"/>`).join('')+`<path class="ruler" d="M${lo} 300H${hi}"/>`+text(170,325,'Shadow width '+((hi-lo)/unit).toFixed(3),'shadow')
+  nodes.forEach((n,i)=>{
+   n.style.display=i<P.length?'':'none'
+   n.setAttribute('transform','translate('+pts[i].join(' ')+')')
+   n.querySelector('.digit').textContent=bits[i]
+  })
+  get('lengths').textContent=d.map((v,i)=>['AB','BC','CA'][i]+' '+v.toFixed(3)).join(' · ')
+  const total=d.reduce((a,b)=>a+b,0)
+  get('cost').textContent=(pair?'Distance ':total.toFixed(3)+' ÷ 2 ≈ ')+(pair?ab:total/2).toFixed(3)+' per bit'
+ }
+ function move(i,x,y){
+  x=Math.max(28,Math.min(312,x));y=Math.max(28,Math.min(269,y))
+  if(pts.some(([u,v],j)=>j!==i&&(!get('pairOnly').checked||j<2)&&Math.hypot(x-u,y-v)<54))return
+  pts[i]=[x,y];draw()
+ }
+ function pos(e){return new DOMPoint(e.clientX,e.clientY).matrixTransform(map.getScreenCTM().inverse())}
+ nodes.forEach((n,i)=>{
+  n.onpointerdown=e=>{
+   if(drag||e.button!==0)return
+   const p=pos(e);drag={id:e.pointerId,x:p.x-pts[i][0],y:p.y-pts[i][1]}
+   n.setPointerCapture(e.pointerId)
+  }
+  n.onpointermove=e=>{if(drag?.id===e.pointerId){const p=pos(e);move(i,p.x-drag.x,p.y-drag.y)}}
+  n.onlostpointercapture=n.onpointercancel=n.onpointerup=e=>{if(drag?.id===e.pointerId)drag=null}
+  n.onkeydown=e=>{
+   const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]
+   if(!dir)return
+   e.preventDefault();const step=e.shiftKey?12:2;move(i,pts[i][0]+step*dir[0],pts[i][1]+step*dir[1])
+  }
+ })
+ get('resetMap').onclick=()=>{pts=home();draw()}
+ // If a visible loft took Charlie’s spot, move only Charlie to the closest free pixel.
+ function restoreCharlie(){
+  const [cx,cy]=pts[2]
+  const free=(x,y)=>pts.slice(0,2).every(([u,v])=>(x-u)**2+(y-v)**2>=54**2)
+  if(free(cx,cy))return
+  let best=Infinity
+  for(let y=28;y<=269;y++)for(let x=28;x<=312;x++){
+   const distance=(x-cx)**2+(y-cy)**2
+   if(distance<best&&free(x,y)){best=distance;pts[2]=[x,y]}
+  }
+ }
+ function render(){
+  const pair=get('pairOnly').checked,active=bits.slice(0,pair?2:3),same=active.every(v=>v===active[0])
+  buttons.forEach((btn,i)=>{btn.disabled=pair&&i===2;btn.setAttribute('aria-pressed',String(!!bits[i]));btn.querySelector('b').textContent=bits[i]})
+  get('shape').textContent=pair?'The 2 × 2 matrix':'The 2 × 2 × 2 tensor'
+  get('stack').innerHTML=pair?layer(105,0,true):'<path class="guide" d="M42 90V243 M266 90V243 M154 144V189"/>'+layer(27,0,false)+layer(185,1,false)
+  draw()
+  get('address').textContent='Row '+bits[0]+' · Column '+bits[1]+(pair?'':' · Layer '+bits[2])
+  get('answer').textContent=(pair?'M':'T')+'('+active.join(', ')+') = '+Number(same)+'  ·  '+(same?(pair?'Both agree':'All three agree'):'The bits differ')
+ }
+ buttons.forEach((btn,i)=>btn.onclick=()=>{bits[i]^=1;render()})
+ get('pairOnly').onchange=()=>{if(!get('pairOnly').checked)restoreCharlie();render()}
+ render()
+})()
+</script>
+<section>
+<h3 id="half">Why half the perimeter?</h3>
+<p>Imagine tracing the triangle with your finger while watching its shadow on the blue line below the lofts. By the time you get back to where you started, the shadow has crossed the same span twice, once in each direction. That’s where the ½ comes from. Average over all directions and scale things so a unit wire counts as one, and you get <strong>half the perimeter</strong> as the lower bound per shared bit. For our triangle with three unit sides, that’s 1.5.</p>
+<details><summary>Show the math behind the lower bound</summary>
+<p>Treat the blue line as a ruler. With the lofts in their starting positions, put 0 directly under Alice and 1 under Bob. Charlie’s shadow lands at ½. If you trace the three edges on the ruler, you travel one unit from Alice to Bob, then half a unit to Charlie and another half back to Alice. <strong>You’ve covered the same span twice.</strong></p>
+<p>Whichever way you turn the light, one edge connects the two outermost shadows and the other two take you back through the middle. That makes the width of the shadow exactly half the sum of the three projected edge lengths.</p>
+<p>To see why this width tells us anything about information, slide a vertical line from left to right across the map. As long as the line separates at least one person from the others, the shared bit has to be represented on both sides. The blue span tells you how far you can slide the line while that’s true.</p>
+<p>For a single exact network, group the indices on one side of the line into rows and those on the other into columns. Whenever the line splits the group, the resulting matrix has two independent columns. Mathematicians say it has rank two. Taking the base-two logarithm gives one bit.</p>
+<p>Local linear maps can’t increase this rank, so the wires crossing the line must supply at least that much capacity. Averaging the cuts in the same way on both sides gives the half-perimeter for the shared bit and the sum of length times capacity for the wires. Whether a network can achieve that bound is a separate question.</p>
+<p>Drag Charlie straight up from the midpoint and the blue span won’t budge. To catch what one angle misses, the <a href="https://raw.githubusercontent.com/openai/math/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=7">ATG paper averages over directions</a>, scaling the average so a unit wire counts as one. By symmetry and scaling, each edge now contributes its actual length. The factor of ½ survives the average.</p>
+<p><strong>Lower bound per shared bit = (AB + BC + CA) / 2.</strong> That gives 1.5 for the original triangle and 1 when Charlie sits halfway between Alice and Bob.</p>
+<p>For independent shared bits, the weights add. The 1.5 below measures wire length weighted by capacity. It doesn’t mean the pigeon needs to carry half a digit.</p>
+<table><caption>Geometric weights for independent shared bits</caption>
+<thead><tr><th>Bits</th><th>Two points, one unit apart</th><th>Triangle with unit sides</th></tr></thead>
+<tbody><tr><td>1</td><td>1</td><td>1.5</td></tr><tr><td>10</td><td>10</td><td>15</td></tr><tr><td>100</td><td>100</td><td>150</td></tr></tbody></table>
+</details>
+<h2 id="seed" style="margin-top:28px">6. Where arithmetic tensor geometry comes in</h2>
+<p>Remember the pigeon that brought us 1,024 when we were expecting 0? Imagine the same mistake turns up in our agreement table. Alice and Bob are heading to the café and Charlie is off to the station, so the entry for 001 should be 0. The network’s copy says 1,024.</p>
+<p>Now we can put all three pieces together. The <strong>arithmetic</strong> tells us how close that entry is to the right answer. It’s way off on a number line, yet the last ten binary digits match. The <strong>tensor</strong> is the whole table we’re trying to copy, including the other seven entries. And the <strong>geometry</strong> of the three lofts gives us a lower bound on the wiring needed to copy it exactly.</p>
+<p>Here’s the question that ties them together. <strong>If we accept a copy that’s close in this arithmetic sense, can we get away with less wiring than the geometry demands for an exact copy?</strong></p>
+<p>For the triangle we started with, the surprising answer is that even a very clever approximation has a limit. As we share more and more independent bits, we still can’t beat the 1.5 bound by any fixed amount per bit under the conditions in <a href="https://raw.githubusercontent.com/openai/math/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=3">OpenAI’s ATG paper</a>.</p>
+<details><summary>What counts as a close enough copy?</summary>
+<p>The paper extends an <a href="https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026">earlier result for exact copies</a>. It lets you split the error into two parts. The first must shrink relative to the size of the whole table. To measure size, square all the entries, add them up and take the square root. That’s the Euclidean norm.</p>
+<p>The second part can be enormous, as long as every entry is divisible by a specified power of two. There’s also a limit on precision. For a power 2<sup>q</sup>, the number of binary digits allowed after the point, divided by <em>q</em>, must tend to zero as the number of shared bits grows.</p>
+<p>You can even add together the outputs of several networks. Their number must grow subexponentially, meaning more slowly than any exponential with a fixed base greater than one. Under these conditions, Corollary 1.2 says at least one network in the sum needs 1.5 units of weighted wire length per bit on the unit triangle, up to an allowance that shrinks to zero per bit.</p>
+</details>
+</section>
+<section id="tate" style="border-top:1px solid var(--rule)">
+<h2>7. A closer look at the Tate conjecture</h2>
+<p>Let’s see how the idea behind our two-bit pigeon shows up in OpenAI’s <a href="https://raw.githubusercontent.com/openai/math/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf#page=2"><em>The Tate conjecture for divisors in positive characteristic</em></a>. Think of a surface described by equations. We can study it by looking at the curves drawn on it, or we can use algebra to detect patterns that are hard to see directly.</p>
+<p>Roughly, the question is whether a certain family of those patterns can all be explained by combining curves. If even one pattern escaped that description, what could we do with it?</p>
+<ol>
+<li><strong>Find a shortcut.</strong> The extra pattern would let us simplify a calculation with a matrix. A few columns that looked independent would turn out to be combinations of others.</li>
+<li><strong>Make the shortcut useful.</strong> Imagine trying to guess a number in someone else’s message. The proof builds a matrix for every possible guess. The right guess keeps almost all its independent columns, while the wrong guesses lose some.</li>
+<li><strong>Widen the gap.</strong> By carefully choosing how many copies to combine, the proof makes the wrong guesses count for very little, even when you add them all together.</li>
+<li><strong>Swap the messages.</strong> That gap would let two people exchange messages using less communication than the <a href="https://raw.githubusercontent.com/openai/math/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf#page=7">Tate paper’s lower bound</a> allows, even after accounting for the errors in the exchange.</li>
+</ol>
+<details><summary>How the proof widens the gap</summary>
+<p>The central case concerns a smooth projective surface over a finite field. The patterns are degree-two cohomology classes fixed by a symmetry called Frobenius, after a standard adjustment called a Tate twist. A class outside the span of curves would give rise to algebraic objects called Brauer classes of arbitrarily large order. These lead to a drop in matrix rank, the number of independent columns.</p>
+<p>When you combine matrices using a tensor product, their ranks multiply. In <a href="https://raw.githubusercontent.com/openai/math/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf#page=5">Figure 1.3</a>, the right guess keeps full rank while each of four wrong guesses keeps half. Combining five factors leaves each wrong guess with (½)⁵ = 1/32 of full rank. Even together, they add up to just 4/32 = 1/8.</p>
+<p>In the general argument the right guess can also lose some rank. The number of factors has to be chosen carefully so that its rank stays close to full while the sum of the other rank fractions tends to zero. The result is an approximate linear swap whose error matrix has small rank compared with its dimension.</p>
+</details>
+<p>That last step uses a separate bound from Strassen’s theory of tensors. The triangle illustrates how geometry can give you a limit on resources. The Tate argument needs a limit tailored to exchanging messages.</p>
+</section>
+<section id="bsd" style="border-top:1px solid var(--rule);margin-top:28px">
+<h2>8. One connection to elliptic curves</h2>
+<p>I’d already come across elliptic curves in earlier OpenAI papers. What caught my eye this time was a reference to arithmetic tensor geometry on <a href="https://raw.githubusercontent.com/openai/math/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf#page=11">page 11 of OpenAI’s proposed proof of the Birch and Swinnerton-Dyer (BSD) rank conjecture</a>. It’s a good example of how these ideas turn up in a different problem.</p>
+<p>Take an elliptic curve and look for points whose coordinates can both be written as fractions. There’s a rule for adding points on the curve, so a few points can generate many more. How many points can we pick without any hidden relations between them? For example, if one point is twice another, those two are dependent. The largest number of independent rational points is the curve’s <strong>rank</strong>.</p>
+<p>BSD predicts you can read off that rank in a surprising way. For each prime, count solutions to the curve’s equation using arithmetic modulo that prime. In other words, work with remainders. Those counts help build a function called an <em>L</em>-function. The rank should be the number of times you can factor out (s − 1) before what’s left is nonzero at 1.</p>
+<p>For example, suppose you can do that exactly twice. BSD predicts you can find two independent rational points on the curve, but never three.</p>
+<p>The connection to ATG is one step removed. The proposed BSD proof borrows tools called “restriction families” from two papers that use ATG to build them. One studies <a href="https://github.com/openai/math/tree/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026">symmetric powers of elliptic curves</a> and the other studies <a href="https://github.com/openai/math/tree/main/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026">Tate–Shafarevich groups</a>. The pigeon story illustrates the argument in the Tate paper.</p>
+<p>The BSD claim over the rationals concerns rank. The Tate paper also claims the full BSD formula in a different setting, over global function fields.</p>
+<p>What I like about the pigeons is that you can see the contradiction before you’ve learned any of the algebra. If someone handed you a two-bit code for all five meeting spots, you’d know there was a mistake somewhere. The remarkable part is finding a way to turn a missing piece of geometry into that kind of impossible code.</p>
+</section>
+</article></main>
+<footer><a href="https://ethduke.github.io/#writing-title">← More writing</a><a href="https://github.com/openai/math">OpenAI math preprints</a></footer>
+</div></body></html>

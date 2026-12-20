@@ -6,6 +6,7 @@ Website: https://ethduke.github.io/
 
 ## Writing
 
+- 20 Dec 2026 · [Arithmetic Tensor Geometry, explained with pigeons 🕊️](https://ethduke.github.io/arithmetic-tensor-geometry/) · An interactive introduction to arithmetic tensor geometry through carrier pigeons, a stack of matrices and a draggable triangle, with examples from the proposed Tate and BSD proofs.
 - 19 Dec 2026 · [The inverse Mostar index problem — from existence to enumeration](https://ethduke.github.io/mostar/)
   - [Small Mostar indices of bipartite graphs of diameter four](https://ethduke.github.io/mostar-small-index/) · [PDF](https://github.com/ethduke/ethduke.github.io/releases/download/mostar-small-index-v1/mostar-small-index.pdf)
   - [Arithmetic phases in the enumeration of bipartite graphs by Mostar index](https://ethduke.github.io/mostar-arithmetic/) · [PDF](https://github.com/ethduke/ethduke.github.io/releases/download/mostar-arithmetic-v1/mostar-arithmetic.pdf)

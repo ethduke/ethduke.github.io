@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arithmetic Tensor Geometry, explained with pigeons 🕊️ · ethduke</title>
+<title>Arithmetic Tensor Geometry, explained with pigeons · ethduke</title>
 <meta name="description" content="An interactive introduction to arithmetic tensor geometry through carrier pigeons, a stack of matrices and a draggable triangle, with examples from the proposed Tate and BSD proofs.">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://ethduke.github.io/arithmetic-tensor-geometry/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Arithmetic Tensor Geometry, explained with pigeons 🕊️">
+<meta property="og:title" content="Arithmetic Tensor Geometry, explained with pigeons">
 <meta property="og:description" content="An interactive introduction to arithmetic tensor geometry through carrier pigeons, a stack of matrices and a draggable triangle, with examples from the proposed Tate and BSD proofs.">
 <meta property="og:url" content="https://ethduke.github.io/arithmetic-tensor-geometry/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://ethduke.github.io/arithmetic-tensor-geometry/#article", "headline": "Arithmetic Tensor Geometry, explained with pigeons 🕊️", "url": "https://ethduke.github.io/arithmetic-tensor-geometry/", "datePublished": "2026-12-20", "description": "An interactive introduction to arithmetic tensor geometry through carrier pigeons, a stack of matrices and a draggable triangle, with examples from the proposed Tate and BSD proofs.", "author": {"@id": "https://ethduke.github.io/#ethduke", "@type": "Person", "name": "ethduke"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://ethduke.github.io/arithmetic-tensor-geometry/#article", "headline": "Arithmetic Tensor Geometry, explained with pigeons", "url": "https://ethduke.github.io/arithmetic-tensor-geometry/", "datePublished": "2026-12-20", "description": "An interactive introduction to arithmetic tensor geometry through carrier pigeons, a stack of matrices and a draggable triangle, with examples from the proposed Tate and BSD proofs.", "author": {"@id": "https://ethduke.github.io/#ethduke", "@type": "Person", "name": "ethduke"}}</script>
 <style>
 :root{--ink:#172923;--muted:#56625d;--rule:#d4dbd5;--accent:#096858;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
 *{box-sizing:border-box}body,h1,h2,p,figure{margin:0}.page{max-width:900px;padding:0 clamp(18px,5vw,38px);margin:auto}
@@ -26,7 +26,7 @@ figure{border-block:1px solid var(--rule);padding:20px 0;text-align:center}figca
 label{display:inline-flex;align-items:center;min-height:44px;gap:8px;cursor:pointer;font-size:15px}input{accent-color:var(--accent);width:18px;height:18px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:610px;margin:12px auto}
 .slot{background:#f3f6f4;padding:10px 0;min-height:88px;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px}
-.slot em{font-style:normal}.slot b{width:100%;font:500 15px monospace}.slot span{display:grid;font-size:13px}.slot span:before{content:"🕊️";font-size:25px;line-height:1.25}
+.slot em{font-style:normal}.slot b{width:100%;font:500 15px monospace}.slot span{display:grid;font-size:13px}.slot span:before{content:"";display:block;width:1.2em;height:1.25em;justify-self:center;font-size:25px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2030%22%3E%3Cpath%20fill%3D%22%23096858%22%20d%3D%22M1%2022l9-7c3-3%207-3%2010-5%202-2%201-7%206-7%203%200%205%202%205%204l4%202-5%201c-1%203%200%206-3%2010-4%205-11%204-16%200l-8%205z%22%2F%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%226.6%22%20r%3D%221%22%20fill%3D%22white%22%2F%3E%3Cpath%20d%3D%22M10%2017q9%205%2013-4M18%2022l-2%205h4m3-5-1%205h4%22%20fill%3D%22none%22%20stroke%3D%22%2375b6a4%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E")}
 .slot:first-child{background:#cbf6f5}.extra,.after,.third{display:none}
 figure:has(input:checked) :is(.before,.two){display:none}
 figure:has(input:checked) .extra{display:flex}figure:has(input:checked) :is(.after,.third){display:block}
@@ -79,10 +79,10 @@ table{border-collapse:collapse;width:100%;margin:22px 0;font-size:15px;font-vari
 <nav><a href="https://ethduke.github.io/#writing-title">← Research portfolio</a><span>Number theory · <time datetime="2026-12-20">20 Dec 2026</time></span></nav>
 <main><article>
 <header>
-<h1>Arithmetic Tensor Geometry, explained with pigeons 🕊️</h1>
+<h1>Arithmetic Tensor Geometry, explained with pigeons</h1>
 <p>Imagine you’re a mathematician trying to prove a conjecture that’s been open for decades. You’ve tried every approach you can think of when someone comes along with a strange idea.</p>
 <p><strong>What if you could prove it by showing that, if it were false, two people could exchange messages using fewer bits than mathematics allows?</strong></p>
-<p>A <a href="https://x.com/skominers/status/2134479832952037459">post about “carrier pigeons with a bandwidth limit”</a> caught my attention on X and led me to this passage in OpenAI’s proposed proof of the Tate conjecture for divisors in positive characteristic.</p>
+<p>Here’s the passage that caught my attention on page 3 of OpenAI’s proposed proof of the Tate conjecture for divisors in positive characteristic.</p>
 <figure class="excerpt"><a href="pigeonhole.png"><img src="pigeonhole.png" alt="Philosophically, computational complexity can be viewed as a refinement of the pigeonhole principle."></a>
 <figcaption><span class="smallQuote">“Philosophically, computational complexity can be viewed as a refinement of the pigeonhole principle.”</span><cite><a href="https://raw.githubusercontent.com/openai/math/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf#page=3">The Tate conjecture for divisors in positive characteristic, p. 3</a></cite></figcaption></figure>
 <div class="links"><a href="#holes">Five pigeons</a><a href="#arithmetic">Arithmetic</a><a href="#tensor">Inside a tensor</a><a href="#triangle">Drag the triangle</a><a href="#seed">Putting it together</a><a href="#tate">Tate</a><a href="#bsd">BSD</a></div>

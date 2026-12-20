@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ethduke.github.io/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://ethduke.github.io/trotignon/</loc>
@@ -13,7 +13,31 @@
   </url>
   <url>
     <loc>https://ethduke.github.io/mostar/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://ethduke.github.io/mostar-small-index/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://ethduke.github.io/mostar-small-index/classification.html</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://ethduke.github.io/mostar-small-index/counting.html</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://ethduke.github.io/mostar-small-index/cut.html</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://ethduke.github.io/mostar-small-index/examples.html</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://ethduke.github.io/mostar-small-index/singleton.html</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://ethduke.github.io/mostar-arithmetic/</loc>
@@ -105,7 +129,7 @@
   </url>
   <url>
     <loc>https://ethduke.github.io/mostar-fixed-index/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://ethduke.github.io/mostar-enumeration/</loc>

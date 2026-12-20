@@ -83,7 +83,7 @@ summary { width: fit-content; min-height: 24px; cursor: pointer; }
 }
 @media (pointer: coarse) {
   .profile-links a, .utility-row a, .site-footer a, .project-copy a, .date-line a, .papers a { min-height: 44px; display: inline-flex; align-items: center; }
-  .date-line { align-items: center; }
+  .date-line { align-items: center; flex-wrap: wrap; row-gap: 0; }
   .headline { min-height: 44px; display: flex; align-items: center; }
   .experiment-links a { padding-block: 10px; }
   summary, .papers summary { min-height: 44px; padding: 10px 0; }

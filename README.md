@@ -4,6 +4,16 @@ Source for my project page at <https://ethduke.github.io/>.
 
 Plain HTML and CSS. Rendering the portfolio needs no framework. Node 24 and the locked publishing dependencies are used only for validation and releases.
 
+## Featured Mostar preprint
+
+[Sharp Asymptotic Enumeration of Bipartite Graphs with Sublinear Mostar Index Without Diameter Restrictions](https://ethduke.github.io/mostar-entropy.html)
+
+*Why the leading enumeration exponent drops from 1/4 to 1/8.*
+
+[Paper](mostar-entropy.pdf) · [Source and checks](mostar-entropy-source.zip) · [Interactive examples](https://ethduke.github.io/mostar-entropy.html#eight) · [Proof guide](https://ethduke.github.io/mostar-entropy.html#proof)
+
+Version 2 updates the title, subtitle, abstract and introduction. The theorem and verification programs are unchanged.
+
 ## Local preview
 
 ```sh

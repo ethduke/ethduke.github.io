@@ -10,7 +10,7 @@ Plain HTML and CSS. Rendering the portfolio needs no framework. Node 24 and the 
 
 *Why the leading enumeration exponent drops from 1/4 to 1/8.*
 
-[Paper](mostar-entropy.pdf) · [Source and checks](mostar-entropy-source.zip) · [Interactive examples](https://ethduke.github.io/mostar-entropy.html#eight) · [Proof guide](https://ethduke.github.io/mostar-entropy.html#proof)
+[PDF](mostar-entropy.pdf) · [Paper on alphaXiv](https://www.alphaxiv.org/abs/2612.bipartite-graphs-sublinear-mostar-index) · [Source and checks](mostar-entropy-source.zip) · [Interactive examples](https://ethduke.github.io/mostar-entropy.html#eight) · [Proof guide](https://ethduke.github.io/mostar-entropy.html#proof)
 
 Version 2 updates the title, subtitle, abstract and introduction. The theorem and verification programs are unchanged.
 

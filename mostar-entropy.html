@@ -17,34 +17,45 @@
 <style>
 .page{max-width:950px}main{padding:0;display:block}nav,footer,.links{display:flex;align-items:baseline;flex-wrap:wrap;gap:9px 22px;font-size:14px}nav,footer{justify-content:space-between;color:var(--muted);padding:23px 0}nav{border-bottom:1px solid var(--rule)}header{padding:36px 0 28px}h1,h2{letter-spacing:-.034em;line-height:1.12;text-wrap:balance}h1{font:600 clamp(34px,5vw,52px)/1.08 Georgia,serif;letter-spacing:-.037em;margin:12px 0 22px}h2{font-size:30px}section,footer{border-top:1px solid var(--rule)}section{padding:30px 0}p,li{font:18px/1.57 Georgia,serif;max-width:75ch;margin:0 0 14px}p:last-child,li:last-child{margin:0}ul{padding-left:21px;margin:0}.kicker,.tag{font:650 12px/1.45 system-ui,sans-serif;letter-spacing:.09em;color:#096858;text-transform:uppercase}.lead{font-size:21px;max-width:66ch}.note,figcaption{font:14px/1.55 system-ui,sans-serif;color:#465d56}.links{font-weight:600;margin:22px 0 0}.links a:first-child,button{background:#075d50;color:white;border-radius:5px;padding:11px 15px;text-decoration:none;border:none;cursor:pointer;font:600 14px/1.5 system-ui,sans-serif}button:hover,.links a:first-child:hover{background:#163a34}button:focus-visible{outline:3px solid #be602e;outline-offset:3px}figure{margin:23px 0 0;padding:24px;background:#f1f6f4;border-radius:8px;break-inside:avoid}.row{display:grid;grid-template-columns:145px 1fr;align-items:center;gap:12px;margin:14px 0;font-size:15px}.bar{height:42px;background:#136859;display:flex;align-items:center;padding-left:13px;color:white;border-radius:3px;font:600 21px/1 Georgia,serif}.half{width:50%;background:#96451e}.row small{display:block;color:#445852}figcaption{margin-top:17px}.experiment{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}svg{display:block;width:100%;max-width:360px;margin:auto}output{display:block;font:600 23px/1.35 Georgia,serif;margin-bottom:8px}details{margin-top:18px}summary{color:var(--accent);font-weight:600;margin-bottom:12px}code{font-size:15px}sup{font-size:.7em}#credits li{font-size:16.5px}
 @media(max-width:635px){.page{padding:0 18px}header{padding:26px 0}h2{font-size:26px}.lead{font-size:19px}p,li{font-size:17px}.experiment{grid-template-columns:1fr;gap:8px}figure{padding:16px}.row{grid-template-columns:100px 1fr;gap:6px;font-size:14px}.bar{padding-left:8px;font-size:18px}.links{gap:12px}svg{max-width:265px}}
+h3{font-size:1.17rem;line-height:1.3;letter-spacing:-.015em;margin:24px 0 10px}
+h2{margin-top:6px}section{scroll-margin:12px}figure{margin-bottom:19px}details{border-left:3px solid #9fc1b7;padding-left:16px;margin-bottom:10px}details p{font-size:17px}
+summary{width:auto;line-height:1.4}figure svg#route{max-width:680px;margin:20px auto 10px}
+.links{row-gap:14px}.controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center;font-size:15px;font-weight:600}
+.controls select,.controls button{min-height:44px;min-width:45px;border-radius:5px;line-height:1}
+select{font:inherit;padding:6px 10px;background:#fff;color:var(--ink);border:1px solid #7b9b91}
+.controls button{font-size:19px;padding:8px 13px}.controls .light{color:#075d50;border:1px solid currentColor;background:white;font-size:14px}.light:hover{background:#daeae6}
+input,select{accent-color:#075d50}input:focus-visible,select:focus-visible{outline:2px solid #ae4a1d;outline-offset:3px}
+.visuals{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1fr);align-items:center;gap:20px;margin-bottom:14px}
+.visuals>div{text-align:center}#network{max-width:310px}#position{margin:13px 0 0}
+#matrix table{border-collapse:separate;border-spacing:3px;margin:8px auto;font:600 clamp(13px,2vw,17px)/1.2 system-ui,sans-serif}
+#matrix td,#matrix th{width:2em;height:2em;text-align:center}td.cost{background:#a34012;color:white}td.tied{background:#c0ded5;color:#133f33}td{border-radius:3px}
+pre{font:13px/1.55 ui-monospace,monospace;max-height:370px;overflow:auto;background:#f3f6f5;padding:14px}
+.equation{font:italic 21px Georgia,serif;text-align:center;margin:22px 0}
+.area{display:grid;grid-template-columns:1fr 1fr;gap:20px}.areaRow{display:flex;gap:14px;align-items:center}
+.box,.pair{width:clamp(85px,12vw,138px);aspect-ratio:1;flex-shrink:0}.box{background:linear-gradient(to right,#fff9 1px,transparent 1px),linear-gradient(to bottom,#fff9 1px,transparent 1px),#11685c;background-size:12.5% 12.5%}
+.pair{display:flex;align-items:center;gap:4px}.pair .box{width:50%;background-size:25% 25%;background-color:#a64716}.area figcaption{grid-column:1/-1;margin:0}
+.squares{display:grid;grid-template-columns:4.5em repeat(8,1fr);align-items:center;gap:4px;margin:20px 0;max-width:560px}.squares b{aspect-ratio:1;display:grid;place-items:center;background:white;font-size:clamp(15px,3.7vw,25px);color:#12605b;border:1px solid #c0d3cc;border-radius:3px}
+.squares b[id^=s]{color:#984210}#used{width:min(240px,100%);height:32px}#choices{margin-top:12px}#credits li{margin-bottom:12px}
+@media(max-width:740px){.visuals,.area{grid-template-columns:1fr}.areaRow{gap:28px}.visuals{gap:6px}#network{max-width:238px}.squares{font-size:13px;gap:2px}.squares b{line-height:1}#route{width:calc(100% + 18px);margin-left:-9px!important}.controls{gap:7px}.controls label{width:100%}.controls button{padding:8px 11px}output{font-size:19px}.links{gap:11px 15px}}
+@media print{details>*{display:block}#census details,button,.controls{display:none}.visuals{grid-template-columns:1fr 1fr}}
+@media(max-width:635px){#route text{font-size:21px}#route text[id^="Y"]{font-size:23px}#route text:last-child{font-size:20px}#route #leftJoin,#route #rightJoin{font-size:22px}#route text[x="95"]{font-size:17px}}
 </style>
 </head>
 <body><div class="page">
 <nav><a href="index.html#writing-title">← Research portfolio</a><a href="https://ethduke.github.io/mostar/">Mostar collection</a></nav>
 <main>
-<header>
+<header id="paper">
 <div class="kicker">Featured discovery · Graph enumeration</div>
 <h1>A Sharp Entropy Transition for Bipartite Graphs of Prescribed Mostar Index</h1>
-<p class="lead">How many different networks can have exactly the same distance imbalance? For large bipartite graphs, moving from perfect balance to index four cuts the leading exponent in half.</p>
+<p class="lead">On eight vertices there are <a href="https://oeis.org/A005142">182 connected bipartite graphs</a> up to renaming the vertices. Three are perfectly balanced. Just one has Mostar index four.</p>
+<p>What happens as the graphs grow? At large even sizes, the number of binary digits needed to write down the count for index four is about <strong>half</strong> the number needed for perfect balance. Change four to six, fourteen or a thousand and the same fraction appears.</p>
 <p class="note">ethduke · 21 December 2026 · Preprint v1 · AI-assisted research · Awaiting external peer review</p>
-<div class="links"><a href="mostar-entropy.pdf">Read the paper · 13 pages</a><a href="mostar-entropy-source.zip">Source and checks ↓</a><a href="#credits">Origins and credits</a></div>
+<div class="links"><a href="mostar-entropy.pdf">Paper · 13 pages</a><a href="#eight">Explore the 182 graphs</a><a href="#theorem">Theorem</a><a href="#proof">Proof guide</a><a href="mostar-entropy-source.zip">Source and checks</a><a href="#credits">Credits</a></div>
 </header>
-<section id="theorem">
-<span class="kicker">Theorem 1</span>
-<h2>One rate for every admissible positive sublinear index</h2>
-<p>Count finite simple connected bipartite graphs on <i>n</i> vertices with Mostar index exactly <i>p</i>. Relabelling vertices or exchanging the two parts does not give a new graph. Call the count <i>A</i>(<i>n</i>, <i>p</i>). The diameter can be arbitrary.</p>
-<figure>
-<div class="tag">Leading coefficient of log₂ A(n, p) divided by n² · even n</div>
-<div class="row"><span>p = 0<small>Perfect balance</small></span><div class="bar">1/4</div></div>
-<div class="row"><span>Even p ≥ 4<small>Sublinear</small></span><div class="bar half">1/8</div></div>
-<figcaption>Read the bars as limits. At index four, the count is 2<sup>n²/8 + o(n²)</sup>. Halving the exponent is a much larger change than halving the count.</figcaption>
-</figure>
-<p style="margin-top:20px">Sublinear means that <i>p</i>/<i>n</i> tends to zero. The index can stay fixed or grow, for example as the largest even integer below √<i>n</i>. The same limit holds along either even residue class modulo four.</p>
-<p><strong>When is the count zero?</strong> In this sublinear range, odd orders, odd indices and index two eventually give no graphs. A fixed odd index can still occur at small orders.</p>
-</section>
 <section id="example">
-<h2>What does the index measure?</h2>
-<p>For each edge, count how many vertices lie closer to each end. Take the absolute difference between the counts, then add those differences over the edges. The numbers beside the edges below are their contributions.</p>
+<h2>Which end of a link is closer?</h2>
+<p>Imagine two readers and two books. Draw a link from a reader to each book they have read. This is a <strong>bipartite graph</strong>. Every link crosses between the two groups. The distance between two dots, or vertices, is the fewest links you need to follow to get from one to the other.</p>
+<p>Start with both readers having read both books. Pick any link. Its reader and the other book are closer to the reader end. Its book and the other reader are closer to the book end. That’s two votes each, a difference of zero.</p>
 <figure>
 <div class="experiment">
 <svg viewBox="0 0 300 205" role="img" aria-labelledby="graphTitle graphDesc">
@@ -57,15 +68,248 @@
 </div>
 <figcaption>Deleting the dashed edge leaves a path with contributions 2, 0 and 2. These four-vertex graphs illustrate the definition. The theorem concerns the limit as the order grows.</figcaption>
 </figure>
+<p>Once the top link disappears, consider the vertical edge on the left. Only the top vertex is closer to its upper end. The other three are closer to its lower end. This edge contributes |1 − 3| = 2. The edge on the right contributes another two. The middle edge is still tied.</p>
+<p>Adding these absolute differences over all edges gives the <a href="https://doi.org/10.1007/s10910-018-0928-z">Mostar index, introduced by Došlić and coauthors</a>. If the sum is zero, every edge is tied. These graphs are called <a href="https://arxiv.org/abs/1102.0127">distance-balanced</a>.</p>
+<h3>A shortcut for larger graphs</h3>
+<p>At each vertex, add up the distances to every vertex. This sum is called its <strong>transmission</strong>, written <i>T</i>. Along the four-vertex path the sums are 6, 4, 4 and 6. Subtract neighbouring sums and take absolute values. We get 2, 0 and 2 again.</p>
+<details><summary>Why does this shortcut always work here?</summary>
+<p>Fix an edge <i>uv</i> and a third vertex <i>w</i>. The distances from <i>w</i> to the two ends differ by at most one because the ends are adjacent. They have opposite parity because each step switches sides. So the difference is either +1 or −1. This also holds when <i>w</i> is an endpoint.</p>
+<p>Summing the signed differences over all <i>w</i> counts the votes for one end minus the votes for the other. Taking the absolute value gives the edge contribution |<i>T</i>(<i>u</i>) − <i>T</i>(<i>v</i>)|. See the <a href="https://github.com/ethduke/settled-conjectures/blob/00524fe576d3680edd9663e2abdc1e5015b30ca8/mostar-bipartite-2312.13083/MostarBipartite.lean#L423-L445">Lean proof of the two counting identities</a> or <a href="mostar-entropy.pdf#page=2">the short argument on page 2</a>.</p>
+</details>
+</section>
+<section id="eight">
+<span class="kicker">A complete small example</span>
+<h2>Find the one graph with index four</h2>
+<p>Now allow any split of eight vertices into two groups, from one against seven to four against four. Keep only graphs where every vertex can reach every other one. A pair of vertices can share at most one edge.</p>
+<p>In the unique example at index four, six vertices have transmission 12 and two have transmission 14. Exactly two edges join unequal values. Each contributes two. Look for those edges in the drawing and in the grid beside it.</p>
+<figure class="gallery" id="atlas" hidden>
+<div class="controls"><label for="indexChoice">Mostar index</label><select id="indexChoice"></select><button id="previous" type="button" aria-label="Previous graph">←</button><button type="button" id="next" aria-label="Next graph">→</button><button type="button" class="light" id="resetGraph">Index 4</button></div>
+<div aria-live="polite" id="position" class="note"></div>
+<div class="visuals">
+<svg id="network" viewBox="0 0 300 330" role="img" aria-label="Bipartite graph with transmissions"></svg>
+<div><div class="tag">Edges in a grid</div><div id="matrix"></div><div class="note">A dot marks a missing edge. A number gives the contribution of a present edge.</div></div>
+</div>
+<output id="graphResult" aria-live="polite"></output>
+<figcaption>Numbers inside the vertices are distance sums. Orange marks edges with a positive contribution. The diameter is the greatest distance between two vertices. The arrows step through the full catalogue in index order. Select index zero and use the arrows to compare three different diameters.</figcaption>
+</figure>
+<p>The total of 182 agrees with <a href="https://oeis.org/A005142">OEIS A005142</a>. For the general problem of counting unlabelled bipartite graphs, see <a href="https://arxiv.org/abs/1304.0139">Gainer-Dewar and Gessel</a>. Here we also sort the graphs by their Mostar indices.</p>
+<p>At index zero the three possibilities are an eight-cycle, the graph of a cube and the complete four-by-four graph. Their diameters are four, three and two. Even perfect balance leaves room for very different shapes.</p>
+<details id="census"><summary>How to reproduce the count of 182</summary>
+<p>Put one group along the rows of a grid and the other along the columns. A filled cell means an edge. Connected bipartite graphs have a unique division into two sides up to exchange, because distances from a fixed vertex determine which side every vertex belongs to.</p>
+<p>For each split, encode each column as a binary number. Try every ordering of the rows, sort the columns and keep the lexicographically smallest list. With four vertices on each side also do this after transposing. Keep a graph only if it is connected and its list is the chosen representative. The program checks the votes directly as well as by transmission.</p>
+<p>A separate check tested every labelled grid for each fixed split. The four splits give 1, 665, 14,221 and 36,317 connected grids respectively. Expanding the 182 representatives by every permitted relabelling covers those grids without overlap between representatives. This is a finite illustration of the counting convention. The large-order theorem has its own proof.</p>
+<p class="note">Run <code>python3 eight.py</code> then <code>python3 independent.py</code> in the same directory with Python 3.10 or later. The first script writes <code>eight.json</code>. Both use only the standard library.</p>
+<div class="links"><a href="#eightSource" id="saveEight" download="eight.py">Download eight.py</a><a href="#checkSource" id="saveCheck" download="independent.py">Download independent.py</a></div>
+<details><summary>Read the enumeration code</summary><pre id="eightSource">"""Enumerate all unmarked connected bipartite graphs of order eight."""
+from itertools import combinations_with_replacement, permutations
+from collections import Counter
+from math import factorial
+import json
+
+def catalogue(n):
+    for a in range(1,n//2+1):
+        b=n-a
+        def transpose(cols):
+            return tuple(sum(((x&gt;&gt;i)&amp;1)&lt;&lt;j for j,x in enumerate(cols)) for i in range(a))
+        maps=[[sum(((x&gt;&gt;i)&amp;1)&lt;&lt;j for j,i in enumerate(order)) for x in range(1&lt;&lt;a)] for order in permutations(range(a))]
+        def images(cols):
+            for m in maps: yield tuple(sorted(m[x] for x in cols))
+        for cols in combinations_with_replacement(range(1,1&lt;&lt;a),b):
+            if min(images(cols))!=cols:continue
+            if a==b and min(images(transpose(cols)))&lt;cols:continue
+            edges=[(i,j+a) for i in range(a) for j,x in enumerate(cols) if x&gt;&gt;i&amp;1]
+            d=[[0 if i==j else 99 for j in range(n)] for i in range(n)]
+            for i,j in edges:d[i][j]=d[j][i]=1
+            for k in range(n):
+                for i in range(n):
+                    for j in range(n):d[i][j]=min(d[i][j],d[i][k]+d[k][j])
+            if max(d[0])&gt;=99:continue
+            T=list(map(sum,d))
+            p=sum(abs(T[i]-T[j]) for i,j in edges)
+            assert p==sum(abs(sum((r[i]&lt;r[j])-(r[i]&gt;r[j]) for r in d)) for i,j in edges)
+            yield [p,a,max(map(max,d)),list(cols),T]
+
+if __name__=='__main__':
+    for n in range(2,9):
+        rows=sorted(catalogue(n))
+        print(n,len(rows),sorted(Counter(r[0] for r in rows).items()))
+    print(rows[:12])
+    open('eight.json','w').write(json.dumps(rows))
+</pre></details>
+<details><summary>Read the independent grid check</summary><pre id="checkSource">"""Check all 8-vertex counts independently by exhausting labelled edge subsets."""
+from collections import Counter
+from itertools import permutations
+from math import factorial,prod
+import json
+def labelCounts(a):
+    b=8-a
+    freq=Counter()
+    for mask in range(1&lt;&lt;(a*b)):
+        if mask.bit_count()&lt;7:continue
+        nbr=[0]*8
+        for i in range(a):
+            for j in range(a,8):
+                if mask&gt;&gt;(i*b+j-a)&amp;1:
+                    nbr[i]|=1&lt;&lt;j
+                    nbr[j]|=1&lt;&lt;i
+        if not all(nbr):continue
+        T=[]
+        for start in range(8):
+            seen=front=1&lt;&lt;start
+            d=score=0
+            while front:
+                union=0
+                for i in range(8):
+                    if front&gt;&gt;i&amp;1:union|=nbr[i]
+                front=union&amp;~seen
+                seen|=front
+                d+=1
+                score+=d*front.bit_count()
+            if seen!=255:break
+            T.append(score)
+        if len(T)==8:
+            freq[sum(abs(T[i]-T[j]) for i in range(a) for j in range(a,8) if nbr[i]&gt;&gt;j&amp;1)]+=1
+    return freq
+graphs=json.load(open('eight.json'))
+for a in range(1,5):
+    seen=set()
+    freq=Counter()
+    for p,m,diam,C,T in graphs:
+        if m!=a:continue
+        orbit=set()
+        for perm in permutations(range(a)):
+            rows=tuple(sum(((x&gt;&gt;i)&amp;1)&lt;&lt;j for j,x in enumerate(C)) for i in perm)
+            for cols in permutations(range(8-a)):
+                ordered=tuple(sum(((r&gt;&gt;i)&amp;1)&lt;&lt;j for j,i in enumerate(cols)) for r in rows)
+                orbit.add(ordered)
+                if a==4:orbit.add(tuple(sum(((r&gt;&gt;i)&amp;1)&lt;&lt;j for j,r in enumerate(ordered)) for i in range(a)))
+        assert not seen.intersection(orbit)
+        seen.update(orbit)
+        freq[p]+=len(orbit)
+    assert freq==labelCounts(a)
+    print(a,8-a,len(seen))
+</pre></details>
+</details>
+</section>
+<section id="question">
+<h2>From “can it happen?” to “how many?”</h2>
+<p>In <a href="https://arxiv.org/pdf/2312.13083v1#page=15">Problem 6 on page 15</a>, Alizadeh and coauthors asked which nonnegative integers occur as the Mostar index of a bipartite graph. They allowed the number of vertices to vary. The <a href="https://github.com/vmoney12/math-conjecture-hunts/blob/951b339f8ed1de7762f0ec15cd6d4ce139039f8d/chemical-indices/mostar-inverse/README.md">earlier computational solution</a> gives every value except 1, 3, 5 and 13. Our <a href="https://github.com/ethduke/settled-conjectures/blob/00524fe576d3680edd9663e2abdc1e5015b30ca8/mostar-bipartite-2312.13083/MostarBipartite.lean#L2558">formal proof of the classification</a> includes <a href="https://github.com/ethduke/settled-conjectures/blob/00524fe576d3680edd9663e2abdc1e5015b30ca8/mostar-bipartite-2312.13083/MostarBipartite.lean#L1772">the exclusion of 13</a>.</p>
+<p>Fixing the order changes the question. Six occurs on the four-vertex star. The eight-vertex catalogue has no example at six. Does six return at every sufficiently large even order? If it does, how many different examples can we make?</p>
+<p>Write <i>A</i>(<i>n</i>, <i>p</i>) for the number of graphs on exactly <i>n</i> vertices with index exactly <i>p</i>. Throughout, graphs are finite, simple, connected and bipartite. We count each isomorphism class once, with no names assigned to the two sides. We impose no diameter limit.</p>
+</section>
+<section id="theorem">
+<span class="kicker">Theorem 1 · <a href="mostar-entropy.pdf#page=1">Full statement</a></span>
+<h2>Why the exponent drops by half</h2>
+<p>To describe a choice among eight possibilities you need three yes-or-no answers, since 2³ = 8. Among 256 possibilities you need eight. Taking the base-two logarithm of a count measures that choice in bits. This is the sense of <strong>entropy</strong> used here.</p>
+<p>Let the index <i>p</i> be a nonnegative integer that can change with <i>n</i>. Assume <i>p</i>/<i>n</i> tends to zero. This is called <strong>sublinear</strong> growth. A fixed value qualifies, as does the largest even integer below √<i>n</i>.</p>
+<figure>
+<div class="tag">Leading coefficient of log₂ A(n, p) divided by n² · even n</div>
+<div class="row"><span>p = 0<small>Perfect balance</small></span><div class="bar">1/4</div></div>
+<div class="row"><span>Even p ≥ 4<small>Sublinear</small></span><div class="bar half">1/8</div></div>
+<figcaption>Read the bars as limits. At index four, the count is 2<sup>n²/8 + o(n²)</sup>. Halving the exponent is a much larger change than halving the count.</figcaption>
+</figure>
+<p>For every sequence of growing even orders with even <i>p</i> ≥ 4 in this range, the count is 2<sup>n²/8 + o(n²)</sup>. This includes six on both even residue classes modulo four. At index zero on even orders the count is 2<sup>n²/4 + o(n²)</sup>. Here <i>o</i>(<i>n</i>²) denotes an error whose ratio to <i>n</i>² goes to zero.</p>
+<p>For example, compare a count of 2<sup>100</sup> with one of 2<sup>50</sup>. The second count is the square root of the first. This is the scale of the change in the leading terms. The theorem does not predict the exact count at a given finite order.</p>
+<p>The remaining sublinear cases eventually have no examples. This happens when the order is odd, the index is odd or the index equals two.</p>
+<details><summary>Why do odd orders, odd indices and index two drop out?</summary>
+<p>Each edge splits all <i>n</i> vertices into two voting groups, so the difference has the same parity as <i>n</i>. At odd order each edge costs at least one. Connectivity requires at least <i>n</i> − 1 edges, ruling out a sublinear index eventually. At even order every contribution is even.</p>
+<p>At index two there would be exactly one edge with unequal transmissions. Removing it must disconnect the graph, since any other path between its ends would preserve transmission. On the smaller side, take an internal neighbour of the endpoint of this bridge. All vertices on the other side, plus the endpoint itself, favour that endpoint on the internal edge. This contradicts balance. If the smaller side is a single vertex, the bridge costs <i>n</i> − 2, which exceeds two for <i>n</i> ≥ 6. See <a href="mostar-entropy.pdf#page=2">the first reductions</a>.</p>
+</details>
 </section>
 <section id="proof">
-<h2>Why diameter eleven matters</h2>
-<p>At diameter four, index four is impossible. Yet at diameter eleven, index four already achieves the full unrestricted growth rate. The same construction works for 6, 8, 10, 12 and 14 on every sufficiently large even order.</p>
-<p>Two large blocks of edges supply almost all the choices. A fixed network connects them and confines the imbalance to a few edges. The proof adjusts the row and column sums in both blocks while retaining enough choices to attain the bound. In the other direction, grouping vertices by their distances limits how many edges can vary independently.</p>
-<p><a href="https://ethduke.github.io/mostar-unrestricted/">Paper IV</a> established the upper bound and the rate from sixteen onwards. The new construction fills the six small cases. The result determines the leading term of the logarithm. The smallest diameter that attains it for index four remains between five and eleven.</p>
+<span class="kicker">Proof guide · Lower bounds</span>
+<h2>How a grid produces the fraction 1/4</h2>
+<p>With <i>a</i> vertices on one side and <i>b</i> on the other, a binary grid has <i>ab</i> cells. Its area is largest when the sides are as equal as possible. For even <i>n</i> this gives (<i>n</i>/2)² = <i>n</i>²/4. Each cell has two possible values, giving at most 2<sup>n²/4</sup> grids per split. There are at most <i>n</i> choices of split size, so allowing all splits adds at most log₂ <i>n</i> bits. Can we keep the leading term when every edge must be balanced?</p>
+<p>To build balanced graphs, prescribe the same number of ones in every row and column, close to half their length. Also require every two rows to share a one in some column, and every two columns to share a one in some row. Then distinct vertices on the same side are two steps apart. Vertices on opposite sides are either neighbours or three steps apart.</p>
+<p>If each side has <i>q</i> vertices and every vertex has degree <i>d</i>, every distance sum is therefore</p>
+<div class="equation">2(<i>q</i> − 1) + <i>d</i> + 3(<i>q</i> − <i>d</i>).</div>
+<p>All edge contributions vanish. The key counting step is that imposing these conditions costs only <i>o</i>(<i>n</i>²) bits. That leaves the full leading coefficient 1/4.</p>
+<details><summary>Why are there still so many grids?</summary>
+<p>Choose each column independently with exactly its prescribed number of ones. By <a href="https://doi.org/10.1080/01621459.1963.10500830">Hoeffding’s inequality</a>, row totals usually miss their targets by a small fraction of the row length. Pairs of rows also have many places where one has a one and the other a zero. Standard sampling bounds give the needed intersections for pairs of columns too.</p>
+<p>Move ones inside a column from surplus rows to deficient rows. The proof spreads the changes out so each line retains enough intersections. Since only a vanishing fraction of cells changes, the number of original grids that can lead to one corrected grid costs only <i>o</i>(<i>n</i>²) bits. See <a href="mostar-entropy.pdf#page=2">Lemma 3</a> and <a href="https://ethduke.github.io/mostar-fixed-index/#sec6">Paper II, §6</a>.</p>
+</details>
+<h3>What about duplicate drawings?</h3>
+<p>A graph on <i>n</i> vertices has at most <i>n</i>! labellings. Even dividing by that full factor costs at most <i>n</i> log₂ <i>n</i> bits. After division by <i>n</i>² that loss tends to zero. The same reasoning explains <a href="https://ethduke.github.io/trotignon/#growth">why renaming students cannot erase the growth in the symmetry example</a>.</p>
+</section>
+<section id="eleven">
+<span class="kicker">The six small indices</span>
+<h2>How can a graph grow while its index stays four?</h2>
+<p>Return to the eight-vertex example. Only two edges cross between the different transmission values. The challenge is to keep just two such edges while adding thousands of vertices. A single new shortcut can change distances across the graph.</p>
+<p><a href="https://ethduke.github.io/mostar-small-index/classification.html#sec11">Paper VI, §11</a> gives a reason to look beyond short distances. Exactly four connected bipartite graphs of index four have diameter at most four. Their orders are 4, 8, 12 and 12, and all four have diameter three. To keep going we need a larger diameter.</p>
+<p>The <a href="mostar-entropy.pdf#page=3">construction in §3</a> puts two large blocks at opposite ends of eight stations. Three routes run between the ends. On the bottom route, the six interior groups have transmission exactly two less than every other vertex. Only edges at the two ends of that route can contribute.</p>
+<figure id="stations">
+<div class="controls"><label for="target">Choose an index</label><select id="target"><option>4</option><option>6</option><option>8</option><option selected>10</option><option>12</option><option>14</option></select></div>
+<svg id="route" viewBox="0 0 600 228" role="img" aria-label="Eight stations between two large blocks. Only the two outer joins of the bottom route contribute.">
+<g fill="#d4eae3"><rect x="0" y="46" width="73" height="107" rx="7"/><rect x="527" y="46" width="73" height="107" rx="7"/></g>
+<g stroke="#869d97" fill="none" stroke-width="2"><path d="M73 99L118 40M73 99H118M73 99L118 158M527 99L482 40M527 99H482M527 99L482 158M118 40V99M222 40V99M274 40V99M326 40V99M378 40V99M482 40V99"/></g>
+<path stroke="#24473f" stroke-width="3" d="M118 40H482M118 99H482"/><path stroke="#096858" stroke-width="3" d="M118 158H482"/><path stroke="#ae4a1d" stroke-width="7" d="M118 158H170M430 158H482"/>
+<g fill="#14493f" font-size="17" text-anchor="middle"><text x="36" y="95">Left</text><text x="36" y="116">block</text><text x="564" y="95">Right</text><text x="564" y="116">block</text><text x="95" y="37">P</text><text x="95" y="94">Q</text><text x="95" y="165">Y</text>
+<text x="118" y="19">0</text><circle cx="118" cy="40" r="6"/><circle cx="118" cy="99" r="6"/><circle cx="118" cy="158" r="6"/><text id="Y0" x="118" y="142">1</text>
+<text x="170" y="19">1</text><circle cx="170" cy="40" r="6"/><circle cx="170" cy="99" r="6"/><circle cx="170" cy="158" r="6"/><text id="Y1" x="170" y="142">2</text>
+<text x="222" y="19">2</text><circle cx="222" cy="40" r="6"/><circle cx="222" cy="99" r="6"/><circle cx="222" cy="158" r="6"/><text id="Y2" x="222" y="142">52</text>
+<text x="274" y="19">3</text><circle cx="274" cy="40" r="6"/><circle cx="274" cy="99" r="6"/><circle cx="274" cy="158" r="6"/><text id="Y3" x="274" y="142">100</text>
+<text x="326" y="19">4</text><circle cx="326" cy="40" r="6"/><circle cx="326" cy="99" r="6"/><circle cx="326" cy="158" r="6"/><text id="Y4" x="326" y="142">100</text>
+<text x="378" y="19">5</text><circle cx="378" cy="40" r="6"/><circle cx="378" cy="99" r="6"/><circle cx="378" cy="158" r="6"/><text id="Y5" x="378" y="142">53</text>
+<text x="430" y="19">6</text><circle cx="430" cy="40" r="6"/><circle cx="430" cy="99" r="6"/><circle cx="430" cy="158" r="6"/><text id="Y6" x="430" y="142">3</text>
+<text x="482" y="19">7</text><circle cx="482" cy="40" r="6"/><circle cx="482" cy="99" r="6"/><circle cx="482" cy="158" r="6"/><text id="Y7" x="482" y="142">1</text>
+<g fill="#963c16" font-weight="600"><text x="144" y="197" id="leftJoin">2 edges</text><text x="456" y="197" id="rightJoin">3 edges</text></g>
+<text x="300" y="222" font-size="16">Numbers above Y give group sizes</text></g>
+</svg>
+<output id="stationResult" aria-live="polite">2 × (2 + 3) = 10</output>
+<figcaption id="stationText">At index ten, the central network contains 3,417 vertices. Each dot represents a group. A line represents a set of links. The highlighted joins each meet a single vertex at the outer end.</figcaption>
+</figure>
+<p>Why eleven? A route between the two blocks must traverse seven station gaps plus a step at each end. Some pairs can do this in nine steps. Others have no matching route through their chosen groups, which adds two steps. The construction ensures at least one such pair and proves every pair is within eleven. See <a href="mostar-entropy.pdf#page=5">§3.2, distance calculation</a>.</p>
+<details><summary>How do the transmission values stay exactly two apart?</summary>
+<p>The small groups and their connections are specified in <a href="mostar-entropy.pdf#page=3">§3.1 and Figure 1</a>. For each of six choices, a breadth-first search from every vertex in the central network computes all its distance sums. These finite values are the starting point for attaching the large blocks.</p>
+<p>Within a block, changing an opposite-side distance from three to one saves two. A pair at opposite ends that needs eleven steps instead of nine adds two. The <a href="mostar-entropy.pdf#page=5">degree equations in §3.3</a> balance these savings and costs. In each grid, the sum of all row totals must equal the sum of all column totals. <a href="mostar-entropy.pdf#page=6">Section 3.4</a> adjusts the number of pairs that need the detour to meet these integer constraints exactly. The prescribed line totals still stay close enough to half full for Lemma 3.</p>
+</details>
+<h3>Where 1/8 comes from</h3>
+<p>At each fixed small index, the stations use a fixed number of vertices. As <i>n</i> grows, each large block gets roughly half the vertices, split about evenly between its rows and columns. Each grid therefore has about <i>n</i>/4 rows and <i>n</i>/4 columns. The two areas add.</p>
+<figure class="area">
+<div class="areaRow"><div class="box" aria-hidden="true"></div><div><strong>At zero</strong><br>One grid<br>(<i>n</i>/2)² = <i>n</i>²/4</div></div>
+<div class="areaRow"><div class="pair" aria-hidden="true"><div class="box"></div><div class="box"></div></div><div><strong>At index four</strong><br>Two smaller grids<br>2 × (<i>n</i>/4)² = <i>n</i>²/8</div></div>
+<figcaption>Each small square has half the side length of the big one, so it has a quarter of the area. The diagram compares leading terms. The exact grid sizes depend on the integer constraints.</figcaption>
+</figure>
+<p>For even indices from sixteen onwards, a <a href="mostar-entropy.pdf#page=7">different construction</a> attains the same rate at diameter four. It uses four groups of rows. Each group can meet two consecutive groups of ordinary columns around a cycle. That gives eight large rectangles out of sixteen. <a href="https://ethduke.github.io/mostar-fixed-index/#sec5">Paper II</a> introduced the fixed-index construction. <a href="https://ethduke.github.io/mostar-unrestricted/#sec1">Paper IV</a> already covered the sublinear rate from sixteen onwards. The six smaller cases complete the range.</p>
+</section>
+<section id="upper">
+<span class="kicker">Proof guide · Upper bound</span>
+<h2>Could a different construction beat 1/8?</h2>
+<p>Counting the cells in two grids proves that many graphs exist. There might still be a completely different family with more choices. To rule it out, the proof starts from an arbitrary connected bipartite graph of small positive index.</p>
+<p>Walk along a shortest path between any two vertices. Each change in transmission along that path contributes its absolute value to the index. The difference between the endpoint transmissions is therefore at most <i>p</i>. When <i>p</i> is sublinear, all vertices have nearly the same average distance to the rest of the graph. Yet somewhere there must be an edge between two different transmissions.</p>
+<p>Here is a local consequence of distance that makes counting possible. If two vertices on the same side have distance at least four, their columns in the grid cannot share a one. With eight possible neighbour positions and one column already occupying five of them, the other column has only three positions left.</p>
+<figure>
+<div class="tag">Two columns with no common neighbour</div>
+<div id="disjoint" class="squares"><span>First</span><b id="f0">●</b><b id="f1">●</b><b id="f2">●</b><b id="f3">●</b><b id="f4">●</b><b id="f5"></b><b id="f6"></b><b id="f7"></b><span>Second</span><b id="s0">×</b><b id="s1">×</b><b id="s2">×</b><b id="s3">×</b><b id="s4">×</b><b id="s5">?</b><b id="s6">?</b><b id="s7">?</b></div>
+<div class="controls"><label for="used">First column degree</label><input id="used" type="range" min="1" max="7" value="5"></div>
+<output id="choices" aria-live="polite">3 positions left · 8 possible subsets</output>
+<figcaption>Filled squares are occupied. Crosses mark forbidden positions in the second column. Each column is drawn horizontally. This local upper bound includes the empty subset and ignores the rest of the graph.</figcaption>
+</figure>
+<p>The catch is that many columns can have the same distant partner. Counting the lost choices once for each pair would charge that partner repeatedly. The proof needs a way to add the restrictions without counting a loss twice.</p>
+<details><summary>How the upper bound handles overlapping restrictions</summary>
+<h3>1. Describe where edges can go</h3>
+<p><a href="mostar-entropy.pdf#page=8">Section 5</a> groups rows and columns into classes. In most of the resulting rectangles, large subrectangles have approximately the same density as the whole rectangle. The proof records these classes and the exceptional edges at a cost of <i>o</i>(<i>n</i>²) bits. The union of retained positions for a column is its support.</p>
+<p>With <i>M</i> available positions and <i>k</i> ones to place, there are at most “<i>M</i> choose <i>k</i>” choices. Near half full, the column can use almost one bit per position. Very sparse or very full columns have fewer choices. The proof applies this estimate from both sides of the grid.</p>
+<h3>2. Relate the supports to distances</h3>
+<p>For most pairs of distant columns, even their supports have little overlap. Otherwise their regular rectangles would typically give them a common neighbour. Under the assumption of a larger counting rate, <a href="mostar-entropy.pdf#page=9">the diameter argument</a> bounds the number of distance layers. The inequality <i>n</i> · dist(<i>u</i>, <i>v</i>) ≤ <i>T</i>(<i>u</i>) + <i>T</i>(<i>v</i>) follows by summing the triangle inequality over all vertices.</p>
+<h3>3. Add the restrictions with weights</h3>
+<p><a href="mostar-entropy.pdf#page=10">Section 6</a> pairs distance layers and bounds the extra distance above the usual one, two or three steps. <a href="mostar-entropy.pdf#page=12">Section 7</a> assigns weights to distant pairs. Each column above a chosen entropy threshold must have enough distant partners to cover its excess. The reverse inequality limits the total assigned to each partner. Summing leaves at most <i>n</i>²/8 + <i>o</i>(<i>n</i>²) bits, including the cost of the initial record.</p>
+<p class="note">This is a guide to the argument. The estimates for unequal part sizes and the final rational inequality are in the paper. The earlier versions of these methods appear in <a href="https://ethduke.github.io/mostar-unrestricted/records.html#sec2">Paper IV, §2</a>, <a href="https://ethduke.github.io/mostar-unrestricted/layers.html#sec3">§3</a> and <a href="https://ethduke.github.io/mostar-unrestricted/entropy.html#sec6">§6</a>.</p>
+</details>
+</section>
+<section id="questions">
+<h2>What remains unknown?</h2>
+<p>At index four we know that diameter four is impossible and diameter eleven attains the full rate. <strong>What is the smallest diameter that attains it?</strong> The possibilities left by these results range from five through eleven.</p>
+<p>Even if two families have the same leading exponent, one could outnumber the other by an enormous factor. We still want to know which diameters are typical and what the next term in the logarithm is. These are among the <a href="mostar-entropy.pdf#page=13">questions in §8</a>.</p>
+<p>There is also a separate regime where the index grows proportionally to the order. <a href="https://ethduke.github.io/mostar-budgets/">Paper III</a> studies budgets at diameter four. <a href="https://ethduke.github.io/mostar-unrestricted/">Paper IV</a> removes the diameter restriction, and <a href="https://ethduke.github.io/mostar-arithmetic/">Paper V</a> studies the arithmetic conditions for exact counts.</p>
+</section>
+<section id="review">
+<h2>Proof files and review</h2>
+<p>The <a href="mostar-entropy.pdf">preprint</a> includes the proofs of the upper and lower bounds. The <a href="mostar-entropy-source.zip">source archive</a> contains the TeX, figure, verification programs, expected output and checksums. The two eight-vertex scripts <a href="#census">above</a> are additional teaching material.</p>
 <details><summary>Reproduce the finite checks</summary>
 <p>Extract the <a href="mostar-entropy-source.zip">source archive</a>, enter the <code>sublinear-mostar</code> folder and run <code>sh verify.sh</code> with Python 3.10 or later. The scripts use the standard library. Two checks support the proof directly. They compute distance sums in six graphs and verify an inequality on 1,780 rectangles using rational arithmetic. Another 2,988 tests check the margin formulas.</p>
 <p class="note">The archive includes the TeX source, diagram, scripts, expected output and checksums. AI systems contributed to the mathematics, wrote code and most of the text, and performed internal reviews. The enumeration theorem has no Lean verification or external peer review.</p></details>
+<p class="note">The <a href="https://github.com/ethduke/ethduke.github.io/commit/bbfa27b67c3ec1fd281f27125e2f5da25c43a71f">version 1 release commit</a> preserves the original preprint and its companion code. The proof of existence and the enumeration theorem have different verification histories. The Lean links in this article concern existence and the elementary identities.</p>
 </section>
 <section id="credits">
 <h2>Where the question came from</h2>
@@ -95,5 +339,77 @@ button.addEventListener('click',()=>{
  byId('graphDesc').textContent=byId('explain').textContent
  button.textContent=path?'Restore the fourth edge':'Remove the dashed edge'
 })
+const graphs=[[0,4,2,[15,15,15,15],[10,10,10,10,10,10,10,10]],[0,4,3,[7,11,13,14],[12,12,12,12,12,12,12,12]],[0,4,4,[3,5,10,12],[16,16,16,16,16,16,16,16]],[4,4,3,[3,13,13,14],[12,14,12,12,14,12,12,12]],[8,3,3,[3,3,5,5,6],[11,13,13,13,13,13,13,13]],[8,4,3,[3,7,13,14],[12,12,12,14,14,12,12,12]],[12,3,3,[3,5,6,7,7],[11,11,11,13,13,13,11,11]],[12,4,3,[3,5,9,14],[12,14,14,14,14,14,14,12]],[12,4,3,[3,5,11,14],[12,12,14,14,14,14,12,12]],[12,4,3,[3,13,14,15],[12,12,12,12,14,12,12,10]],[12,4,3,[7,11,13,15],[10,12,12,12,12,12,12,10]],[12,4,3,[7,15,15,15],[10,10,10,12,12,10,10,10]],[12,4,4,[1,3,13,14],[12,14,14,14,18,14,12,14]],[12,4,4,[1,7,11,14],[12,12,14,14,18,12,12,14]],[12,4,5,[1,3,5,14],[14,14,14,20,20,14,14,14]],[14,3,3,[1,7,7,7,7],[9,11,11,15,11,11,11,11]],[14,3,3,[3,3,5,6,7],[11,11,13,13,13,13,13,11]],[14,3,4,[1,3,5,6,6],[13,13,13,19,13,13,15,15]],[14,3,4,[1,6,7,7,7],[11,11,11,17,15,11,11,11]],[16,3,4,[1,2,3,5,6],[13,13,15,19,19,13,15,15]],[16,3,4,[1,3,3,5,6],[11,13,15,17,13,13,13,15]],[16,4,3,[3,3,13,14],[12,12,14,14,14,14,12,12]],[16,4,3,[3,13,13,15],[10,14,12,12,14,12,12,10]],[16,4,3,[7,11,15,15],[10,10,12,12,12,12,10,10]],[16,4,4,[3,5,10,13],[12,16,16,14,14,16,16,12]],[16,4,4,[3,5,14,14],[16,12,12,16,14,14,12,12]],[16,4,4,[3,7,12,13],[12,16,12,16,16,12,16,12]],[18,3,3,[3,5,7,7,7],[9,11,11,13,13,11,11,11]],[18,3,4,[1,2,7,7,7],[11,11,13,17,17,11,11,11]],[18,3,4,[1,3,5,6,7],[11,13,13,17,13,13,15,11]],[18,4,4,[1,6,11,13],[12,14,14,14,18,16,12,12]],[20,3,3,[3,3,3,5,6],[11,11,15,13,13,13,13,13]],[20,3,4,[1,3,6,7,7],[11,11,13,17,13,15,11,11]],[20,4,3,[1,7,7,15],[10,12,12,16,16,12,12,10]],[20,4,3,[3,5,14,15],[12,12,12,14,14,14,12,10]],[20,4,3,[3,7,13,15],[10,12,12,14,14,12,12,10]],[20,4,3,[3,13,15,15],[10,12,12,12,14,12,10,10]],[20,4,3,[3,15,15,15],[10,10,12,12,14,10,10,10]],[20,4,4,[1,3,6,13],[12,16,14,18,18,14,16,12]],[20,4,4,[1,6,7,11],[12,12,16,18,18,16,12,12]],[20,4,4,[1,7,14,15],[12,12,12,14,18,12,14,10]],[20,4,5,[1,3,7,14],[14,12,14,20,20,14,12,14]],[20,4,5,[1,7,7,14],[14,12,12,20,20,12,12,14]],[20,4,6,[1,2,13,14],[18,18,14,14,24,24,14,14]],[22,3,3,[3,3,5,5,7],[9,13,13,13,13,13,13,11]],[22,3,4,[1,3,3,6,7],[11,11,15,17,13,13,15,11]],[22,3,5,[1,1,3,3,6],[13,13,23,19,19,13,13,17]],[22,3,5,[1,3,3,3,6],[13,11,21,19,13,13,13,15]],[22,4,5,[1,6,10,13],[16,18,14,14,22,16,16,12]],[24,2,4,[1,1,2,2,3,3],[12,12,18,18,18,18,12,12]],[24,2,4,[1,1,2,3,3,3],[10,12,16,16,18,12,12,12]],[24,3,3,[1,3,7,7,7],[9,11,13,15,13,11,11,11]],[24,3,3,[3,3,5,7,7],[9,11,13,13,13,13,11,11]],[24,3,3,[3,7,7,7,7],[9,9,11,13,11,11,11,11]],[24,3,4,[1,1,3,5,6],[11,15,15,17,17,13,13,17]],[24,3,4,[1,2,3,5,7],[11,13,15,17,19,13,15,11]],[24,3,4,[1,2,3,7,7],[11,11,15,17,17,13,11,11]],[24,3,4,[1,3,6,6,7],[13,11,13,19,13,15,15,11]],[24,4,3,[1,7,11,13],[10,14,14,14,16,12,12,12]],[24,4,3,[1,7,11,15],[10,12,14,14,16,12,12,10]],[24,4,3,[1,7,15,15],[10,12,12,14,16,12,10,10]],[24,4,3,[1,15,15,15],[10,12,12,12,16,10,10,10]],[24,4,3,[3,5,9,15],[10,14,14,14,14,14,14,10]],[24,4,3,[3,5,11,15],[10,12,14,14,14,14,12,10]],[24,4,3,[3,7,15,15],[10,10,12,14,14,12,10,10]],[24,4,4,[1,2,7,11],[12,12,18,18,18,18,12,12]],[24,4,4,[1,3,14,15],[12,12,14,14,18,14,14,10]],[24,4,4,[3,7,12,15],[12,12,12,14,16,12,16,10]],[24,4,5,[1,6,11,14],[16,12,18,14,22,16,12,14]],[24,4,7,[1,3,6,12],[22,16,18,28,28,18,16,22]],[26,3,3,[1,3,5,7,7],[9,13,13,15,13,13,11,11]],[26,3,4,[1,1,3,6,7],[11,13,15,17,17,13,17,11]],[26,3,4,[1,2,3,3,7],[11,11,17,17,17,13,13,11]],[26,3,4,[1,2,5,6,7],[13,13,13,19,19,15,15,11]],[26,3,4,[1,2,5,7,7],[11,13,13,17,19,15,11,11]],[26,3,4,[1,6,6,7,7],[13,11,11,19,15,15,11,11]],[26,3,4,[3,3,3,3,5],[9,13,19,13,13,13,13,13]],[26,3,6,[1,1,2,5,6],[17,21,15,23,23,27,15,17]],[26,3,6,[1,2,5,5,6],[17,19,13,23,25,15,15,15]],[26,4,4,[1,6,7,15],[12,12,12,16,18,16,12,10]],[26,4,4,[1,6,11,15],[12,12,14,14,18,16,12,10]],[26,4,5,[1,2,7,13],[12,16,14,20,18,22,12,14]],[26,4,5,[1,7,14,14],[16,12,12,18,22,12,14,14]],[28,2,3,[1,1,3,3,3,3],[8,12,14,14,12,12,12,12]],[28,2,4,[1,2,3,3,3,3],[10,10,16,16,12,12,12,12]],[28,3,3,[1,3,3,5,7],[9,13,15,15,13,13,13,11]],[28,3,4,[1,1,2,3,7],[11,13,17,17,17,19,13,11]],[28,3,4,[1,1,6,7,7],[11,13,13,17,17,17,11,11]],[28,4,3,[1,3,5,15],[10,14,14,16,16,14,14,10]],[28,4,3,[1,3,7,15],[10,12,14,16,16,14,12,10]],[28,4,3,[1,3,13,15],[10,14,14,14,16,14,12,10]],[28,4,3,[3,3,13,15],[10,12,14,14,14,14,12,10]],[28,4,3,[3,5,15,15],[10,12,12,14,14,14,10,10]],[28,4,4,[1,2,7,15],[12,12,14,16,18,18,12,10]],[28,4,4,[1,2,13,15],[12,14,14,14,18,20,14,10]],[28,4,4,[1,14,14,15],[14,12,12,12,20,14,14,10]],[28,4,4,[1,14,15,15],[12,12,12,12,18,14,10,10]],[28,4,4,[3,5,10,15],[12,12,14,14,14,16,16,10]],[28,4,5,[1,1,3,14],[16,14,22,22,22,22,14,16]],[28,4,5,[1,1,7,14],[14,14,14,22,20,20,12,16]],[28,4,5,[1,6,7,10],[16,12,16,22,22,16,12,16]],[28,4,5,[1,6,7,14],[16,12,12,20,22,16,12,14]],[28,4,6,[1,2,5,14],[20,18,14,20,26,24,16,14]],[28,4,6,[1,3,12,14],[20,14,18,18,26,16,22,14]],[30,3,2,[7,7,7,7,7],[9,9,9,11,11,11,11,11]],[30,3,3,[1,1,3,3,7],[9,13,17,15,15,13,13,11]],[30,3,3,[1,1,7,7,7],[9,13,13,15,15,11,11,11]],[30,3,3,[1,3,3,7,7],[9,11,15,15,13,13,11,11]],[30,3,3,[3,3,3,5,7],[9,11,15,13,13,13,13,11]],[30,3,4,[1,1,2,5,7],[11,15,15,17,17,21,15,11]],[30,3,4,[1,1,2,7,7],[11,13,15,17,17,19,11,11]],[30,3,4,[1,2,3,4,7],[13,13,15,19,19,15,21,11]],[30,3,4,[1,2,4,7,7],[13,13,13,19,19,19,11,11]],[30,3,4,[1,2,5,5,7],[11,15,13,17,21,15,15,11]],[30,3,5,[1,1,1,3,6],[13,15,25,19,19,19,13,19]],[30,3,5,[1,1,2,3,6],[15,13,23,21,21,19,13,17]],[30,3,5,[1,1,3,6,6],[15,13,21,21,21,13,17,17]],[30,3,5,[1,2,3,3,5],[11,15,21,17,21,13,13,15]],[30,3,5,[1,3,3,6,6],[15,11,19,21,13,13,15,15]],[30,3,5,[1,3,6,6,6],[17,11,17,23,13,15,15,15]],[30,3,6,[1,2,3,4,5],[13,19,19,19,25,15,25,15]],[30,4,4,[1,3,6,15],[12,12,14,16,18,14,16,10]],[30,4,4,[1,6,14,15],[14,12,12,14,20,16,14,10]],[30,4,5,[1,3,6,14],[18,12,18,20,24,14,16,14]],[32,2,4,[1,1,1,2,2,3],[12,14,18,18,18,20,20,12]],[32,2,4,[1,1,1,2,3,3],[10,14,16,16,16,20,12,12]],[32,3,3,[1,1,3,7,7],[9,13,15,15,15,13,11,11]],[32,3,3,[1,3,3,3,7],[9,11,17,15,13,13,13,11]],[32,3,4,[1,1,2,6,7],[13,13,15,19,19,19,17,11]],[32,4,3,[1,1,3,15],[10,14,16,16,16,16,14,10]],[32,4,3,[1,1,7,15],[10,14,14,16,16,16,12,10]],[32,4,3,[1,3,15,15],[10,12,14,14,16,14,10,10]],[32,4,3,[3,3,15,15],[10,10,14,14,14,14,10,10]],[32,4,4,[1,1,7,11],[10,14,18,18,16,16,12,12]],[32,4,4,[1,1,14,15],[12,14,14,14,18,18,16,10]],[32,4,4,[1,6,10,15],[14,12,14,14,20,16,16,10]],[32,4,4,[3,12,15,15],[12,12,12,12,16,16,10,10]],[32,4,5,[1,1,6,11],[14,14,24,18,20,20,18,12]],[32,4,5,[1,2,5,11],[12,16,22,18,18,22,16,12]],[32,4,5,[1,2,7,12],[16,16,14,24,22,22,12,18]],[32,4,5,[1,3,12,13],[12,22,16,16,18,16,20,12]],[32,4,5,[1,3,14,14],[18,12,18,18,24,14,14,14]],[32,4,5,[3,3,12,13],[12,20,16,16,16,16,20,12]],[34,3,3,[1,1,3,5,7],[9,15,15,15,15,13,13,11]],[34,3,3,[3,3,7,7,7],[9,9,13,13,13,11,11,11]],[34,3,4,[1,1,1,2,7],[11,15,17,17,17,17,21,11]],[34,3,4,[1,1,1,6,7],[11,15,15,17,17,17,19,11]],[34,3,4,[1,1,2,2,7],[13,13,17,19,19,19,19,11]],[34,3,4,[1,1,2,4,7],[13,15,15,19,19,21,21,11]],[34,3,4,[1,1,6,6,7],[13,13,13,19,19,17,17,11]],[34,3,4,[1,3,3,3,5],[9,15,19,15,13,13,13,13]],[34,3,4,[1,6,6,6,7],[15,11,11,21,15,15,15,11]],[34,3,4,[3,3,3,5,5],[9,15,17,13,13,13,13,13]],[34,3,5,[1,1,2,3,5],[11,17,21,17,17,23,13,15]],[34,3,5,[1,2,3,5,5],[11,17,19,17,23,13,15,15]],[34,4,4,[1,2,5,15],[12,14,14,16,18,20,16,10]],[34,4,4,[1,3,12,15],[12,14,14,14,18,16,18,10]],[34,4,4,[1,6,15,15],[12,12,12,14,18,16,10,10]],[36,2,3,[1,1,1,3,3,3],[8,14,14,14,14,12,12,12]],[36,2,3,[1,3,3,3,3,3],[8,10,14,12,12,12,12,12]],[36,2,4,[1,1,1,1,2,3],[10,16,16,16,16,16,22,12]],[36,3,3,[1,1,1,3,7],[9,15,17,15,15,15,13,11]],[36,4,3,[1,1,1,15],[10,16,16,16,16,16,16,10]],[36,4,3,[1,1,15,15],[10,14,14,14,16,16,10,10]],[36,4,4,[1,1,2,15],[12,14,16,16,18,18,20,10]],[36,4,4,[1,1,6,15],[12,14,14,16,18,18,18,10]],[36,4,4,[1,2,4,15],[14,14,14,16,20,20,20,10]],[36,4,4,[1,2,12,15],[14,14,14,14,20,20,18,10]],[36,4,4,[1,2,15,15],[12,12,14,14,18,18,10,10]],[36,4,4,[1,3,13,13],[10,20,16,16,16,14,12,12]],[36,4,4,[3,3,12,15],[12,12,14,14,16,16,18,10]],[38,3,3,[1,1,1,1,7],[9,17,17,15,15,15,15,11]],[38,3,3,[1,1,1,7,7],[9,15,15,15,15,15,11,11]],[38,3,4,[1,1,1,3,5],[9,19,19,15,15,15,13,13]],[38,3,4,[1,1,3,3,5],[9,17,19,15,15,13,13,13]],[38,3,4,[1,3,3,5,5],[9,17,17,15,13,13,13,13]],[40,2,3,[1,1,1,1,1,3],[8,18,14,14,14,14,14,12]],[40,2,3,[1,1,1,1,3,3],[8,16,14,14,14,14,12,12]],[40,3,3,[3,3,3,7,7],[9,9,15,13,13,13,11,11]],[42,1,2,[1,1,1,1,1,1,1],[7,13,13,13,13,13,13,13]],[42,3,3,[3,3,3,3,7],[9,9,17,13,13,13,13,11]],[48,2,2,[3,3,3,3,3,3],[8,8,12,12,12,12,12,12]]]
+const indexChoice=byId('indexChoice')
+for(const p of new Set(graphs.map(g=>g[0])))indexChoice.add(new Option(String(p),String(p)))
+let current=3
+function renderGraph(){
+ const [p,a,diam,C,T]=graphs[current], b=8-a
+ indexChoice.value=String(p)
+ const group=graphs.filter(x=>x[0]===p)
+ const y=(i,n)=>n===1?165:38+i*254/(n-1)
+ const tag=i=>String.fromCharCode(65+i)
+ let wires='',nodes='',matrix='<table aria-label="Contribution of each edge"><thead><tr><td></td>'
+ for(let j=0;j<b;j++)matrix+='<th scope="col">'+(j+1)+'</th>'
+ matrix+='</tr></thead><tbody>'
+ let sum=0,paid=0
+ for(let i=0;i<a;i++){
+  matrix+='<tr><th scope="row">'+tag(i)+'</th>'
+  for(let j=0;j<b;j++){
+   if(!(C[j]&(1<<i))){matrix+='<td>·</td>';continue}
+   const cost=Math.abs(T[i]-T[j+a])
+   sum+=cost
+   if(cost)paid++
+   const link='<line x1="54" y1="'+y(i,a)+'" x2="246" y2="'+y(j,b)+'" stroke="'+(cost?'#af4918':'#78968c')+'" stroke-width="'+(cost?4:1.6)+'"/>'
+   wires=cost?wires+link:link+wires
+   matrix+='<td class="'+(cost?'cost':'tied')+'">'+cost+'</td>'
+  }
+  matrix+='</tr>'
+ }
+ for(let i=0;i<8;i++){
+  const left=i<a,cx=left?54:246,cy=left?y(i,a):y(i-a,b)
+  nodes+='<circle cx="'+cx+'" cy="'+cy+'" r="17" fill="'+(left?'#125a4d':'white')+'" stroke="#125a4d" stroke-width="2"/><text x="'+cx+'" y="'+(cy+5.6)+'" fill="'+(left?'white':'#125a4d')+'">'+T[i]+'</text><text x="'+(left?19:281)+'" y="'+(cy+5.6)+'">'+(left?tag(i):i-a+1)+'</text>'
+ }
+ const label='Index '+sum+' · '+paid+' contributing edge'+(paid===1?'':'s')+' · Diameter '+diam
+ byId('graphResult').textContent=label
+ byId('position').textContent='Graph '+(current+1)+' of 182 · '+group.length+' at this index'
+ byId('matrix').innerHTML=matrix+'</tbody></table>'
+ byId('network').innerHTML=wires+'<g text-anchor="middle" font-size="16" fill="#253d36">'+nodes+'</g>'
+ byId('network').setAttribute('aria-label',label+'. Transmissions on the left are '+T.slice(0,a).join(', ')+'. On the right they are '+T.slice(a).join(', ')+'.')
+}
+function choose(i){current=(i+graphs.length)%graphs.length;renderGraph()}
+indexChoice.onchange=()=>choose(graphs.findIndex(g=>g[0]===Number(indexChoice.value)))
+byId('previous').onclick=()=>choose(current-1)
+byId('next').onclick=()=>choose(current+1)
+byId('resetGraph').onclick=()=>choose(3)
+renderGraph()
+byId('atlas').hidden=false
+for(const [link,code] of [['saveEight','eightSource'],['saveCheck','checkSource']]){
+ byId(link).href=URL.createObjectURL(new Blob([byId(code).textContent],{type:'text/plain;charset=utf-8'}))
+}
+function station(){
+ const p=Number(byId('target').value),w=p/2,u=Math.floor(w/2),v=w-u
+ const Y=[1,u,50+u,100,100,50+v,v,1]
+ Y.forEach((n,i)=>byId('Y'+i).textContent=n)
+ const plural=n=>n+' edge'+(n===1?'':'s')
+ byId('leftJoin').textContent=plural(u)
+ byId('rightJoin').textContent=plural(v)
+ byId('stationResult').textContent='2 × ('+u+' + '+v+') = '+p
+ byId('stationText').textContent='At index '+p+', the central network contains '+(3402+3*w).toLocaleString('en-US')+' vertices. Each dot represents a group. A line represents a set of links. The highlighted joins each meet a single vertex at the outer end.'
+ byId('route').setAttribute('aria-label','Eight stations. The left join has '+plural(u)+' and the right join has '+plural(v)+'. Interior Y groups have sizes '+Y.slice(1,7).join(', ')+'.')
+}
+byId('target').onchange=station
+station()
+function restrict(){
+ const k=Number(byId('used').value)
+ for(let i=0;i<8;i++){
+  byId('f'+i).textContent=i<k?'●':''
+  byId('s'+i).textContent=i<k?'×':'?'
+ }
+ byId('choices').textContent=(8-k)+' position'+(k===7?'':'s')+' left · '+(2**(8-k))+' possible subsets'
+}
+byId('used').oninput=restrict
+restrict()
+
 </script>
 </body></html>

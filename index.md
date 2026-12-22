@@ -6,7 +6,7 @@ Website: https://ethduke.github.io/
 
 ## Writing
 
-- 21 Dec 2026 · Featured discovery · [A Sharp Entropy Transition for Bipartite Graphs of Prescribed Mostar Index](https://ethduke.github.io/mostar-entropy.html) · [PDF](https://ethduke.github.io/mostar-entropy.pdf) · [Source and checks](https://ethduke.github.io/mostar-entropy-source.zip)
+- 21 Dec 2026 · Featured discovery · [A Sharp Entropy Transition for Bipartite Graphs of Prescribed Mostar Index](https://ethduke.github.io/mostar-entropy.html) · [PDF](https://ethduke.github.io/mostar-entropy.pdf) · [Source and checks](https://ethduke.github.io/mostar-entropy-source.zip) · [Explore 182 graphs](https://ethduke.github.io/mostar-entropy.html#eight) · [Proof guide](https://ethduke.github.io/mostar-entropy.html#proof) · [Credits](https://ethduke.github.io/mostar-entropy.html#credits)
 
 - 20 Dec 2026 · [Arithmetic Tensor Geometry, explained with pigeons](https://ethduke.github.io/arithmetic-tensor-geometry/) · An interactive introduction to arithmetic tensor geometry through carrier pigeons, a stack of matrices and a draggable triangle, with examples from the proposed Tate and BSD proofs.
 - 19 Dec 2026 · [The inverse Mostar index problem — from existence to enumeration](https://ethduke.github.io/mostar/)

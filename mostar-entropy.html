@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>A Sharp Entropy Transition for Bipartite Graphs of Prescribed Mostar Index · ethduke</title>
+<meta name="description" content="For connected bipartite graphs of even order n, the leading coefficient of the logarithm of the count drops from 1/4 at index zero to 1/8 at every even index of at least four that grows sublinearly in n.">
+<link rel="canonical" href="https://ethduke.github.io/mostar-entropy.html">
+<meta property="og:title" content="A Sharp Entropy Transition for Bipartite Graphs of Prescribed Mostar Index">
+<meta property="og:description" content="For connected bipartite graphs of even order n, the leading coefficient of the logarithm of the count drops from 1/4 at index zero to 1/8 at every even index of at least four that grows sublinearly in n.">
+<meta property="og:url" content="https://ethduke.github.io/mostar-entropy.html">
+<meta property="og:type" content="article">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "@id": "https://ethduke.github.io/mostar-entropy.html#paper", "headline": "A Sharp Entropy Transition for Bipartite Graphs of Prescribed Mostar Index", "author": {"@id": "https://ethduke.github.io/#ethduke", "@type": "Person", "name": "ethduke"}, "url": "https://ethduke.github.io/mostar-entropy.html", "datePublished": "2026-12-21", "description": "For connected bipartite graphs of even order n, the leading coefficient of the logarithm of the count drops from 1/4 at index zero to 1/8 at every even index of at least four that grows sublinearly in n.", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://ethduke.github.io/mostar-entropy.pdf"}, "isPartOf": {"@id": "https://ethduke.github.io/mostar/#collection"}, "version": "1"}</script>
+<style>
+.page{max-width:950px}main{padding:0;display:block}nav,footer,.links{display:flex;align-items:baseline;flex-wrap:wrap;gap:9px 22px;font-size:14px}nav,footer{justify-content:space-between;color:var(--muted);padding:23px 0}nav{border-bottom:1px solid var(--rule)}header{padding:36px 0 28px}h1,h2{letter-spacing:-.034em;line-height:1.12;text-wrap:balance}h1{font:600 clamp(34px,5vw,52px)/1.08 Georgia,serif;letter-spacing:-.037em;margin:12px 0 22px}h2{font-size:30px}section,footer{border-top:1px solid var(--rule)}section{padding:30px 0}p,li{font:18px/1.57 Georgia,serif;max-width:75ch;margin:0 0 14px}p:last-child,li:last-child{margin:0}ul{padding-left:21px;margin:0}.kicker,.tag{font:650 12px/1.45 system-ui,sans-serif;letter-spacing:.09em;color:#096858;text-transform:uppercase}.lead{font-size:21px;max-width:66ch}.note,figcaption{font:14px/1.55 system-ui,sans-serif;color:#465d56}.links{font-weight:600;margin:22px 0 0}.links a:first-child,button{background:#075d50;color:white;border-radius:5px;padding:11px 15px;text-decoration:none;border:none;cursor:pointer;font:600 14px/1.5 system-ui,sans-serif}button:hover,.links a:first-child:hover{background:#163a34}button:focus-visible{outline:3px solid #be602e;outline-offset:3px}figure{margin:23px 0 0;padding:24px;background:#f1f6f4;border-radius:8px;break-inside:avoid}.row{display:grid;grid-template-columns:145px 1fr;align-items:center;gap:12px;margin:14px 0;font-size:15px}.bar{height:42px;background:#136859;display:flex;align-items:center;padding-left:13px;color:white;border-radius:3px;font:600 21px/1 Georgia,serif}.half{width:50%;background:#96451e}.row small{display:block;color:#445852}figcaption{margin-top:17px}.experiment{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}svg{display:block;width:100%;max-width:360px;margin:auto}output{display:block;font:600 23px/1.35 Georgia,serif;margin-bottom:8px}details{margin-top:18px}summary{color:var(--accent);font-weight:600;margin-bottom:12px}code{font-size:15px}sup{font-size:.7em}#credits li{font-size:16.5px}
+@media(max-width:635px){.page{padding:0 18px}header{padding:26px 0}h2{font-size:26px}.lead{font-size:19px}p,li{font-size:17px}.experiment{grid-template-columns:1fr;gap:8px}figure{padding:16px}.row{grid-template-columns:100px 1fr;gap:6px;font-size:14px}.bar{padding-left:8px;font-size:18px}.links{gap:12px}svg{max-width:265px}}
+</style>
+</head>
+<body><div class="page">
+<nav><a href="index.html#writing-title">← Research portfolio</a><a href="https://ethduke.github.io/mostar/">Mostar collection</a></nav>
+<main>
+<header>
+<div class="kicker">Featured discovery · Graph enumeration</div>
+<h1>A Sharp Entropy Transition for Bipartite Graphs of Prescribed Mostar Index</h1>
+<p class="lead">How many different networks can have exactly the same distance imbalance? For large bipartite graphs, moving from perfect balance to index four cuts the leading exponent in half.</p>
+<p class="note">ethduke · 21 December 2026 · Preprint v1 · AI-assisted research · Awaiting external peer review</p>
+<div class="links"><a href="mostar-entropy.pdf">Read the paper · 13 pages</a><a href="mostar-entropy-source.zip">Source and checks ↓</a><a href="#credits">Origins and credits</a></div>
+</header>
+<section id="theorem">
+<span class="kicker">Theorem 1</span>
+<h2>One rate for every admissible positive sublinear index</h2>
+<p>Count finite simple connected bipartite graphs on <i>n</i> vertices with Mostar index exactly <i>p</i>. Relabelling vertices or exchanging the two parts does not give a new graph. Call the count <i>A</i>(<i>n</i>, <i>p</i>). The diameter can be arbitrary.</p>
+<figure>
+<div class="tag">Leading coefficient of log₂ A(n, p) divided by n² · even n</div>
+<div class="row"><span>p = 0<small>Perfect balance</small></span><div class="bar">1/4</div></div>
+<div class="row"><span>Even p ≥ 4<small>Sublinear</small></span><div class="bar half">1/8</div></div>
+<figcaption>Read the bars as limits. At index four, the count is 2<sup>n²/8 + o(n²)</sup>. Halving the exponent is a much larger change than halving the count.</figcaption>
+</figure>
+<p style="margin-top:20px">Sublinear means that <i>p</i>/<i>n</i> tends to zero. The index can stay fixed or grow, for example as the largest even integer below √<i>n</i>. The same limit holds along either even residue class modulo four.</p>
+<p><strong>When is the count zero?</strong> In this sublinear range, odd orders, odd indices and index two eventually give no graphs. A fixed odd index can still occur at small orders.</p>
+</section>
+<section id="example">
+<h2>What does the index measure?</h2>
+<p>For each edge, count how many vertices lie closer to each end. Take the absolute difference between the counts, then add those differences over the edges. The numbers beside the edges below are their contributions.</p>
+<figure>
+<div class="experiment">
+<svg viewBox="0 0 300 205" role="img" aria-labelledby="graphTitle graphDesc">
+<title id="graphTitle">A four-cycle with one removable edge</title><desc id="graphDesc">All four edges split the vertices two against two.</desc>
+<g stroke="#24473f" stroke-width="4" fill="none"><path d="M65 45V160H235V45"/><path id="bridge" stroke-dasharray="7 5" d="M65 45H235"/></g>
+<g stroke="#114a42" stroke-width="3"><g fill="#127863"><circle cx="65" cy="45" r="12"/><circle cx="235" cy="160" r="12"/></g><g fill="white"><circle cx="65" cy="160" r="12"/><circle cx="235" cy="45" r="12"/></g></g>
+<g font-family="system-ui,sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#174d44"><text x="150" y="29" id="topCost">0</text><text x="150" y="194">0</text><text x="36" y="110" class="side">0</text><text x="264" y="110" class="side">0</text></g>
+</svg>
+<div aria-live="polite"><output id="total">Mostar index = 0</output><p id="explain">Every edge splits the four vertices two against two. All contributions vanish.</p><button type="button" id="change" hidden>Remove the dashed edge</button></div>
+</div>
+<figcaption>Deleting the dashed edge leaves a path with contributions 2, 0 and 2. These four-vertex graphs illustrate the definition. The theorem concerns the limit as the order grows.</figcaption>
+</figure>
+</section>
+<section id="proof">
+<h2>Why diameter eleven matters</h2>
+<p>At diameter four, index four is impossible. Yet at diameter eleven, index four already achieves the full unrestricted growth rate. The same construction works for 6, 8, 10, 12 and 14 on every sufficiently large even order.</p>
+<p>Two large blocks of edges supply almost all the choices. A fixed network connects them and confines the imbalance to a few edges. The proof adjusts the row and column sums in both blocks while retaining enough choices to attain the bound. In the other direction, grouping vertices by their distances limits how many edges can vary independently.</p>
+<p><a href="https://ethduke.github.io/mostar-unrestricted/">Paper IV</a> established the upper bound and the rate from sixteen onwards. The new construction fills the six small cases. The result determines the leading term of the logarithm. The smallest diameter that attains it for index four remains between five and eleven.</p>
+<details><summary>Reproduce the finite checks</summary>
+<p>Extract the <a href="mostar-entropy-source.zip">source archive</a>, enter the <code>sublinear-mostar</code> folder and run <code>sh verify.sh</code> with Python 3.10 or later. The scripts use the standard library. Two checks support the proof directly. They compute distance sums in six graphs and verify an inequality on 1,780 rectangles using rational arithmetic. Another 2,988 tests check the margin formulas.</p>
+<p class="note">The archive includes the TeX source, diagram, scripts, expected output and checksums. AI systems contributed to the mathematics, wrote code and most of the text, and performed internal reviews. The enumeration theorem has no Lean verification or external peer review.</p></details>
+</section>
+<section id="credits">
+<h2>Where the question came from</h2>
+<ul>
+<li>Tomislav Došlić, Ivica Martinjak, Riste Škrekovski, Sanja Tipurić Spužević and Ivana Zubac introduced the <a href="https://doi.org/10.1007/s10910-018-0928-z">Mostar index</a> in 2018.</li>
+<li>Yaser Alizadeh, Nino Bašić, Ivan Damnjanović, Tomislav Došlić, Tomaž Pisanski, Dragan Stevanović and Kexiang Xu asked which values connected bipartite graphs realize in <a href="https://arxiv.org/abs/2312.13083v1">Problem 6 of their original preprint</a> (<a href="https://doi.org/10.1007/s10910-024-01581-0">journal article</a>).</li>
+<li>Liju Alex and G. Indulal gave <a href="https://pjm.ppu.edu/paper/1828-inverse-problem-mostar-index-chemical-trees-and-unicyclic-graphs">parity and construction results</a>. The author of <a href="https://github.com/vmoney12/math-conjecture-hunts/blob/951b339f8ed1de7762f0ec15cd6d4ce139039f8d/chemical-indices/mostar-inverse/README.md">Math Conjecture Hunts, section 2</a>, gave the earlier computational classification excluding 1, 3, 5 and 13. Our <a href="https://github.com/ethduke/settled-conjectures/blob/main/mostar-bipartite-2312.13083/MostarBipartite.lean#L2558">Lean proof</a> verifies that existence result.</li>
+<li>Štefko Miklavič and Primož Šparl studied <a href="https://arxiv.org/abs/1102.0127">bipartite distance-balanced graphs</a>. The counting argument also draws on <a href="https://doi.org/10.1080/01621459.1963.10500830">Wassily Hoeffding’s concentration inequalities</a>.</li>
+</ul>
+<p class="note" style="margin-top:18px">The new question asks how many graphs realize a prescribed value at a given order. See <a href="https://ethduke.github.io/mostar-fixed-index/">Paper II</a> for the fixed-index construction and <a href="https://ethduke.github.io/mostar-small-index/">Paper VI</a> for the diameter-four obstruction.</p>
+</section>
+</main>
+<footer><a href="mostar-entropy.pdf">Full preprint</a><a href="mostar-entropy-source.zip">Source and checks</a><a href="https://ethduke.github.io/mostar/">All Mostar papers</a></footer>
+</div>
+<script>
+const byId=id=>document.getElementById(id)
+let path=false
+const button=byId('change')
+button.hidden=false
+button.addEventListener('click',()=>{
+ path=!path
+ for(const id of ['bridge','topCost'])byId(id).style.display=path?'none':''
+ for(const side of document.querySelectorAll('.side')){side.textContent=path?'2':'0';side.setAttribute('fill',path?'#96451e':'#174d44')}
+ byId('total').textContent='Mostar index = '+(path?4:0)
+ byId('explain').textContent=path?'Each outer edge splits the vertices three against one. The middle edge stays balanced.':'Every edge splits the four vertices two against two. All contributions vanish.'
+ byId('graphDesc').textContent=byId('explain').textContent
+ button.textContent=path?'Restore the fourth edge':'Remove the dashed edge'
+})
+</script>
+</body></html>

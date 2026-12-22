@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>The inverse Mostar index problem — from existence to enumeration · ethduke</title>
-<meta name="description" content="Lean proofs for two inverse Mostar index problems and six research papers on counting bipartite graphs by index, order and diameter.">
+<meta name="description" content="Lean proofs for two inverse Mostar index problems and seven research papers on counting bipartite graphs by index, order and diameter.">
 <link rel="canonical" href="https://ethduke.github.io/mostar/">
 <meta property="og:title" content="The inverse Mostar index problem — from existence to enumeration">
 <meta property="og:url" content="https://ethduke.github.io/mostar/">
 <meta property="og:type" content="website">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../styles.css?v=44d546b7db7e">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://ethduke.github.io/mostar/#collection","name":"The inverse Mostar index problem — from existence to enumeration","url":"https://ethduke.github.io/mostar/","hasPart":[{"@id":"https://ethduke.github.io/mostar-enumeration/#paper"},{"@id":"https://ethduke.github.io/mostar-fixed-index/#paper"},{"@id":"https://ethduke.github.io/mostar-budgets/#paper"},{"@id":"https://ethduke.github.io/mostar-unrestricted/#paper"},{"@id":"https://ethduke.github.io/mostar-arithmetic/#paper"},{"@id":"https://ethduke.github.io/mostar-small-index/#paper"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://ethduke.github.io/mostar/#collection","name":"The inverse Mostar index problem — from existence to enumeration","url":"https://ethduke.github.io/mostar/","hasPart":[{"@id":"https://ethduke.github.io/mostar-enumeration/#paper"},{"@id":"https://ethduke.github.io/mostar-fixed-index/#paper"},{"@id":"https://ethduke.github.io/mostar-budgets/#paper"},{"@id":"https://ethduke.github.io/mostar-unrestricted/#paper"},{"@id":"https://ethduke.github.io/mostar-arithmetic/#paper"},{"@id":"https://ethduke.github.io/mostar-entropy.html#paper"},{"@id":"https://ethduke.github.io/mostar-small-index/#paper"}]}</script>
 <style>
 .page{max-width:902px}
 nav,footer,.links{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;font-size:13px}
@@ -34,12 +34,18 @@ article{display:grid;grid-template-columns:105px 1fr;gap:12px;padding-top:23px;m
 </style>
 </head>
 <body><div class="page">
-<nav><a href="../#writing-title">← Research portfolio</a><span>Graph theory · 19 Dec 2026</span></nav>
+<nav><a href="../#writing-title">← Research portfolio</a><span>Graph theory · 21 Dec 2026</span></nav>
 <header>
 <h1>The inverse Mostar index problem <span>From existence to enumeration</span></h1>
 <p>For each edge, count how many vertices are closer to each endpoint. Add the absolute differences over all edges to get the Mostar index. Which values occur, and how many graphs share each value?</p>
 </header>
 <main>
+<section id="featured"><div class="example" style="margin-top:0">
+<span class="label">Featured discovery · Unified theorem</span>
+<h2><a href="../mostar-entropy.html">A Sharp Entropy Transition for Bipartite Graphs of Prescribed Mostar Index</a></h2>
+<p>At even orders, the leading coefficient of the logarithmic count drops from 1/4 at perfect balance to 1/8 at every positive even sublinear index from four onwards. A single diameter-eleven construction settles the six smallest cases.</p>
+<div class="links"><a href="../mostar-entropy.html">Explore the theorem</a><a href="../mostar-entropy.pdf">PDF · 13 pages</a><a href="../mostar-entropy-source.zip">Source and checks</a><a href="../mostar-entropy.html#credits">Origins and credits</a></div>
+</div></section>
 <section id="existence">
 <span class="label">Lean 4 proofs</span>
 <h2>Which indices occur?</h2>
@@ -90,7 +96,7 @@ article{display:grid;grid-template-columns:105px 1fr;gap:12px;padding-top:23px;m
 </div></article>
 <div class="example"><span class="label">Example · Index 16</span><p>At diameter three, the number of isomorphism classes grows on the scale of <i>n</i><sup>27</sup>. At diameter four, even the logarithm of the count grows quadratically. Almost all vertices of a typical graph then have degree close to <i>n</i>/8.</p></div>
 </section>
-<section><p class="note">All six papers count graphs up to isomorphism, with the two parts unmarked. The manuscripts include proofs, AI assistance disclosures and reproducible Python checks. The enumeration results have had independent AI review and await external peer review and formal verification.</p></section>
+<section><p class="note">All seven papers count graphs up to isomorphism, with the two parts unmarked. The manuscripts include proofs, AI assistance disclosures and reproducible Python checks. The enumeration results have had independent AI review and await external peer review and formal verification.</p></section>
 </main>
 <footer><a href="../#writing-title">More writing</a><a href="https://github.com/ethduke/settled-conjectures#mostar-index">Settled conjectures on GitHub</a></footer>
 </div></body></html>

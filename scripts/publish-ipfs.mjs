@@ -11,6 +11,15 @@ import { validate } from 'ipns/validator';
 import { CID } from 'multiformats/cid';
 import { base36 } from 'multiformats/bases/base36';
 
+import { portfolioFiles } from './site-files.mjs';
+
+// Include each reviewed research file when it is in this release.
+function verificationFiles(manifest) {
+  return ['index.html', 'styles.css', ...portfolioFiles.filter(name =>
+    name.startsWith('mostar-entropy.') || name === 'mostar-entropy-source.zip'
+  ).filter(name => manifest.files.some(file => file.name === name))];
+}
+
 const delegated = 'https://delegated-ipfs.dev/routing/v1/ipns/';
 const pinataApi = 'https://api.pinata.cloud/v3/files/public';
 const pinataUpload = 'https://api.pinata.cloud/pinning/pinFileToIPFS';
@@ -81,7 +90,7 @@ export async function pinBundle(cid, files, token, fetcher = fetch, delay = wait
   if (await existingPin(cid, token, fetcher, delay)) return 'existing';
   const body = new FormData();
   for (const file of files) {
-    if (!['index.html', 'styles.css', 'favicon.svg', 'index.md', 'llms.txt', 'robots.txt', 'sitemap.xml'].includes(file.name)) fail('INVALID_RELEASE_MANIFEST');
+    if (!portfolioFiles.includes(file.name)) fail('INVALID_RELEASE_MANIFEST');
     body.append('file', new Blob([file.bytes]), `portfolio/${file.name}`);
   }
   body.append('pinataOptions', JSON.stringify({ cidVersion: 1 }));
@@ -177,7 +186,7 @@ export async function verifyCarArchive(cid, manifest, bytes, signal) {
     await command(binary, ['dag', 'import', '--offline', '--pin-roots=false', archive], { env, signal, timeout: 30_000 });
     // This repository has never seen the build files and has no running daemon.
     // Offline reads can only succeed from blocks in the remote CAR response.
-    for (const name of ['index.html', 'styles.css']) {
+    for (const name of verificationFiles(manifest)) {
       const entry = manifest.files.find(file => file.name === name);
       const { stdout } = await command(binary, ['cat', '--offline', `/ipfs/${cid}/${name}`], { env, signal, timeout: 15_000, encoding: 'buffer', maxBuffer: 1024 * 1024 });
       if (!entry || stdout.length !== entry.bytes || createHash('sha256').update(stdout).digest('hex') !== entry.sha256) fail('CONTENT_MISMATCH');
@@ -346,7 +355,7 @@ export async function release({ cid, files, manifest, encodedKey, config, contex
 export async function verifyPages(manifest, fetcher = fetch, delay = wait) {
   for (let attempt = 0; attempt < 6; attempt++) {
     let matches = true;
-    for (const name of ['index.html', 'styles.css']) {
+    for (const name of verificationFiles(manifest)) {
       const entry = manifest.files.find(file => file.name === name);
       const response = await request(fetcher, `https://ethduke.github.io/${name}?release=${manifest.sourceCommit}`, {}, 1, delay);
       if (!response.ok || !entry) { matches = false; break; }
@@ -372,7 +381,7 @@ async function main() {
     await assertFreshHead(context);
     await verifyPages(manifest);
     // Confirm that the assembled, committed export still matches its manifest.
-    const expected = ['index.html', 'styles.css', 'favicon.svg', 'index.md', 'llms.txt', 'robots.txt', 'sitemap.xml'];
+    const expected = portfolioFiles;
     const files = [];
     if (manifest.files.length !== expected.length || new Set(manifest.files.map(file => file.name)).size !== expected.length || (await readdir(resolve(dist, 'ipfs'))).sort().join() !== [...expected].sort().join()) fail('INVALID_RELEASE_MANIFEST');
     for (const file of manifest.files) {

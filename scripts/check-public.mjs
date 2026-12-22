@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-import { articleFiles, articleImages, demoAssets } from './site-files.mjs';
+import { researchAssets, articleFiles, articleImages, demoAssets } from './site-files.mjs';
 
 const allowed = [
   '.githooks/commit-msg', '.githooks/pre-commit', '.gitignore', '.nojekyll',
@@ -15,6 +15,7 @@ const allowed = [
   '.github/workflows/publish.yml', 'scripts/site-files.mjs', 'scripts/prepare-release.mjs',
   'scripts/install-kubo.mjs', 'scripts/publish-ipfs.mjs', 'scripts/publish.test.mjs',
   'scripts/setup-ipns.mjs', 'scripts/keep-schedule.mjs',
+  'mostar-entropy.html', ...researchAssets.keys(),
   ...articleFiles,
   ...articleImages.keys(),
   ...demoAssets.keys(),
@@ -60,6 +61,11 @@ for (const name of names) {
   } else {
     if (!lstatSync(resolve(root, name)).isFile()) { findings.push(`${name}: expected a regular file`); continue; }
     content = readFileSync(resolve(root, name));
+  }
+  const researchHash = researchAssets.get(name);
+  if (researchHash) {
+    if (content.length > 1024 * 1024 || createHash('sha256').update(content).digest('hex') !== researchHash) findings.push(`${name}: public research asset hash or size mismatch`);
+    continue;
   }
   const imageHash = articleImages.get(name);
   if (imageHash && createHash('sha256').update(content).digest('hex') !== imageHash) findings.push(`${name}: article image hash mismatch`);

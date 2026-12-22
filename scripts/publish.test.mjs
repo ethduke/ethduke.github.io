@@ -317,6 +317,14 @@ test('public gateway fallbacks do not duplicate the same backend and rate limit'
   assert.deepEqual(carGatewayOrigins(filebase + '/'), [filebase, 'https://eu.orbitor.dev', 'https://ipfs.io']);
 });
 
+test('Pages verification rejects a stale featured preprint even when the homepage matches', async () => {
+  const page = { name: 'mostar-entropy.pdf', bytes: 3, sha256: createHash('sha256').update('pdf').digest('hex') };
+  const expanded = { ...manifest, files: [...manifest.files, page] };
+  const serve = pdf => async url => new Response(files.get(new URL(url).pathname.slice(1)) ?? pdf);
+  await verifyPages(expanded, serve('pdf'), noDelay);
+  await assert.rejects(verifyPages(expanded, serve('old'), noDelay), PublishError);
+});
+
 test('remote CAR verification uses fresh offline storage and rejects corrupt, missing and mismatched content', async t => {
   const directory = await mkdtemp(resolve(tmpdir(), 'portfolio-car-test-'));
   const env = { PATH: process.env.PATH, HOME: directory, IPFS_PATH: resolve(directory, 'builder') };

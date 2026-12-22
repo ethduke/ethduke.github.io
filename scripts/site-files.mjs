@@ -1,4 +1,10 @@
-export const portfolioFiles = ['index.html', 'styles.css', 'favicon.svg', 'index.md', 'llms.txt', 'robots.txt', 'sitemap.xml'];
+export const portfolioFiles = ['index.html', 'styles.css', 'favicon.svg', 'index.md', 'llms.txt', 'robots.txt', 'sitemap.xml', 'mostar-entropy.html', 'mostar-entropy.pdf', 'mostar-entropy-source.zip'];
+
+// Version 1 public preprint and reproducibility package. Only these exact bytes are approved.
+export const researchAssets = new Map([
+  ['mostar-entropy.pdf', '0ef09fdf496878e46c1544052300e2c7200d77a439f291fee9d586815f05899b'],
+  ['mostar-entropy-source.zip', 'e63e2c787bd05d58b2c524a273435523254c348f2ee43c695aac92e24c4e6941'],
+]);
 
 // Reviewed synthetic-only export: exact paths and hashes; no app source or local data.
 export const demoAssets = new Map([

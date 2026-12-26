@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://ethduke.github.io/nanoflush/">
+<meta name="description" content="I tested selective forgetting in nanoflush, a fork of NanoClimb, across 30 trials on Anthropic’s VLIW challenge.">
+<meta property="og:title" content="How can autoresearch agents explore more ideas without wasting tokens?">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ethduke.github.io/nanoflush/">
+<meta property="og:description" content="I tested selective forgetting in nanoflush, a fork of NanoClimb, across 30 trials on Anthropic’s VLIW challenge.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://ethduke.github.io/nanoflush/#article", "headline": "How can autoresearch agents explore more ideas without wasting tokens?", "url": "https://ethduke.github.io/nanoflush/", "datePublished": "2026-12-26", "description": "I tested selective forgetting in nanoflush, a fork of NanoClimb, across 30 trials on Anthropic’s VLIW challenge.", "author": {"@id": "https://ethduke.github.io/#ethduke"}}</script>
+<meta name="referrer" content="no-referrer">
+<title>How can autoresearch agents explore more ideas without wasting tokens? · nanoflush · ethduke</title>
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../styles.css">
+<style>
+main {max-width: 700px; padding: 36px 20px 72px; margin: auto; line-height: 1.7}
+nav,figcaption,footer,summary {font-size: .9rem; color: var(--muted)}
+nav {display:flex; justify-content:space-between}
+h1 {font: 500 clamp(2.25rem,6vw,3.35rem)/1.12 "Playfair Display",Georgia,serif; margin: 42px 0 24px; text-wrap:balance}
+h2 {font-size:1.8rem; margin:36px 0 14px}
+p {margin: 0 0 1em}
+figure {margin: 24px 0}
+table {border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; font-size:clamp(.8rem,3vw,.96rem)}
+th,td {text-align:right; padding:5px 6px; border-bottom:1px solid var(--rule)}
+th:first-child {text-align:left; font-weight:400}
+.win {color:var(--accent); font-weight:650; background:#eef6f1}
+figcaption,details {margin-top:10px}
+summary {cursor:pointer; color:var(--accent)}
+footer {border-top:1px solid var(--rule); padding-top:16px; margin-top:36px}
+article h1 {font-size:clamp(2rem,5.5vw,2.95rem)}
+.plot {padding:18px 0; border-block:1px solid var(--rule); font-variant-numeric:tabular-nums}
+.plot h3 {font-size:1.04rem}
+.plot svg {display:block; width:100%; height:auto; font:14px system-ui; fill:var(--muted)}
+.key {display:flex; gap:4px 16px; flex-wrap:wrap; font-size:.85rem; margin-bottom:10px}
+.bar {display:grid; grid-template-columns:6em minmax(0,1fr) 4.4em; align-items:center; gap:8px; font-size:.9rem; margin:10px 0}
+.bar i {height:14px; display:block}
+.bar b {text-align:right}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../index.html">← Research portfolio</a><span>nanoflush · <time datetime="2026-12-26">26 Dec 2026</time></span></nav>
+<article>
+<h1>How can autoresearch agents explore more ideas without wasting tokens?</h1>
+<p>On run eight, my agent spent three sessions trying to improve a program and came back with the exact file it started with. Two runs later, the same setup produced the fastest program in the experiment.</p>
+<p>Both runs used <a href="https://github.com/ethduke/nanoflush">nanoflush</a>, my fork of Paradigm’s <a href="https://github.com/paradigmxyz/nanoclimb">NanoClimb</a>. Once an agent gets stuck tuning its first idea, I’d rather spend the next thousand tokens trying something else. Could a fresh agent pick up an approach the last one abandoned?</p>
+<h2>What survives a reset</h2>
+<p>My favorite detail in Paradigm’s <a href="https://www.paradigm.xyz/writing/swarm-scaling-laws">Swarm Scaling Laws</a> was what happened when they left the tuning scripts lying around. Fresh agents made a structural breakthrough in 0% of trials with the old workspace and 27.8% with just the best code. Apparently you can give an agent a fresh start and still leave it a pretty good set of instructions for going in circles.</p>
+<p>But suppose a slower program has a better way to load data. If I only pass along the fastest program, that idea disappears. Could I keep it without having to pass along the whole conversation?</p>
+<p><a href="https://arxiv.org/abs/2610.07447">Fork-and-Flush</a> starts several fresh conversations from the same workspace. <a href="https://arxiv.org/abs/2611.08483">SwarmEvolve</a> combines ideas by sharing the models’ internal state. I wanted to try a simpler version of that combination with one worker and plain files.</p>
+<p>In nanoflush, each session starts in a clean workspace with the best verified code and a short index of approaches tried so far, including failures. Every third session, if there’s a valid alternative built around a different idea, the agent gets that file too and tries to combine the two.</p>
+<h2>How far does the same budget get you?</h2>
+<p>I ran 30 trials on <a href="https://github.com/anthropics/original_performance_takehome">Anthropic’s VLIW challenge</a>, ten each for an adapted NanoClimb baseline and two nanoflush builds. The goal is to run the same computation in fewer simulated clock cycles. Each trial used one GPT-6 Luna worker, three sessions and the same advisory review process.</p>
+<figure class="plot"><h3>Median cycles after review · lower is better</h3><div class="key"><b style="color:#37598c">NanoClimb 66,737.5</b><b style="color:#047361">RC0 15,978</b><b style="color:#a24c16">RC1 31,929</b></div><svg viewBox="0 0 430 232" role="img" aria-label="Median cycles at equal estimated usage. At 1.386 cents NanoClimb took 66,737.5 cycles, RC0 took 15,978 and RC1 took 31,929."><path d="M52 196.0H398" stroke="#d4dbd5"/><text x="43" y="201.0" text-anchor="end">0</text><path d="M52 136.66666666666666H398" stroke="#d4dbd5"/><text x="43" y="141.66666666666666" text-anchor="end">50k</text><path d="M52 77.33333333333333H398" stroke="#d4dbd5"/><text x="43" y="82.33333333333333" text-anchor="end">100k</text><path d="M52 18.0H398" stroke="#d4dbd5"/><text x="43" y="23.0" text-anchor="end">150k</text><text x="52.0" y="218" text-anchor="middle">0¢</text><text x="151.84928817702183" y="218" text-anchor="middle">0.4¢</text><text x="251.69857635404364" y="218" text-anchor="middle">0.8¢</text><text x="351.54786453106544" y="218" text-anchor="middle">1.2¢</text><text x="398.0" y="218" text-anchor="middle">1.386¢</text><path fill="none" stroke="#37598c" stroke-width="2.8" stroke-dasharray="none" d="M52 20.69H247.260V94.93H261.829V111.94H294.522V116.80H398"/><circle cx="398" cy="116.80" r="4" fill="#37598c"/><path fill="none" stroke="#047361" stroke-width="2.8" stroke-dasharray="8 3" d="M52 20.69H248.031V96.76H329.178V174.90H398.000V177.04H398"/><circle cx="398" cy="177.04" r="4" fill="#047361"/><path fill="none" stroke="#a24c16" stroke-width="2.8" stroke-dasharray="2 3" d="M52 20.69H239.192V40.13H240.466V103.92H240.650V150.82H353.210V158.11H398"/><circle cx="398" cy="158.11" r="4" fill="#a24c16"/></svg>
+<figcaption>Estimated API cost per trial, in US cents. Each step counts a result only after review. The labels show the last budget all 30 trials reached.</figcaption></figure>
+<p>At 1.386¢, six RC0 runs had finished a second session. Only one NanoClimb run had. That explains part of the gap here. An agent can find a better program well before the reviewer signs off on it.</p>
+<figure class="plot"><h3>Worker tokens across ten trials per build</h3><div class="bar"><span>NanoClimb</span><i style="background:#37598c;width:94.417%"></i><b>9.44M</b></div><div class="bar"><span>RC0</span><i style="background:#047361;width:73.160%"></i><b>7.32M</b></div><div class="bar"><span>RC1</span><i style="background:#a24c16;width:89.694%"></i><b>8.97M</b></div>
+<figcaption>Reported input and output tokens, including cached input. The 74 unfinished worker calls had no final token counts. Cost estimates include all roles and discount cached input.</figcaption></figure>
+<p>RC0 used about 23% fewer reported worker tokens than NanoClimb. Did it explore more ideas? Counting tokens tells me how much work the model did, but ten variations on one idea could easily cost more than ten different ideas.</p>
+<h2>Ten runs, five wins</h2>
+<p>RC0, the nanoflush build with the lowest median, used <strong>6.5% fewer cycles</strong> than NanoClimb at a <strong>28% lower median estimated inference cost</strong>. Put the runs side by side, though, and it’s a draw.</p>
+<figure>
+<table>
+<caption>Final program cycles · lower is better</caption>
+<thead><tr><th scope="col">Run</th><th scope="col">NanoClimb</th><th scope="col">nanoflush RC0</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td class="loss">90,433</td><td class="win">42,228</td></tr>
+<tr><th scope="row">2</th><td class="win">12,896</td><td class="loss">14,925</td></tr>
+<tr><th scope="row">3</th><td class="loss">16,460</td><td class="win">13,351</td></tr>
+<tr><th scope="row">4</th><td class="win">16,413</td><td class="loss">114,966</td></tr>
+<tr><th scope="row">5</th><td class="loss">13,875</td><td class="win">11,058</td></tr>
+<tr><th scope="row">6</th><td class="loss">13,395</td><td class="win">11,951</td></tr>
+<tr><th scope="row">7</th><td class="win">16,973</td><td class="loss">18,470</td></tr>
+<tr><th scope="row">8</th><td class="win">110,871</td><td class="loss">147,734</td></tr>
+<tr><th scope="row">9</th><td class="win">11,853</td><td class="loss">13,390</td></tr>
+<tr><th scope="row">10</th><td class="loss">11,886</td><td class="win">2,245</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Median</th><td>15,144</td><td class="win">14,157.5</td></tr></tfoot>
+</table>
+<figcaption>Bold numbers mark the faster program in each pair. Median model usage at API rates was 2.48¢ for NanoClimb and 1.78¢ for RC0.</figcaption>
+</figure>
+<p>Run ten is the one I’d love to reproduce. RC0 got down to 2,245 cycles. NanoClimb’s best across all ten runs was 11,853. But RC0 was also less consistent. The middle half of its results spanned 12,301 to 36,289 cycles, compared with 13,021 to 16,845 for NanoClimb.</p>
+<details><summary>What happened to the 58% improvement in the pilot?</summary>
+<p>That was RC1, with just three trials per condition in the <a href="https://huggingface.co/datasets/ethduke/nanoflush-vliw">pilot</a>. In the ten new runs its median was 15,151.5 cycles, almost identical to NanoClimb’s 15,144. I picked RC0 for the table after seeing all three results.</p></details>
+<h2>Did the archive help?</h2>
+<p>I still don’t know. The fork also changed when sessions ended and whether the agent got a target score. And ten runs on one task leave a lot of room for luck.</p>
+<p>The next experiment I’d run is to stop just before session three and fork the same workspace twice. Give both agents the same best program, the same index and the same budget. Give only one of them the alternative file. How often does that second file earn its place?</p>
+</article>
+<footer><a href="https://github.com/ethduke/nanoflush/tree/main/experiments/results/guarded10">Full replication report</a> · <a href="https://huggingface.co/datasets/ethduke/nanoflush-vliw-replication">All 30 trials and verification scripts</a></footer>
+</main>
+</body>
+</html>

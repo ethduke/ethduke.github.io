@@ -34,7 +34,7 @@ summary { width: fit-content; min-height: 24px; cursor: pointer; }
 :is(.profile-links, .writing-links, .experiment-links) a:hover { color: var(--accent); text-decoration: underline; }
 .writing-links time, .papers summary, .date-line a { font: .75rem/1.6 ui-monospace, Menlo, monospace; }
 .writing-links time { display: block; margin-bottom: 3px; color: var(--muted); }
-.date-line { display: flex; align-items: baseline; gap: 12px; }
+.date-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
 .headline { display: block; width: fit-content; font: 1.25rem/1.35 "Playfair Display", Georgia, serif; letter-spacing: -.012em; color: var(--ink); text-wrap: pretty; }
 .papers summary { color: var(--accent); padding-top: 5px; }
 .papers li { margin: 10px 0; padding-left: 14px; border-left: 2px solid var(--rule); font-size: 14px; }

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="486" viewBox="0 0 900 486" role="img" aria-labelledby="title">
+<title id="title">Complete scorers by family  ·  mostar-graphs (ours) and CGTea</title>
+<rect width="900" height="486" fill="#ffffff"/>
+<g font-family="'Latin Modern Roman', 'CMU Serif', 'Computer Modern', 'STIX Two Text', 'Times New Roman', serif">
+<line x1="24.00" y1="10" x2="876.00" y2="10" stroke="#1a2029" stroke-width="1.4"/>
+<text x="24" y="42" fill="#1a2029" text-anchor="start" font-size="26">Complete scorers by family  ·  mostar-graphs (ours) and CGTea</text>
+<text x="24" y="69" fill="#1a2029" text-anchor="start" font-size="18">CGTea time / mostar-graphs time   ·   24 graphs   ·   3 shuffled vertex orders per graph</text>
+<line x1="24.00" y1="81" x2="876.00" y2="81" stroke="#1a2029" stroke-width="0.8"/>
+<text x="24" y="111" fill="#1a2029" text-anchor="start" font-size="18">Graph family</text>
+<circle cx="229.00" cy="105" r="5" fill="#1a2029" stroke="#ffffff" stroke-width="1"/>
+<text x="275" y="111" fill="#1a2029" text-anchor="end" font-size="17">Mac</text>
+<rect x="295.00" y="100" width="10" height="10" fill="white" stroke="#006a64" stroke-width="2"/>
+<text x="382" y="111" fill="#006a64" text-anchor="end" font-size="17">Linux VM</text>
+<text x="410.0" y="111" fill="#1a2029" text-anchor="middle" font-size="16">1</text>
+<line x1="410.00" y1="122" x2="410.00" y2="390" stroke="#1a2029" stroke-width="1"/>
+<text x="480.1368244437904" y="111" fill="#1a2029" text-anchor="middle" font-size="16">3</text>
+<line x1="480.14" y1="122" x2="480.14" y2="390" stroke="#d9dddf" stroke-width="1"/>
+<text x="557.0" y="111" fill="#1a2029" text-anchor="middle" font-size="16">10</text>
+<line x1="557.00" y1="122" x2="557.00" y2="390" stroke="#d9dddf" stroke-width="1"/>
+<text x="627.1368244437904" y="111" fill="#1a2029" text-anchor="middle" font-size="16">30</text>
+<line x1="627.14" y1="122" x2="627.14" y2="390" stroke="#d9dddf" stroke-width="1"/>
+<text x="704.0" y="111" fill="#1a2029" text-anchor="middle" font-size="16">100</text>
+<line x1="704.00" y1="122" x2="704.00" y2="390" stroke="#d9dddf" stroke-width="1"/>
+<text x="774.1368244437904" y="111" fill="#1a2029" text-anchor="middle" font-size="16">300</text>
+<line x1="774.14" y1="122" x2="774.14" y2="390" stroke="#d9dddf" stroke-width="1"/>
+<text x="851.0" y="111" fill="#1a2029" text-anchor="middle" font-size="16">1000</text>
+<line x1="851.00" y1="122" x2="851.00" y2="390" stroke="#d9dddf" stroke-width="1"/>
+<line x1="24.00" y1="122" x2="876.00" y2="122" stroke="#1a2029" stroke-width="1"/>
+<text x="24" y="151" fill="#1a2029" text-anchor="start" font-size="18">Tree</text>
+<text x="275" y="151" fill="#1a2029" text-anchor="end" font-size="18">261.76</text>
+<line x1="666.80" y1="139" x2="827.79" y2="139" stroke="#1a2029" stroke-width="2"/>
+<circle cx="765.43" cy="139" r="5" fill="#1a2029" stroke="#ffffff" stroke-width="1"/>
+<text x="382" y="151" fill="#006a64" text-anchor="end" font-size="18">192.03</text>
+<line x1="665.89" y1="151" x2="818.85" y2="151" stroke="#006a64" stroke-width="2"/>
+<rect x="740.66" y="146" width="10" height="10" fill="white" stroke="#006a64" stroke-width="2"/>
+<text x="24" y="195" fill="#1a2029" text-anchor="start" font-size="18">Cyclic, index 16</text>
+<text x="275" y="195" fill="#1a2029" text-anchor="end" font-size="18">239.80</text>
+<line x1="739.91" y1="183" x2="779.54" y2="183" stroke="#1a2029" stroke-width="2"/>
+<circle cx="759.84" cy="183" r="5" fill="#1a2029" stroke="#ffffff" stroke-width="1"/>
+<text x="382" y="195" fill="#006a64" text-anchor="end" font-size="18">418.74</text>
+<line x1="766.38" y1="195" x2="821.32" y2="195" stroke="#006a64" stroke-width="2"/>
+<rect x="790.43" y="190" width="10" height="10" fill="white" stroke="#006a64" stroke-width="2"/>
+<text x="24" y="239" fill="#1a2029" text-anchor="start" font-size="18">Complete bipartite</text>
+<text x="275" y="239" fill="#1a2029" text-anchor="end" font-size="18">127.53</text>
+<line x1="648.07" y1="227" x2="782.51" y2="227" stroke="#1a2029" stroke-width="2"/>
+<circle cx="719.52" cy="227" r="5" fill="#1a2029" stroke="#ffffff" stroke-width="1"/>
+<text x="382" y="239" fill="#006a64" text-anchor="end" font-size="18">143.03</text>
+<line x1="665.66" y1="239" x2="777.51" y2="239" stroke="#006a64" stroke-width="2"/>
+<rect x="721.85" y="234" width="10" height="10" fill="white" stroke="#006a64" stroke-width="2"/>
+<text x="24" y="283" fill="#1a2029" text-anchor="start" font-size="18">Random 4-regular</text>
+<text x="275" y="283" fill="#1a2029" text-anchor="end" font-size="18">54.89</text>
+<line x1="602.98" y1="271" x2="720.33" y2="271" stroke="#1a2029" stroke-width="2"/>
+<circle cx="665.70" cy="271" r="5" fill="#1a2029" stroke="#ffffff" stroke-width="1"/>
+<text x="382" y="283" fill="#006a64" text-anchor="end" font-size="18">43.11</text>
+<line x1="606.50" y1="283" x2="694.90" y2="283" stroke="#006a64" stroke-width="2"/>
+<rect x="645.29" y="278" width="10" height="10" fill="white" stroke="#006a64" stroke-width="2"/>
+<text x="24" y="327" fill="#1a2029" text-anchor="start" font-size="18">Barbell</text>
+<text x="275" y="327" fill="#1a2029" text-anchor="end" font-size="18">3.17</text>
+<line x1="453.84" y1="315" x2="508.75" y2="315" stroke="#1a2029" stroke-width="2"/>
+<circle cx="483.70" cy="315" r="5" fill="#1a2029" stroke="#ffffff" stroke-width="1"/>
+<text x="382" y="327" fill="#006a64" text-anchor="end" font-size="18">3.34</text>
+<line x1="475.49" y1="327" x2="495.30" y2="327" stroke="#006a64" stroke-width="2"/>
+<rect x="481.92" y="322" width="10" height="10" fill="white" stroke="#006a64" stroke-width="2"/>
+<text x="24" y="371" fill="#1a2029" text-anchor="start" font-size="18">Ladder</text>
+<line x1="24.00" y1="387" x2="876.00" y2="387" stroke="#1a2029" stroke-width="1.3"/>
+<text x="275" y="371" fill="#1a2029" text-anchor="end" font-size="18">2.50</text>
+<line x1="460.70" y1="359" x2="480.76" y2="359" stroke="#1a2029" stroke-width="2"/>
+<circle cx="468.53" cy="359" r="5" fill="#1a2029" stroke="#ffffff" stroke-width="1"/>
+<text x="382" y="371" fill="#006a64" text-anchor="end" font-size="18">3.20</text>
+<line x1="467.55" y1="371" x2="500.95" y2="371" stroke="#006a64" stroke-width="2"/>
+<rect x="479.23" y="366" width="10" height="10" fill="white" stroke="#006a64" stroke-width="2"/>
+<text x="24" y="418" fill="#1a2029" text-anchor="start" font-size="17">Each mark shows the geometric mean of four graph medians. Lines show the observed range.</text>
+<text x="24" y="445" fill="#1a2029" text-anchor="start" font-size="17">The scale is logarithmic. A ratio above 1 favors mostar-graphs. Timings exclude input conversion.</text>
+<text x="24" y="471" fill="#1a2029" text-anchor="start" font-size="16">68–564 vertices  ·  Markers identify computers. Ratios include all differences between the scorers.</text>
+</g></svg>

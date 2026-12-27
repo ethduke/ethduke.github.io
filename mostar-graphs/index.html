@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://ethduke.github.io/mostar-graphs/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Two edges out of four billion">
+<meta property="og:url" content="https://ethduke.github.io/mostar-graphs/">
+<meta property="og:description" content="How a bipartite graph construction tests sampling algorithms, and what shared neighbors save in exact Mostar-index verification.">
+<title>Two edges out of four billion · ethduke</title>
+<meta name="description" content="How a bipartite graph construction tests sampling algorithms, and what shared neighbors save in exact Mostar-index verification.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:white;color:#19212b;font:20px/1.55 "Latin Modern Roman","CMU Serif","STIX Two Text","Times New Roman",serif}
+main{max-width:960px;padding:26px 24px 40px;margin:auto}
+p,h1,h2,header,footer{max-width:690px;margin:0 auto 1em}
+header,footer{display:flex;flex-wrap:wrap;justify-content:space-between;border-block:1px solid #273342;font-size:16px;gap:10px;padding:10px 0}
+h1,h2{font-weight:400;line-height:1.12;letter-spacing:-.02em}
+h1{font-size:clamp(40px,6vw,58px);margin-block:36px 20px}
+nav{max-width:690px;margin:0 auto 24px;font-size:17px}nav+p{font-size:23px;color:#184d70}
+h2{font-size:32px;margin-block:36px 14px}
+a{color:#184d70;text-decoration-thickness:1px;text-underline-offset:3px}
+p:has(img){max-width:100%;margin-block:28px}
+img{width:100%;display:block}
+article p:nth-last-child(-n+2){font-size:17px;color:#43505b}
+@media(max-width:600px){main{padding:16px}body{font-size:18px}nav+p{font-size:20px}}
+</style></head><body><main>
+<header><a href="https://ethduke.github.io/">ethduke</a><span>Research software &nbsp; / &nbsp; mostar-graphs v0.2.0</span></header>
+<article><h1>Two edges out of four billion</h1>
+<nav aria-label="Article resources"><time datetime="2026-12-27">27 December 2026</time> · <a href="https://huggingface.co/spaces/ethduke/mostar-graphs-benchmarks">Try the interactive benchmark</a> · <a href="https://github.com/ethduke/mostar-graphs-release">GitHub</a></nav>
+<p>I built a graph with 260,000 vertices and 4,167,801,551 edges. Only two edges contribute to its Mostar index. Draw 1,000 edges uniformly and independently with replacement and the chance of missing both is about 99.999952%.</p>
+<p>That gives me a test for a sampling algorithm. If it returns zero whenever every sampled edge looks balanced, it will almost always be wrong on this graph. The correct answer is four. <a href="https://huggingface.co/spaces/ethduke/mostar-graphs-benchmarks">Change the sample size</a> to see how often both edges go undetected.</p>
+<h2>How to hide four units of imbalance</h2>
+<p>For each edge, count the vertices closer to one end and the vertices closer to the other. The absolute difference is the edge’s contribution. Add those contributions to get the Mostar index.</p>
+<p><a href="https://ethduke.github.io/mostar-entropy.html">My preprint</a> asks how many bipartite graphs can have a given small index. Section 3 connects two dense blocks through a small central graph. I implemented this construction in <a href="https://github.com/ethduke/mostar-graphs-release/releases/tag/v0.2.0">mostar-graphs</a> to generate examples with known answers.</p>
+<p>In the <a href="https://github.com/ethduke/mostar-graphs-release/blob/v0.2.0/docs/RESEARCH-NOTE.md">diameter-11 example</a>, each exceptional edge contributes two. A compact description and a distance certificate let the library check the result without listing all four billion edges.</p>
+<h2>Can the same mathematics save time?</h2>
+<p><a href="https://ethduke.github.io/mostar-entropy.pdf#page=7">Section 4</a> adapts the cyclic construction from <a href="https://ethduke.github.io/mostar-fixed-index/">an earlier paper</a>. In a bipartite graph of diameter four, two distinct vertices on the same side are two steps apart if they share a neighbor and four otherwise. On opposite sides, the distance is one or three.</p>
+<p>That leaves a counting problem. For each vertex, <a href="https://github.com/ethduke/mostar-graphs-release/blob/v0.2.0/src/mostar_graphs/_score.cpp#L110-L169">our C++17 code</a> combines its neighbors’ neighbor sets, counts the missing vertices and checks the distance bounds. The resulting distance sums give the exact index.</p>
+<p>I tested the shortcut by turning it off in the same scorer. The blue circles show <strong>our shared-neighbor implementation</strong>. The open squares show <strong>our packed breadth-first search (BFS)</strong> with the shortcut off.</p>
+<p><img src="shared-neighbors.svg" alt="Median verification times for four orders of the 564-vertex graph on both computers" /></p>
+<p>On the 564-vertex graph in its original order, the median fell from 0.530 to 0.506 ms on Mac and from 1.638 to 0.464 ms on Linux. The small Mac difference reversed in the earlier study. The BFS control ran last in each round, so I would treat a close result cautiously.</p>
+<p>Across four cyclic graphs, the geometric mean of packed BFS time divided by shared-neighbor time was <strong>1.25 on Mac and 2.78 on Linux</strong>. I used the median ratio over three shuffles for each graph.</p>
+<p>The separate Mac test at 10,000 vertices used an earlier scorer with a queue-based BFS. The median of three calls on identical packed edges fell from 25.333 s to 0.383 s. The change of baseline rules out treating these two tests as a scaling curve.</p>
+<h2>What the CGTea comparison tells us</h2>
+<p><a href="https://github.com/rostam/CGTea/blob/c8e341d809a581fb2c34ff17d814af09c564fe61/reports/MostarIndex.cpp">CGTea</a> uses Floyd–Warshall and scans every vertex for each edge. Our scorer selects a method for each graph. Only four graphs in this comparison used shared neighbors.</p>
+<p>After the first timings, we retained 24 of 32 graphs from six families with available generators. Our team reran the same graphs in four vertex orders on an arm64 Mac and an x86-64 Linux VM. Both scorers and a separate shortest-path check agreed on every index. We timed eight native calls per method after warm-up, excluding generation, conversion and compilation.</p>
+<p><img src="families.svg" alt="Complete scorer time ratios by family on Mac and Linux" /></p>
+<p>The geometric mean of CGTea time divided by mostar-graphs time was 38.94 on Mac and 41.74 on Linux. The 95% bootstrap intervals were 30.29–49.54 and 33.88–51.38. They describe variation when resampling graphs within each family. These ratios include all differences between the programs.</p>
+<p>The earlier adaptive version of our own scorer still won 40 of 72 Linux shuffles. It also won the original 564-vertex case on both machines. The practical question is which graphs benefit from each shortcut.</p>
+<p><a href="https://github.com/ethduke/mostar-graphs-release/blob/e87ead616f0d0a28f673579b726b3e7953749396/docs/RERUN.md">Reproduce the comparison</a> · <a href="https://github.com/ethduke/mostar-graphs-release/blob/v0.2.0/docs/rerun/calls.csv">Inspect all 6,400 calls</a> · <a href="https://github.com/ethduke/mostar-graphs-release/actions/runs/52141270836">Linux verification run</a></p>
+<p>The <a href="https://www.alphaxiv.org/abs/2612.bipartite-graphs-sublinear-mostar-index">alphaXiv preprint</a> has not received external peer review. I used AI assistance for the research, software and writing.</p>
+</article>
+<footer><a href="https://orcid.org/0009-0009-3990-3016">© 2026 ethduke</a><a href="https://creativecommons.org/licenses/by/4.0/">Text and figures · CC BY 4.0</a></footer>
+</main></body></html>

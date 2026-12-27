@@ -6,6 +6,7 @@ Website: https://ethduke.github.io/
 
 ## Writing
 
+- 27 Dec 2026 · [Two edges out of four billion](https://ethduke.github.io/mostar-graphs/) · How a bipartite graph construction tests sampling algorithms, and what shared neighbors save in exact Mostar-index verification. [Interactive benchmark](https://huggingface.co/spaces/ethduke/mostar-graphs-benchmarks) · [Code](https://github.com/ethduke/mostar-graphs-release)
 - 26 Dec 2026 · [How can autoresearch agents explore more ideas without wasting tokens?](https://ethduke.github.io/nanoflush/) · I tested selective forgetting in nanoflush, a fork of NanoClimb, across 30 trials on Anthropic’s VLIW challenge.
 - 21 Dec 2026 · Featured discovery · [Sharp Asymptotic Enumeration of Bipartite Graphs with Sublinear Mostar Index Without Diameter Restrictions](https://ethduke.github.io/mostar-entropy.html) · Why the leading enumeration exponent drops from 1/4 to 1/8. [PDF](https://ethduke.github.io/mostar-entropy.pdf) · [Paper on alphaXiv](https://www.alphaxiv.org/abs/2612.bipartite-graphs-sublinear-mostar-index) · [Source and checks](https://ethduke.github.io/mostar-entropy-source.zip) · [Explore 182 graphs](https://ethduke.github.io/mostar-entropy.html#eight) · [Proof guide](https://ethduke.github.io/mostar-entropy.html#proof) · [Credits](https://ethduke.github.io/mostar-entropy.html#credits)
 

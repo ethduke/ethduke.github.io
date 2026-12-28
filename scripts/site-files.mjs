@@ -143,6 +143,7 @@ export const articleFiles = ['mostar-graphs/index.html', 'nanoflush/index.html',
 
 // Reviewed article images, pinned to the published bytes.
 export const articleImages = new Map([
+  ['mostar-graphs/two-edges.svg', 'e1034335eeb5cef87bfd0423a45093a76111a91f961302b28d7447c231823663'],
   ['mostar-graphs/families.svg', 'c9f5cdc4fe92fe34511bf6658c8491a0e5797ff08267f00b1fa2977301d21aa3'],
   ['mostar-graphs/shared-neighbors.svg', '751916a06a7cba1450100b072175a99d0d6a799b2202c4d778a673185698b543'],
   ['arithmetic-tensor-geometry/pigeonhole.png', 'edcb11ccd9561bdcedff3eb0b8ec82c813335dd65793310bbcc4658264d0cdeb'],
